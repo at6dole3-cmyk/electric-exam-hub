@@ -28,7 +28,7 @@
 
 | 파일 | 내용 | 비고 |
 | --- | --- | --- |
-| `data/questions.json` | 전기기사 필기 935문항 — 문제·4지선다·정답·해설·과목 | 텍스트 완결형 문항 정리 |
+| `data/questions.json` | 전기기사 필기 1,200문항 — 문제·4지선다·정답·해설·과목 | 텍스트 완결형 문항 정리 |
 | `data/flashcards.json` | 전기기술사 100선 — 순위·챕터·빈출 횟수·핵심 포인트 4개 + 구조화된 답안 4단(개요 / 원리·SVG 도해 / 비교표 / 유의) | `build/answers_*.py` + `build/build_answers.py` |
 | `data/pe_questions.json` | 기술사 기출 341문항(120회·131~140회) — 문제 지문·하위문항·배점·교시, 100선 카드 매칭 | `build/pe_build.py` |
 

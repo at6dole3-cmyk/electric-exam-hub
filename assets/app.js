@@ -68,6 +68,59 @@
     t = String(t || '').replace(/\s+/g, ' ').trim();
     return t.length > n ? t.slice(0, n - 1) + '…' : t;
   }
+
+  /* ---------- rich text: KaTeX 수식($...$) + 도해/표 ---------- */
+  function escapeHTML(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function katexHTML(tex, display) {
+    var K = window.katex;
+    if (K && K.renderToString) {
+      try {
+        return K.renderToString(tex, { displayMode: !!display, throwOnError: false, strict: false });
+      } catch (e) { /* fall through */ }
+    }
+    return escapeHTML(display ? '$$' + tex + '$$' : '$' + tex + '$');
+  }
+  var MATH_RE = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
+  function richHTML(text) {
+    var src = String(text == null ? '' : text), out = '', i = 0, m;
+    MATH_RE.lastIndex = 0;
+    while ((m = MATH_RE.exec(src))) {
+      out += escapeHTML(src.slice(i, m.index));
+      out += m[1] != null ? katexHTML(m[1], true) : katexHTML(m[2], false);
+      i = MATH_RE.lastIndex;
+    }
+    return out + escapeHTML(src.slice(i));
+  }
+  function rich(node, text) {
+    if (!node) return;
+    node.innerHTML = richHTML(text);
+  }
+  function plainText(text) {
+    return String(text == null ? '' : text).replace(/\$\$/g, '').replace(/\$/g, '');
+  }
+  function sanitizeMarkup(html) {
+    var box = document.createElement('div');
+    box.innerHTML = String(html || '');
+    Array.prototype.forEach.call(box.querySelectorAll('script,iframe,object,embed,link,meta'), function (n) {
+      n.parentNode.removeChild(n);
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('*'), function (n) {
+      Array.prototype.slice.call(n.attributes).forEach(function (a) {
+        if (/^on/i.test(a.name) || /^javascript:/i.test(a.value)) n.removeAttribute(a.name);
+      });
+    });
+    return box.innerHTML;
+  }
+  function setFigure(node, html) {
+    if (!node) return;
+    if (!html) { node.hidden = true; node.innerHTML = ''; return; }
+    node.innerHTML = sanitizeMarkup(html);
+    node.hidden = false;
+  }
   function opinionUrl(idLabel, detail) {
     var url = OPINION_FORM + '?usp=pp_url';
     if (idLabel) url += '&' + OPINION_ENTRY_ID + '=' + encodeURIComponent(idLabel);
@@ -78,7 +131,7 @@
   /* ---------- data ---------- */
   function loadData() {
     return Promise.all([
-      fetch('data/questions.json').then(function (r) { return r.json(); }),
+      fetch('data/questions.json?v=2').then(function (r) { return r.json(); }),
       fetch('data/flashcards.json?v=104').then(function (r) { return r.json(); }),
       fetch('data/pe_questions.json?v=4').then(function (r) { return r.json(); })
     ]).then(function (res) {
@@ -271,7 +324,8 @@
     $('#qSubject').textContent = q.subjectName;
     $('#qProgress').textContent = (S.quiz.idx + 1) + ' / ' + S.quiz.items.length;
     $('#qBar').style.width = (S.quiz.idx / S.quiz.items.length * 100) + '%';
-    $('#qText').textContent = q.q;
+    $('#qText').innerHTML = richHTML(q.q);
+    setFigure($('#qFig'), q.figure);
 
     var box = $('#qOptions');
     box.innerHTML = '';
@@ -279,7 +333,9 @@
       var b = el('button', 'opt');
       b.type = 'button';
       b.appendChild(el('span', 'num', String(i + 1)));
-      b.appendChild(el('span', 'opt-text', text));
+      var ot = el('span', 'opt-text');
+      rich(ot, text);
+      b.appendChild(ot);
       b.addEventListener('click', function () { answer(i + 1); });
       box.appendChild(b);
     });
@@ -304,12 +360,19 @@
     });
 
     var title = $('#fbTitle');
-    title.textContent = correct ? '정답입니다' : ('오답 · 정답은 ' + num(q.answer) + ' ' + q.options[q.answer - 1]);
     title.className = 'fb-title ' + (correct ? 'ok' : 'bad');
-    $('#fbExplain').textContent = q.explain || '';
+    if (correct) {
+      title.textContent = '정답입니다';
+    } else {
+      title.textContent = '오답 · 정답은 ';
+      var okOpt = document.createElement('span');
+      rich(okOpt, num(q.answer) + ' ' + q.options[q.answer - 1]);
+      title.appendChild(okOpt);
+    }
+    rich($('#fbExplain'), q.explain || '');
     var fbOp = $('#fbOpinion');
     if (fbOp) {
-      fbOp.href = opinionUrl('전기기사 · ' + q.id, '문항: ' + shortText(q.q, 140));
+      fbOp.href = opinionUrl('전기기사 · ' + q.id, '문항: ' + shortText(plainText(q.q), 140));
       fbOp.hidden = false;
     }
     var yt = $('#fbYt');
@@ -375,10 +438,12 @@
     S.quiz.items.forEach(function (q, i) {
       var ok = S.quiz.answers[i] === q.answer;
       var item = el('div', 'result-item ' + (ok ? 'ok' : 'bad'));
-      item.appendChild(el('p', 'q', (i + 1) + '. ' + q.q));
-      item.appendChild(el('p', 'ans', (ok ? '○ ' : '✕ ') + '내 답 ' +
+      var pq = el('p', 'q'); rich(pq, (i + 1) + '. ' + q.q); item.appendChild(pq);
+      var pa = el('p', 'ans');
+      rich(pa, (ok ? '○ ' : '✕ ') + '내 답 ' +
         (S.quiz.answers[i] ? num(S.quiz.answers[i]) + ' ' + q.options[S.quiz.answers[i] - 1] : '미응답') +
-        ' · 정답 ' + num(q.answer) + ' ' + q.options[q.answer - 1]));
+        ' · 정답 ' + num(q.answer) + ' ' + q.options[q.answer - 1]);
+      item.appendChild(pa);
       list.appendChild(item);
     });
     renderStats();
@@ -1086,8 +1151,9 @@
       if (!q) return;
       var li = el('li');
       li.appendChild(el('p', 'meta', q.subjectName + ' · 틀린 횟수 ' + (S.wrong[id].n || 1)));
-      li.appendChild(el('p', 'q', q.q));
-      li.appendChild(el('p', 'ans', '정답 ' + num(q.answer) + ' ' + q.options[q.answer - 1]));
+      var pq2 = el('p', 'q'); rich(pq2, q.q); li.appendChild(pq2);
+      var pa2 = el('p', 'ans'); rich(pa2, '정답 ' + num(q.answer) + ' ' + q.options[q.answer - 1]); li.appendChild(pa2);
+      var fg = el('div', 'q-fig'); setFigure(fg, q.figure); li.appendChild(fg);
       list.appendChild(li);
     });
     updateWrongButtons();
