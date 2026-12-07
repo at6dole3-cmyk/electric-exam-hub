@@ -344,3 +344,21 @@ body.modal-open{overflow:hidden}
   .dm-table{font-size:11.8px;min-width:440px}
   .yt-btn{max-width:100%;order:3;width:100%;justify-content:center}
 }
+
+/* ================= 인쇄(PDF 저장)용 답안 ================= */
+@media print{
+  body.modal-open{overflow:visible}
+  body.modal-open .topbar,
+  body.modal-open main,
+  body.modal-open .footer,
+  body.modal-open .modal-foot{display:none !important}
+  body.modal-open .modal{position:static;display:block;background:#fff;padding:0;inset:auto}
+  body.modal-open .modal-box{max-height:none;width:100%;border-radius:0;box-shadow:none;overflow:visible}
+  body.modal-open .modal-head{color:#000;background:#fff;border-bottom:2px solid #12253d}
+  body.modal-open .modal-head .modal-kicker{color:#1c3f77}
+  body.modal-open .modal-close{display:none}
+  body.modal-open .modal-body{overflow:visible;max-height:none;padding:0}
+  .dm-sec{break-inside:avoid}
+  .dm-table{min-width:0}
+  .dm-svg svg{width:100%;height:auto}
+}
