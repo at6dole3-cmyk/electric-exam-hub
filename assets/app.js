@@ -536,7 +536,7 @@
     if (!q) { endPeQuiz(); return; }
     var card = S.cardById[q.cards[0]] || { chapter: '', title: '' };
     $('#peBadgeExam').textContent = peExamOf(q);
-    $('#peBadgeGi').textContent = q.gi + '교시 · ' + q.kind;
+    $('#peBadgeGi').textContent = q.kind;
     $('#peBadgeChapter').textContent = card.chapter;
     $('#peBadgeScore').textContent = q.score + '점';
     $('#peProgress').textContent = (S.pe.idx + 1) + ' / ' + S.pe.items.length;
