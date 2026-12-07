@@ -131,7 +131,7 @@
   /* ---------- data ---------- */
   function loadData() {
     return Promise.all([
-      fetch('data/questions.json?v=2').then(function (r) { return r.json(); }),
+      fetch('data/questions.json?v=3').then(function (r) { return r.json(); }),
       fetch('data/flashcards.json?v=104').then(function (r) { return r.json(); }),
       fetch('data/pe_questions.json?v=4').then(function (r) { return r.json(); })
     ]).then(function (res) {
