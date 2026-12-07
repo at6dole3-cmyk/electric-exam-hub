@@ -301,9 +301,14 @@ body.modal-open{overflow:hidden}
   gap:8px;padding:12px;overflow:auto;-webkit-overflow-scrolling:touch}
 .pe-zoom-bar{display:flex;align-items:center;gap:10px;justify-content:space-between;color:#fff}
 .pe-zoom-cap{margin:0;font-size:12.5px;line-height:1.45;color:#e7eefb;font-weight:600}
-.pe-zoom-inner{background:#fff;border-radius:14px;padding:10px;width:max-content;min-width:100%}
+.pe-zoom .pe-zoom-cap{color:#eef4ff;font-weight:700}
+.pe-zoom-inner{background:#fff;border-radius:14px;padding:10px;width:max-content;min-width:100%;margin:0 auto}
 .pe-zoom-inner svg{display:block;width:1120px;max-width:none;height:auto}
-@media (max-width:600px){.pe-zoom-inner svg{width:960px}}
+.pe-zoom-hint{margin:0;font-size:11.5px;color:#b9c9e4}
+@media (max-width:600px){
+  .pe-zoom-inner svg{width:960px}
+  .pe-zoom{padding:8px}
+}
 .pe-plan{margin:14px 0;padding:12px 14px;border-radius:12px;background:#f3f7fe;border:1px dashed #c9d9f3;
   font-size:13px;color:#3b5477}
 .pe-plan p{margin:0}

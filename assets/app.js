@@ -599,6 +599,7 @@
     m.setAttribute('aria-label', '문제 그림 크게 보기');
     var bar = el('div', 'pe-zoom-bar');
     bar.appendChild(el('p', 'pe-zoom-cap', caption || '문제 그림'));
+    bar.appendChild(el('p', 'pe-zoom-hint', '밀어서 이동 · Esc 로 닫기'));
     var close = el('button', 'btn btn-ghost btn-sm', '닫기');
     close.type = 'button';
     bar.appendChild(close);
