@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>도해 검수</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#eef2f8;margin:0;padding:10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c{background:#fff;border:1px solid #cbd6e6;border-radius:8px;padding:8px}
+.t{font-size:11px;color:#b00;margin:0 0 4px}
+.q{font-size:10px;color:#334;margin:0 0 6px;line-height:1.35;height:26px;overflow:hidden}
+svg{width:100%;height:auto;max-height:210px}
+table{border-collapse:collapse;font-size:10px}td,th{border:1px solid #ccd;padding:2px 6px}
+</style>
+</head>
+<body>
+<div class="g" id="g"></div>
+<script>
+fetch('data/questions.json?v=2').then(r=>r.json()).then(qs=>{
+  var g=document.getElementById('g');
+  qs.filter(q=>q.figure).forEach(function(q){
+    var d=document.createElement('div');d.className='c';
+    d.innerHTML='<div class="t">'+q.id+'</div><div class="q">'+q.q.replace(/\$[^$]*\$/g,'□').slice(0,60)+'</div>'+q.figure;
+    g.appendChild(d);
+  });
+});
+</script>
+</body>
+</html>
