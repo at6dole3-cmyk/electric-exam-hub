@@ -120,7 +120,7 @@ button{font-family:inherit}
 .q-text{margin:18px 0 16px;font-size:clamp(16px,4vw,19px);line-height:1.5;letter-spacing:-.2px}
 .q-fig{margin:0 0 16px;text-align:center;overflow-x:auto}
 .q-fig[hidden]{display:none}
-.q-fig svg{max-width:100%;height:auto;display:inline-block}
+.q-fig svg{width:100%;max-width:560px;height:auto;display:inline-block}
 .q-fig .qtab{border-collapse:collapse;margin:0 auto;font-size:14px}
 .q-fig .qtab th,.q-fig .qtab td{border:1px solid var(--line);padding:7px 14px;text-align:center}
 .q-fig .qtab th{background:#f2f6fc;font-weight:700;color:#24478e}
