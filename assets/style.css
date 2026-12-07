@@ -139,7 +139,7 @@ button{font-family:inherit}
 .fb-title.bad{color:var(--bad)}
 .fb-explain{margin:0;font-size:14px;color:var(--body)}
 .fb-source{margin:8px 0 0;font-size:12px;color:var(--muted)}
-#view-quiz.is-playing .hero{display:none}
+#view-quiz.is-playing .hero,#view-quiz.is-playing #adTopWrap{display:none}
 #view-quiz.is-playing .grid-main{padding-top:22px}
 
 /* result */
