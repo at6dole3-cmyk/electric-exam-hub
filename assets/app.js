@@ -51,7 +51,7 @@
   function loadData() {
     return Promise.all([
       fetch('data/questions.json').then(function (r) { return r.json(); }),
-      fetch('data/flashcards.json').then(function (r) { return r.json(); })
+      fetch('data/flashcards.json?v=100').then(function (r) { return r.json(); })
     ]).then(function (res) {
       S.questions = res[0];
       S.cards = res[1].slice().sort(function (a, b) { return a.rank - b.rank; });
