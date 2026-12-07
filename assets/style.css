@@ -362,3 +362,17 @@ body.modal-open{overflow:hidden}
   .dm-table{min-width:0}
   .dm-svg svg{width:100%;height:auto}
 }
+
+/* 좁은 화면: 도표를 라벨-값 카드형으로 전환 */
+@media (max-width:640px){
+  .dm-table-wrap{border:0;overflow:visible}
+  .dm-table{min-width:0;display:block;background:transparent}
+  .dm-table thead{display:none}
+  .dm-table tbody{display:block}
+  .dm-table tr{display:block;border:1px solid #dfe8f5;border-radius:10px;margin-bottom:8px;background:#fff;overflow:hidden}
+  .dm-table tbody tr:nth-child(even){background:#fff}
+  .dm-table td{display:flex;gap:10px;border-bottom:1px solid #eef2f8;padding:8px 10px}
+  .dm-table tr td:last-child{border-bottom:0}
+  .dm-table td::before{content:attr(data-label);flex:0 0 84px;font-weight:800;color:#1c3f77;font-size:11.2px}
+  .dm-table tr td:first-child{background:#eef4ff}
+}

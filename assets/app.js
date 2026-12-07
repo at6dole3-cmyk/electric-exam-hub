@@ -860,7 +860,11 @@
         var tbody = el('tbody');
         sec.rows.forEach(function (row) {
           var r = el('tr');
-          row.forEach(function (cell) { r.appendChild(el('td', null, cell)); });
+          row.forEach(function (cell, ci) {
+            var td = el('td', null, cell);
+            if (sec.head && sec.head[ci]) td.setAttribute('data-label', sec.head[ci]);
+            r.appendChild(td);
+          });
           tbody.appendChild(r);
         });
         t.appendChild(tbody);
