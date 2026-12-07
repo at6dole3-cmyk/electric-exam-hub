@@ -271,7 +271,6 @@
     title.textContent = correct ? '정답입니다' : ('오답 · 정답은 ' + num(q.answer) + ' ' + q.options[q.answer - 1]);
     title.className = 'fb-title ' + (correct ? 'ok' : 'bad');
     $('#fbExplain').textContent = q.explain || '';
-    $('#fbSource').textContent = q.source + ' ' + q.no + '번 · ' + q.subjectName;
     $('#qFeedback').hidden = false;
     $('#nextBtn').hidden = false;
     $('#qBar').style.width = ((S.quiz.idx + 1) / S.quiz.items.length * 100) + '%';
@@ -410,10 +409,6 @@
       front.appendChild(el('span', 'rank', 'RANK ' + c.rank + ' · 빈출 ' + c.count + '회'));
       front.appendChild(el('h3', null, c.title));
       front.appendChild(el('p', 'chapter', c.chapter));
-      var freq = el('div', 'freq');
-      c.exams.slice(0, 4).forEach(function (e) { freq.appendChild(el('span', null, e + '회')); });
-      if (c.exams.length > 4) freq.appendChild(el('span', null, '+' + (c.exams.length - 4)));
-      front.appendChild(freq);
       front.appendChild(el('p', 'flip-hint', '탭해서 핵심 포인트 보기 →'));
 
       var back = el('div', 'card-face back');
@@ -421,7 +416,6 @@
       var ul = el('ul');
       c.points.forEach(function (p) { ul.appendChild(el('li', null, p)); });
       back.appendChild(ul);
-      back.appendChild(el('div', 'exams', '기출: ' + c.exams.join(', ')));
       var mark = el('label', 'mark');
       var cb = document.createElement('input');
       cb.type = 'checkbox';
@@ -492,7 +486,7 @@
       var q = S.questions.filter(function (x) { return x.id === id; })[0];
       if (!q) return;
       var li = el('li');
-      li.appendChild(el('p', 'meta', q.subjectName + ' · ' + q.source + ' ' + q.no + '번 · 틀린 횟수 ' + (S.wrong[id].n || 1)));
+      li.appendChild(el('p', 'meta', q.subjectName + ' · 틀린 횟수 ' + (S.wrong[id].n || 1)));
       li.appendChild(el('p', 'q', q.q));
       li.appendChild(el('p', 'ans', '정답 ' + num(q.answer) + ' ' + q.options[q.answer - 1]));
       list.appendChild(li);
