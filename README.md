@@ -41,6 +41,15 @@
 - `sitemap.xml`, `robots.txt`, `privacy.html`(개인정보처리방침)
 - 광고 슬롯: `index.html`의 `.ad-slot` 4곳(히어로 아래 · 사이드 · 암기장 목록 아래) — 주석 위치에 AdSense `<ins>` 코드만 넣으면 됩니다.
 
+## 의견 · 오류 제보
+
+- 구글 폼(공용): `⚡ 웹앱 의견 · 오류 제보` — formId `1KLFO4-JG-VgZslG4b3gajvC462clfHGuQnt4TAPjSpI`
+- 응답 URL: https://docs.google.com/forms/d/e/1FAIpQLSecEL8gvC9zXo7qTfuXjJbyq5QOgCZWxku86XUJr6jG2xiXqA/viewform
+- 웹앱의 「💬 의견 · 오류 제보」 버튼은 `?usp=pp_url` 프리필로 `구분 · 문항 ID`(`entry.36151199`)와 `상세 내용`(`entry.1502833949`)을 채워 엽니다.
+  - 전기기사 해설 박스: `전기기사 · <문항ID>` + `문항: <문제 지문>`
+  - 기술사 상세 답안 모달: `전기기술사 · <카드ID 또는 기출ID>` + `카드:`/`기출:` 제목
+- 공모주 계산기(`projects/ipo-calc/`)도 같은 폼을 `공모주 계산기` 프리필로 연결합니다.
+
 ## 로컬 실행
 
 ```bash

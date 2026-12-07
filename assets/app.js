@@ -11,6 +11,12 @@
   var YT_EE_1 = 'https://www.youtube.com/playlist?list=PLTiXlPOZ_1ww';
   var YT_EE_1_VIDEO = 'https://youtube.com/shorts/skX3g6QwHdc';
 
+  /* 의견·오류 제보 구글 폼 (구분·문항 ID / 상세 내용 프리필) */
+  var OPINION_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSecEL8gvC9zXo7qTfuXjJbyq5QOgCZWxku86XUJr6jG2xiXqA/viewform';
+  var OPINION_ENTRY_ID = 'entry.36151199';
+  var OPINION_ENTRY_DETAIL = 'entry.1502833949';
+  var OPINION_LABEL = '💬 의견 · 오류 제보';
+
   var S = {
     questions: [],
     cards: [],
@@ -58,6 +64,16 @@
     return a;
   }
   function num(n) { return '①②③④'[n - 1] || ''; }
+  function shortText(t, n) {
+    t = String(t || '').replace(/\s+/g, ' ').trim();
+    return t.length > n ? t.slice(0, n - 1) + '…' : t;
+  }
+  function opinionUrl(idLabel, detail) {
+    var url = OPINION_FORM + '?usp=pp_url';
+    if (idLabel) url += '&' + OPINION_ENTRY_ID + '=' + encodeURIComponent(idLabel);
+    if (detail) url += '&' + OPINION_ENTRY_DETAIL + '=' + encodeURIComponent(detail);
+    return url;
+  }
 
   /* ---------- data ---------- */
   function loadData() {
@@ -291,6 +307,11 @@
     title.textContent = correct ? '정답입니다' : ('오답 · 정답은 ' + num(q.answer) + ' ' + q.options[q.answer - 1]);
     title.className = 'fb-title ' + (correct ? 'ok' : 'bad');
     $('#fbExplain').textContent = q.explain || '';
+    var fbOp = $('#fbOpinion');
+    if (fbOp) {
+      fbOp.href = opinionUrl('전기기사 · ' + q.id, '문항: ' + shortText(q.q, 140));
+      fbOp.hidden = false;
+    }
     var yt = $('#fbYt');
     yt.innerHTML = '';
     var url = q.subject === 0 ? YT_EE_1_VIDEO : YT_CHANNEL;
@@ -558,7 +579,7 @@
     var q = S.pe.items[S.pe.idx];
     var card = S.cardById[q.cards[0]];
     if (!card) return;
-    openDetail(card);
+    openDetail(card, q);
     $('#peAfter').hidden = false;
   }
 
@@ -849,6 +870,11 @@
     cb.id = 'dmDone';
     mark.appendChild(cb);
     mark.appendChild(el('span', null, '암기 완료'));
+    var op = el('a', 'opinion-link');
+    op.id = 'dmOpinion';
+    op.target = '_blank';
+    op.rel = 'noopener';
+    op.textContent = OPINION_LABEL;
     var yt = el('a', 'yt-btn');
     yt.id = 'dmYt';
     yt.target = '_blank';
@@ -857,6 +883,7 @@
     close2.type = 'button';
     close2.addEventListener('click', closeDetail);
     foot.appendChild(mark);
+    foot.appendChild(op);
     foot.appendChild(yt);
     foot.appendChild(close2);
 
@@ -874,11 +901,20 @@
     if (c) openDetail(c);
   }
 
-  function openDetail(c) {
+  function openDetail(c, peq) {
     var m = detailModal();
     modalLastFocus = document.activeElement;
     $('#dmKicker').textContent = c.chapter + ' · RANK ' + c.rank + ' · 빈출 ' + c.count + '회';
     $('#dmTitle').textContent = c.title;
+    var op = $('#dmOpinion');
+    if (op) {
+      if (peq) {
+        op.href = opinionUrl('전기기술사 · ' + peq.id,
+          '기출: ' + peExamOf(peq) + ' — ' + shortText(peq.stem, 140));
+      } else {
+        op.href = opinionUrl('전기기술사 · ' + c.id, '카드: ' + c.title);
+      }
+    }
     var dmExams = $('#dmExams');
     if (dmExams) {
       var dmText = peExamText(c.exams);

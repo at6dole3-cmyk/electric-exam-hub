@@ -311,6 +311,11 @@ body.modal-open{overflow:hidden}
 .yt-inline{display:inline-block;font-size:13px;font-weight:700;color:#b40000;text-decoration:none;
   border:1px solid #f0c4c4;background:#fff6f6;border-radius:9px;padding:7px 11px}
 .yt-inline:hover{background:#ffecec}
+.opinion-link{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:#2f5d9e;
+  text-decoration:none;border:1px solid #cfdcf0;background:#f4f8ff;border-radius:999px;padding:5px 11px;line-height:1.4}
+.opinion-link:hover{background:#e9f1ff;border-color:#b9cdea}
+.opinion-link[hidden]{display:none}
+.modal-foot .opinion-link{margin-top:0}
 .yt-box{margin-top:14px;padding:12px 13px;border-radius:12px;background:#fff8f8;border:1px solid #f2d4d4}
 .yt-title{margin:0 0 8px;font-size:12px;font-weight:800;color:#b40000;letter-spacing:.02em}
 .yt-link{display:block;font-size:12.5px;color:#8a2b2b;text-decoration:none;margin-bottom:6px}
