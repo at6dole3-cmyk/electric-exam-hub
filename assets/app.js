@@ -80,7 +80,7 @@
     return Promise.all([
       fetch('data/questions.json').then(function (r) { return r.json(); }),
       fetch('data/flashcards.json?v=104').then(function (r) { return r.json(); }),
-      fetch('data/pe_questions.json?v=3').then(function (r) { return r.json(); })
+      fetch('data/pe_questions.json?v=4').then(function (r) { return r.json(); })
     ]).then(function (res) {
       S.questions = res[0];
       S.cards = res[1].slice().sort(function (a, b) { return a.rank - b.rank; });
@@ -569,10 +569,53 @@
       ul.appendChild(el('li', null, p));
     });
     ul.hidden = !(q.parts && q.parts.length);
+    // 문제 그림(원문 복원 SVG) — 자체 생성 문자열만 삽입
+    var fig = $('#peFig');
+    var figBody = $('#peFigBody');
+    var figCap = $('#peFigCap');
+    if (fig && figBody) {
+      if (q.svg) {
+        figBody.innerHTML = q.svg;
+        figCap.textContent = (q.figCaption || '원문 문제지의 그림을 복원한 도해입니다.') + ' · 눌러서 크게 보기';
+        fig.hidden = false;
+        fig.onclick = function () { openPeFigZoom(q.svg, q.figCaption); };
+      } else {
+        figBody.innerHTML = '';
+        figCap.textContent = '';
+        fig.hidden = true;
+      }
+    }
     $('#peAfter').hidden = true;
     $('#peShowBtn').closest('.pe-actions').hidden = false;
     $('#peNextBtn').textContent = (S.pe.idx === S.pe.items.length - 1) ? '세트 마치기' : '다음 문제';
     S.pe.seen.push(q.id);
+  }
+
+  /* 문제 그림 확대 보기 — 자체 생성 SVG만 삽입 */
+  function openPeFigZoom(svg, caption) {
+    if (!svg) return;
+    var m = el('div', 'pe-zoom');
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-label', '문제 그림 크게 보기');
+    var bar = el('div', 'pe-zoom-bar');
+    bar.appendChild(el('p', 'pe-zoom-cap', caption || '문제 그림'));
+    var close = el('button', 'btn btn-ghost btn-sm', '닫기');
+    close.type = 'button';
+    bar.appendChild(close);
+    var inner = el('div', 'pe-zoom-inner');
+    inner.innerHTML = svg;
+    m.appendChild(bar);
+    m.appendChild(inner);
+
+    function esc(e) { if (e.key === 'Escape') { cleanup(); } }
+    function cleanup() {
+      document.removeEventListener('keydown', esc);
+      if (m.parentNode) m.parentNode.removeChild(m);
+    }
+    close.addEventListener('click', cleanup);
+    m.addEventListener('click', function (e) { if (e.target === m) cleanup(); });
+    document.addEventListener('keydown', esc);
+    document.body.appendChild(m);
   }
 
   function showPeAnswer() {
