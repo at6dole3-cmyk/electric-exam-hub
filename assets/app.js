@@ -63,7 +63,7 @@
   function loadData() {
     return Promise.all([
       fetch('data/questions.json').then(function (r) { return r.json(); }),
-      fetch('data/flashcards.json?v=102').then(function (r) { return r.json(); }),
+      fetch('data/flashcards.json?v=103').then(function (r) { return r.json(); }),
       fetch('data/pe_questions.json?v=2').then(function (r) { return r.json(); })
     ]).then(function (res) {
       S.questions = res[0];
