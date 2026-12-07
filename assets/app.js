@@ -7,9 +7,9 @@
   var KEY_SET = 'eeh:cbt:settings:v1';
   var KEY_PE_WRONG = 'eeh:pe:wrong:v1';
   var SUBJECTS = ['전기자기학', '전력공학', '전기기기', '회로이론 및 제어공학', '전기설비기술기준'];
-  var YT_CHANNEL = 'https://www.youtube.com/channel/UCs3SegRvTvwPMO3qzTFH2sg';
-  var YT_EE_1 = 'https://www.youtube.com/playlist?list=PLTiXlPOZ_1ww';
-  var YT_EE_1_VIDEO = 'https://youtube.com/shorts/skX3g6QwHdc';
+  var YT_CHANNEL = 'https://www.youtube.com/channel/UCNCAXvFLcDvPAjbTpp7iadg';
+  var YT_EE_1 = 'https://www.youtube.com/playlist?list=PLYePaFKNvZQk';
+  var YT_EE_1_VIDEO = 'https://youtube.com/shorts/Uw9VjDBekF0';
 
   /* 의견·오류 제보 구글 폼 (구분·문항 ID / 상세 내용 프리필) */
   var OPINION_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSecEL8gvC9zXo7qTfuXjJbyq5QOgCZWxku86XUJr6jG2xiXqA/viewform';
