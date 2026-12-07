@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>검수</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body{font-family:Pretendard,system-ui,sans-serif;padding:18px;background:#f6f8fc}
+.card{background:#fff;border:1px solid #dbe3ef;border-radius:12px;padding:14px;margin:0 0 14px}
+.q{font-size:15px;line-height:1.55;margin:0 0 8px}
+.opt{font-size:14px;margin:2px 0}
+.q-fig svg{max-width:320px;height:auto}
+#err{color:#c00;font-size:13px;white-space:pre-wrap}
+h2{font-size:15px;margin:6px 0}
+.badge{font-size:11px;color:#666}
+</style>
+</head>
+<body>
+<div id="sum" class="card">…</div>
+<div id="errbox" class="card"><strong>KaTeX 오류</strong><div id="err"></div></div>
+<div id="figs"></div>
+<script src="assets/katex/katex.min.js"></script>
+<script>
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function kx(t,d){try{return katex.renderToString(t,{displayMode:!!d,throwOnError:true,strict:false});}catch(e){throw e;}}
+function richHTML(text){
+  var src=String(text==null?'':text),out='',i=0,m,re=/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
+  while((m=re.exec(src))){out+=esc(src.slice(i,m.index));try{out+=m[1]!=null?kx(m[1],true):kx(m[2],false);}catch(e){out+='<span class="kerr">[[ERR]]</span>';}i=re.lastIndex;}
+  return out+esc(src.slice(i));
+}
+fetch('data/questions.json?v=2').then(r=>r.json()).then(qs=>{
+  var figs=qs.filter(q=>q.figure);
+  var errs=0, blocks='';
+  figs.slice(0,12).forEach(function(q){
+    var d=document.createElement('div');d.className='card';
+    d.innerHTML='<div class="badge">'+q.id+' · '+q.subjectName+'</div><p class="q">'+richHTML(q.q)+'</p>'
+      +'<div class="q-fig">'+q.figure+'</div>'
+      +'<div class="opt">① '+richHTML(q.options[0])+'</div><div class="opt">② '+richHTML(q.options[1])+'</div>'
+      +'<div class="opt">③ '+richHTML(q.options[2])+'</div><div class="opt">④ '+richHTML(q.options[3])+'</div>';
+    document.getElementById('figs').appendChild(d);
+  });
+  document.getElementById('sum').textContent='문항 '+qs.length+' · 도해 '+figs.length+' · 수식 포함 '+
+    qs.filter(q=>/\$/.test(q.q)||q.options.some(o=>/\$/.test(o))).length;
+  // KaTeX strict 검증
+  var bad=[];
+  qs.forEach(function(q){
+    [q.q].concat(q.options,[q.explain||'']).forEach(function(f){
+      var m,re=/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
+      while((m=re.exec(String(f)))){
+        try{katex.renderToString(m[1]!=null?m[1]:m[2],{throwOnError:true,strict:false});}
+        catch(e){bad.push(q.id+' :: '+(m[1]||m[2]).slice(0,50)+' :: '+e.message.slice(0,60));}
+      }
+    });
+  });
+  document.getElementById('err').textContent = bad.length? bad.slice(0,20).join('\n') : '없음 (전체 수식 파싱 통과)';
+}).catch(e=>{document.getElementById('sum').textContent='로드 실패: '+e;});
+</script>
+</body>
+</html>
