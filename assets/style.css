@@ -223,6 +223,10 @@ button{font-family:inherit}
 
 /* small screens */
 @media (max-width:520px){
+  .brand{flex:0 0 auto}
+  .brand-text strong{white-space:nowrap;font-size:13.5px}
+  .topbar-inner{gap:8px}
+  .tabs{flex:1;justify-content:flex-end;min-width:0}
   .brand-text small{display:none}
   .brand-text strong{font-size:14px}
   .brand-mark{width:30px;height:30px;font-size:16px}
