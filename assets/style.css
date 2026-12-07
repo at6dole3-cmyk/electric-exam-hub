@@ -417,3 +417,49 @@ body.modal-open{overflow:hidden}
   .dm-table td::before{content:attr(data-label);flex:0 0 84px;font-weight:800;color:#1c3f77;font-size:11.2px}
   .dm-table tr td:first-child{background:#eef4ff}
 }
+
+/* ================= 자격 안내 ================= */
+.guide-wrap{padding:20px 0 44px;display:grid;gap:16px}
+.guide-cards{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.guide-cards{grid-template-columns:1fr 1fr}}
+.guide-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.guide-card-tech{border-color:#cfe0f5;background:linear-gradient(180deg,#fbfdff,#fff)}
+.guide-kicker{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.05em;color:#0b6b5c}
+.guide-card h2{margin:0 0 4px;font-size:20px;letter-spacing:-.3px}
+.guide-sub{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.55}
+.guide-sec{margin-top:14px;padding-top:14px;border-top:1px dashed #e3eaf5}
+.guide-sec h3{margin:0 0 8px;font-size:13px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.guide-sec h3::before{content:"";flex:0 0 5px;width:5px;height:14px;border-radius:3px;background:linear-gradient(180deg,var(--brand),var(--teal))}
+.guide-sec ul{margin:0;padding-left:17px;font-size:13.4px;line-height:1.65;color:var(--body)}
+.guide-sec li{margin-bottom:7px}
+.guide-sec li:last-child{margin-bottom:0}
+.guide-sec b{color:var(--ink);font-weight:800}
+.guide-compare{padding:22px}
+.guide-compare .panel-title{font-size:15.5px;line-height:1.45;margin-bottom:12px}
+.guide-compare .dm-note{margin:10px 0 0}
+
+.guide-cta{background:linear-gradient(160deg,#12263f,#0b1729);border-radius:var(--radius);padding:22px;color:#fff;box-shadow:var(--shadow)}
+.guide-cta h2{margin:0 0 6px;font-size:17px;letter-spacing:-.2px}
+.guide-cta p{margin:0 0 16px;font-size:13px;color:#b9c9e4;line-height:1.55}
+.guide-cta-btns{display:flex;flex-wrap:wrap;gap:10px}
+.guide-cta .btn{flex:1 1 240px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.guide-cta .btn-ghost{background:rgba(255,255,255,.12);color:#fff}
+.guide-cta .btn-ghost:hover{background:rgba(255,255,255,.2)}
+@media(max-width:560px){.guide-cta .btn{flex:1 1 100%}}
+
+/* 아주 좁은 화면: 헤더 브랜드 + 탭 4개를 한 줄에 유지 */
+@media (max-width:440px){
+  .wrap{padding:0 12px}
+  .topbar-inner{gap:6px;min-height:52px}
+  .brand{gap:6px}
+  .brand-mark{width:28px;height:28px;font-size:14px;border-radius:8px}
+  .brand-text strong{font-size:13px;letter-spacing:-.6px}
+  .tabs{gap:2px;justify-content:flex-end;overflow:visible}
+  .tab{padding:7px 7px;font-size:11.8px;letter-spacing:-.4px}
+  .guide-card,.guide-compare,.guide-cta{padding:18px}
+}
+@media (max-width:360px){
+  .brand-mark{display:none}
+  .brand-text strong{font-size:12.5px}
+  .tab{padding:7px 6px;font-size:11.2px}
+}

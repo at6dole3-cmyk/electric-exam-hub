@@ -195,7 +195,7 @@
   }
 
   /* ---------- tabs ---------- */
-  var views = ['quiz', 'memo', 'wrong'];
+  var views = ['quiz', 'memo', 'wrong', 'guide'];
   function showView(name, push) {
     if (views.indexOf(name) < 0) name = 'quiz';
     views.forEach(function (v) {
@@ -214,6 +214,9 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
     b.addEventListener('click', function () { showView(b.getAttribute('data-view'), true); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function (b) {
+    b.addEventListener('click', function () { showView(b.getAttribute('data-goto'), true); });
   });
 
   /* ---------- CBT setup ---------- */
