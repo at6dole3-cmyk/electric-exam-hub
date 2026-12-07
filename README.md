@@ -47,6 +47,7 @@
 - 페이지별 `<title>`·`<meta description>`·Open Graph·Twitter 카드·JSON-LD(WebApplication)
 - OG 대문 이미지 `assets/og-image.png`(1,200×630): 「전기기사 1,200문항 / 전기기술사 341문항 · 100선 도해」 — `build/make_og.py`로 생성(문항 수 변동 시 재실행)
 - `sitemap.xml`, `robots.txt`, `privacy.html`(개인정보처리방침)
+- 홈 화면 바로가기(PWA): `manifest.webmanifest` + `assets/icon-192.png`·`icon-512.png`·`apple-touch-icon.png` + `sw.js`(패스스루, 캐시 없음) + `assets/shortcut.js`(설치 프롬프트·기기별 안내 모달). 헤더 아래 슬림 바와 푸터에 「📲 바로가기 추가」 버튼이 있고, 홈 화면 앱으로 열리면 자동으로 숨습니다. 아이콘은 `projects/ipo-calc/build_icons.py exam <폴더>` 로 생성합니다.
 - 광고 슬롯: `index.html`의 `.ad-slot` 4곳(히어로 아래 · 사이드 · 암기장 목록 아래) — 주석 위치에 AdSense `<ins>` 코드만 넣으면 됩니다.
 
 ## 의견 · 오류 제보

@@ -24,11 +24,17 @@
 <meta name="twitter:title" content="전기기사 암기장 · 전기기술사 암기장 — 기출 1,200문항 · 100선 도해">
 <meta name="twitter:description" content="전기기사 CBT 1,200문항 + 전기기술사 기출 341문항·100선 답안 도해, 전기기사 vs 건축전기설비기술사 자격 안내까지.">
 <meta name="twitter:image" content="https://at6dole3-cmyk.github.io/electric-exam-hub/assets/og-image.png?v=2">
-<meta name="theme-color" content="0b1729">
+<meta name="theme-color" content="#0b1729">
+<meta name="application-name" content="전기기사 · 전기기술사 암기장">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="전기 암기장">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=22">
+<link rel="stylesheet" href="assets/style.css?v=23">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -63,6 +69,15 @@
     </nav>
   </div>
 </header>
+
+<div class="ah-bar" id="addBar">
+  <div class="wrap">
+    <img class="ah-bar-ico" src="assets/icon-192.png" width="26" height="26" alt="" aria-hidden="true">
+    <p class="ah-bar-text"><span class="ah-long">홈 화면에 바로가기를 추가하면 앱처럼 한 번에 열 수 있어요</span><span class="ah-short">홈 화면에 바로가기 추가</span></p>
+    <button type="button" class="ah-btn" data-add-home>📲 바로가기 추가</button>
+    <button type="button" class="ah-x" data-add-close aria-label="안내 닫기">×</button>
+  </div>
+</div>
 
 <main id="main">
   <!-- ============ 전기기사 암기장 (CBT) ============ -->
@@ -407,6 +422,10 @@
     <div>
       <strong>⚡ 전기기사 암기장 · 전기기술사 암기장</strong>
       <p>전기기사 필기 기출 CBT 1,200문항, 전기기술사 기출문제 풀이와 100선 답안 도해·도표·유튜브 해설을 한 화면에서.</p>
+      <div class="ah-foot" id="addHomeBlock">
+        <button type="button" class="ah-btn" data-add-home>📲 홈 화면에 바로가기 추가</button>
+        <small>홈 화면 아이콘을 누르면 앱처럼 열립니다</small>
+      </div>
     </div>
     <div class="footer-links">
       <a href="https://www.youtube.com/channel/UCs3SegRvTvwPMO3qzTFH2sg" target="_blank" rel="noopener">유튜브 채널</a>
@@ -421,7 +440,28 @@
   </div>
 </footer>
 
+<div class="ah-modal" id="addModal" hidden role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+  <div class="ah-card">
+    <button type="button" class="ah-card-x" data-add-close aria-label="닫기">×</button>
+    <div class="ah-head">
+      <img src="assets/icon-192.png" width="52" height="52" alt="">
+      <div>
+        <h3 id="addModalTitle">홈 화면에 추가하기</h3>
+        <p>아이콘을 한 번 누르면 바로 열립니다</p>
+      </div>
+    </div>
+    <ol class="ah-steps" id="addModalSteps"></ol>
+    <p class="ah-note" id="addModalNote" hidden></p>
+    <div class="ah-actions">
+      <button type="button" class="ah-ghost" data-add-close>닫기</button>
+      <button type="button" class="ah-btn" id="addCopy">주소 복사</button>
+    </div>
+  </div>
+</div>
+<div class="ah-toast" id="ahToast" role="status" aria-live="polite"></div>
+
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="assets/app.js?v=24" defer></script>
+<script src="assets/shortcut.js?v=1" defer></script>
 </body>
 </html>
