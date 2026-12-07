@@ -343,12 +343,11 @@
 
   /* ---------- memo ---------- */
   function chapters() {
-    var seen = [];
+    var map = {};
     S.cards.forEach(function (c) {
-      var k = c.chapter;
-      if (seen.indexOf(k) < 0) seen.push(k);
+      if (!map[c.chapter]) map[c.chapter] = c.chapterNo || 99;
     });
-    return seen;
+    return Object.keys(map).sort(function (a, b) { return map[a] - map[b]; });
   }
 
   function buildMemo() {
