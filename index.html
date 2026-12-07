@@ -25,7 +25,7 @@
 <meta name="theme-color" content="0b1729">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=16">
+<link rel="stylesheet" href="assets/style.css?v=17">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -176,12 +176,13 @@
             </div>
           </div>
           <button id="peStartBtn" class="btn btn-primary btn-block">기출문제 시작</button>
-          <p class="hint">빈출 상위 주제와 저빈출(1~3회) 주제를 섞어 출제합니다. 회차·문항 번호는 표시하지 않습니다.</p>
+          <p class="hint">빈출 상위 주제와 저빈출(1~3회) 주제를 섞어 출제합니다. 기술사 기출은 「제131회(2023) 2교시 4번」처럼 출제 회차·교시·문번을 함께 표시합니다.</p>
         </div>
 
         <div id="pePlay" class="panel" hidden>
           <div class="quiz-top">
             <div class="quiz-meta">
+              <span id="peBadgeExam" class="badge badge-src"></span>
               <span id="peBadgeGi" class="badge"></span>
               <span id="peBadgeChapter" class="badge badge-soft"></span>
               <span id="peBadgeScore" class="badge badge-amber"></span>
@@ -297,6 +298,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=16" defer></script>
+<script src="assets/app.js?v=17" defer></script>
 </body>
 </html>

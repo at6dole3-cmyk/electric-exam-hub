@@ -63,8 +63,8 @@
   function loadData() {
     return Promise.all([
       fetch('data/questions.json').then(function (r) { return r.json(); }),
-      fetch('data/flashcards.json?v=103').then(function (r) { return r.json(); }),
-      fetch('data/pe_questions.json?v=2').then(function (r) { return r.json(); })
+      fetch('data/flashcards.json?v=104').then(function (r) { return r.json(); }),
+      fetch('data/pe_questions.json?v=3').then(function (r) { return r.json(); })
     ]).then(function (res) {
       S.questions = res[0];
       S.cards = res[1].slice().sort(function (a, b) { return a.rank - b.rank; });
@@ -381,6 +381,36 @@
   });
 
   /* ================= 기술사: 기출문제 ================= */
+  /* 회차→시행연도 (한국산업인력공단 기술사 시행공고, 연 3회 시행)
+     120회 2020 · 131회 2023 · 132~134회 2024 · 135~137회 2025 · 138~140회 2026 */
+  var PE_ROUND_YEAR = {
+    120: 2020,
+    131: 2023,
+    132: 2024, 133: 2024, 134: 2024,
+    135: 2025, 136: 2025, 137: 2025,
+    138: 2026, 139: 2026, 140: 2026
+  };
+
+  /* '131-2-4' → '제131회(2023) 2교시 4번' 처럼 출제 시험을 읽기 쉬운 형태로 */
+  function peExamLabel(code) {
+    var p = String(code || '').split('-');
+    var rnd = parseInt(p[0], 10);
+    if (!rnd) return '';
+    var sess = parseInt(p[1], 10);
+    var no = parseInt(p[2], 10);
+    var y = PE_ROUND_YEAR[rnd];
+    return '제' + rnd + '회' + (y ? '(' + y + ')' : '') +
+      (sess ? ' ' + sess + '교시' : '') + (no ? ' ' + no + '번' : '');
+  }
+
+  function peExamOf(q) {
+    return peExamLabel(q.round + '-' + q.gi + '-' + (q.no || ''));
+  }
+
+  function peExamText(list) {
+    return (list || []).map(peExamLabel).filter(Boolean).join(' · ');
+  }
+
   function cardFreq(q) {
     var c = S.cardById[q.cards[0]];
     return c ? c.count : 1;
@@ -505,6 +535,7 @@
     var q = S.pe.items[S.pe.idx];
     if (!q) { endPeQuiz(); return; }
     var card = S.cardById[q.cards[0]] || { chapter: '', title: '' };
+    $('#peBadgeExam').textContent = peExamOf(q);
     $('#peBadgeGi').textContent = q.gi + '교시 · ' + q.kind;
     $('#peBadgeChapter').textContent = card.chapter;
     $('#peBadgeScore').textContent = q.score + '점';
@@ -545,7 +576,7 @@
 
   function savePeWrong() {
     var q = S.pe.items[S.pe.idx];
-    S.peWrong[q.id] = { at: Date.now(), cardId: q.cards[0], stem: q.stem };
+    S.peWrong[q.id] = { at: Date.now(), cardId: q.cards[0], stem: q.stem, exam: peExamOf(q) };
     write(KEY_PE_WRONG, S.peWrong);
     if (S.pe.again.indexOf(q.id) < 0) S.pe.again.push(q.id);
     renderPeWrong();
@@ -580,6 +611,7 @@
     S.pe.items.forEach(function (q, i) {
       var card = S.cardById[q.cards[0]] || { title: '' };
       var item = el('div', 'result-item');
+      item.appendChild(el('p', 'src', '출제 ' + peExamOf(q)));
       item.appendChild(el('p', 'q', (i + 1) + '. ' + card.title));
       item.appendChild(el('p', 'ans', q.kind + ' · ' + q.score + '점 · ' + (card.chapter || '')));
       var b = el('button', 'btn btn-ghost btn-sm', '해설 다시 보기');
@@ -594,7 +626,7 @@
   function renderPeWrong() {
     var list = $('#peWrongList');
     if (!list) return;
-    var recs = Object.keys(S.peWrong).map(function (k) { return S.peWrong[k]; })
+    var recs = Object.keys(S.peWrong).map(function (k) { return Object.assign({ key: k }, S.peWrong[k]); })
       .sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
     var n = $('#peWrongCount');
     if (n) n.textContent = recs.length;
@@ -606,7 +638,8 @@
     recs.forEach(function (r) {
       var card = S.cardById[r.cardId];
       var li = el('li');
-      li.appendChild(el('p', 'meta', card ? card.chapter : '기술사'));
+      var exam = r.exam || peExamLabel(String(r.key || '').replace(/^peq-/, ''));
+      li.appendChild(el('p', 'meta', (card ? card.chapter : '기술사') + (exam ? ' · ' + exam : '')));
       li.appendChild(el('p', 'q', r.stem));
       if (card) {
         var b = el('button', 'btn btn-ghost btn-sm', '해설 보기');
@@ -703,6 +736,17 @@
       front.appendChild(el('span', 'rank', 'RANK ' + c.rank + ' · 빈출 ' + c.count + '회'));
       front.appendChild(el('h3', null, c.title));
       front.appendChild(el('p', 'chapter', c.chapter));
+      var rounds = [];
+      (c.exams || []).forEach(function (e) {
+        var r = parseInt(String(e).split('-')[0], 10);
+        if (r && rounds.indexOf(r) < 0) rounds.push(r);
+      });
+      if (rounds.length) {
+        var freq = el('div', 'freq');
+        rounds.slice(0, 6).forEach(function (r) { freq.appendChild(el('span', null, r + '회')); });
+        if (rounds.length > 6) freq.appendChild(el('span', null, '+' + (rounds.length - 6)));
+        front.appendChild(freq);
+      }
       front.appendChild(el('p', 'flip-hint', '탭해서 핵심 포인트 보기 →'));
 
       var back = el('div', 'card-face back');
@@ -710,6 +754,14 @@
       var ul = el('ul');
       (c.points || []).forEach(function (p) { ul.appendChild(el('li', null, p)); });
       back.appendChild(ul);
+      if (c.exams && c.exams.length) {
+        var ex = el('div', 'exams');
+        ex.appendChild(el('b', null, '기출 출처'));
+        var exw = el('div', 'exam-chips');
+        c.exams.forEach(function (code) { exw.appendChild(el('span', 'exam-chip', peExamLabel(code))); });
+        ex.appendChild(exw);
+        back.appendChild(ex);
+      }
       var dbtn = el('button', 'detail-btn', '📖 상세 답안 · 도해 보기');
       dbtn.type = 'button';
       dbtn.addEventListener('click', function (e) { e.stopPropagation(); openDetail(c); });
@@ -776,12 +828,15 @@
     kicker.id = 'dmKicker';
     var title = el('h2', 'modal-title');
     title.id = 'dmTitle';
+    var src = el('p', 'modal-src');
+    src.id = 'dmExams';
     var x = el('button', 'modal-close', '✕');
     x.type = 'button';
     x.setAttribute('aria-label', '상세 답안 닫기');
     x.addEventListener('click', closeDetail);
     head.appendChild(kicker);
     head.appendChild(title);
+    head.appendChild(src);
     head.appendChild(x);
 
     var body = el('div', 'modal-body');
@@ -824,6 +879,12 @@
     modalLastFocus = document.activeElement;
     $('#dmKicker').textContent = c.chapter + ' · RANK ' + c.rank + ' · 빈출 ' + c.count + '회';
     $('#dmTitle').textContent = c.title;
+    var dmExams = $('#dmExams');
+    if (dmExams) {
+      var dmText = peExamText(c.exams);
+      dmExams.textContent = dmText ? '기출 출처 — ' + dmText : '';
+      dmExams.hidden = !dmText;
+    }
 
     var body = $('#dmBody');
     body.innerHTML = '';

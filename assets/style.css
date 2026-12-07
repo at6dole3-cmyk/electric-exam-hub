@@ -114,6 +114,7 @@ button{font-family:inherit}
 .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .quiz-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .badge{background:#eaf1ff;color:#24478e;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px}
+.badge-src{background:#12263f;color:#fff;box-shadow:inset 0 0 0 1px rgba(127,216,204,.5)}
 .bar{height:7px;background:#e9eef7;border-radius:999px;overflow:hidden}
 .bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--teal));transition:width .3s}
 .q-text{margin:18px 0 16px;font-size:clamp(16px,4vw,19px);line-height:1.5;letter-spacing:-.2px}
@@ -157,6 +158,7 @@ button{font-family:inherit}
 .result-item.bad{border-left:4px solid var(--bad)}
 .result-item p{margin:0 0 4px}
 .result-item .ans{color:var(--muted);font-size:12.5px}
+.result-item .src{margin:0 0 5px;font-size:11.5px;font-weight:700;color:#0b6b5c;letter-spacing:.01em}
 
 /* memo */
 .memo-toolbar{display:grid;gap:14px;margin:0 0 16px}
@@ -185,7 +187,10 @@ button{font-family:inherit}
 .back h4{margin:0 0 8px;font-size:12.5px;color:var(--brand-d);letter-spacing:.02em}
 .back ul{margin:0;padding-left:15px;font-size:12.4px;color:var(--body);line-height:1.5}
 .back li{margin-bottom:5px}
-.back .exams{margin-top:auto;font-size:11px;color:var(--muted);padding-top:8px}
+.back .exams{margin-top:10px;padding-top:8px;border-top:1px dashed #dbe5f2;font-size:11px;color:var(--muted)}
+.back .exams b{display:block;margin-bottom:5px;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--brand-d)}
+.exam-chips{display:flex;flex-wrap:wrap;gap:4px}
+.exam-chip{background:#f1f5fb;border:1px solid #dbe5f2;border-radius:6px;padding:2px 6px;font-size:10.5px;color:#33507a;white-space:nowrap}
 .back .mark{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12.5px;color:var(--body)}
 .back .mark input{width:16px;height:16px;accent-color:var(--ok)}
 .card.done .front{border-color:#1f7d63}
@@ -223,6 +228,8 @@ body.modal-open{overflow:hidden}
   background:#e7f0ff;color:#1c3f77;font-size:11px;font-weight:800;vertical-align:1px}
 .dm-para strong{color:var(--ink);font-weight:800;margin-right:3px}
 .dm-exams{margin:4px 0 12px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.modal-src{margin:0;font-size:11.5px;line-height:1.55;color:#a9bdd8}
+.modal-src[hidden]{display:none}
 .modal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px 16px;
   border-top:1px solid var(--line);background:#fbfcfe;flex:0 0 auto}
 .modal-foot .mark{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--body)}
@@ -356,6 +363,7 @@ body.modal-open{overflow:hidden}
   body.modal-open .modal-box{max-height:none;width:100%;border-radius:0;box-shadow:none;overflow:visible}
   body.modal-open .modal-head{color:#000;background:#fff;border-bottom:2px solid #12253d}
   body.modal-open .modal-head .modal-kicker{color:#1c3f77}
+  body.modal-open .modal-src{color:#33507a}
   body.modal-open .modal-close{display:none}
   body.modal-open .modal-body{overflow:visible;max-height:none;padding:0}
   .dm-sec{break-inside:avoid}

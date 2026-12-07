@@ -5,6 +5,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 1,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-15"
@@ -16,6 +19,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 10,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-73"
@@ -27,6 +33,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 11,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-43"
@@ -38,6 +47,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 12,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-78"
@@ -49,6 +61,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 13,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-96"
@@ -60,6 +75,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 2,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-64"
@@ -71,6 +89,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 3,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-22"
@@ -82,6 +103,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 4,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-02"
@@ -93,6 +117,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 5,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-30"
@@ -104,6 +131,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 6,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-10"
@@ -115,6 +145,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 7,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-54"
@@ -126,6 +159,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 8,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-12"
@@ -137,6 +173,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 120,
+"no": 9,
+"year": 2020,
 "kind": "단답형",
 "cards": [
 "pe-45"
@@ -148,6 +187,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 120,
+"no": 1,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-25"
@@ -159,6 +201,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 120,
+"no": 2,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-23"
@@ -170,6 +215,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 120,
+"no": 3,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-16"
@@ -181,6 +229,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 120,
+"no": 4,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-74"
@@ -192,6 +243,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 120,
+"no": 5,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-53"
@@ -203,6 +257,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 120,
+"no": 6,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-42"
@@ -218,6 +275,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 120,
+"no": 1,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-95"
@@ -229,6 +289,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 120,
+"no": 2,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-21"
@@ -240,6 +303,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 120,
+"no": 3,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-83"
@@ -251,6 +317,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 120,
+"no": 4,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-27"
@@ -266,6 +335,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 120,
+"no": 5,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-21"
@@ -277,6 +349,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 120,
+"no": 6,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-28"
@@ -293,6 +368,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 120,
+"no": 1,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-75"
@@ -309,6 +387,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 120,
+"no": 2,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-09"
@@ -320,6 +401,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 120,
+"no": 3,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-82"
@@ -331,6 +415,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 120,
+"no": 4,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-05"
@@ -342,6 +429,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 120,
+"no": 5,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-97"
@@ -353,6 +443,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 120,
+"no": 6,
+"year": 2020,
 "kind": "서술형",
 "cards": [
 "pe-19"
@@ -364,6 +457,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 1,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-32"
@@ -379,6 +475,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 10,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-51"
@@ -390,6 +489,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 11,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-07"
@@ -401,6 +503,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 12,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-36"
@@ -412,6 +517,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 13,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-08"
@@ -423,6 +531,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 2,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-04"
@@ -434,6 +545,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 3,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-03"
@@ -445,6 +559,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 4,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-28"
@@ -456,6 +573,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 5,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-02"
@@ -471,6 +591,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 6,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-63"
@@ -482,6 +605,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 7,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-29"
@@ -493,6 +619,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 8,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-36"
@@ -507,6 +636,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 131,
+"no": 9,
+"year": 2023,
 "kind": "단답형",
 "cards": [
 "pe-93"
@@ -518,6 +650,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 131,
+"no": 1,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-08"
@@ -529,6 +664,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 131,
+"no": 2,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-16"
@@ -543,6 +681,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 131,
+"no": 3,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-03"
@@ -557,6 +698,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 131,
+"no": 4,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-01"
@@ -571,6 +715,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 131,
+"no": 5,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-18"
@@ -582,6 +729,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 131,
+"no": 6,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-27"
@@ -598,6 +748,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 131,
+"no": 1,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-49"
@@ -614,6 +767,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 131,
+"no": 2,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-16"
@@ -625,6 +781,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 131,
+"no": 3,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-11"
@@ -640,6 +799,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 131,
+"no": 4,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-17"
@@ -656,6 +818,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 131,
+"no": 5,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-21"
@@ -671,6 +836,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 131,
+"no": 6,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-44"
@@ -682,6 +850,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 131,
+"no": 1,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-17"
@@ -696,6 +867,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 131,
+"no": 2,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-96"
@@ -707,6 +881,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 131,
+"no": 3,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-97"
@@ -718,6 +895,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 131,
+"no": 4,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-47"
@@ -732,6 +912,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 131,
+"no": 5,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-14"
@@ -743,6 +926,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 131,
+"no": 6,
+"year": 2023,
 "kind": "서술형",
 "cards": [
 "pe-05"
@@ -757,6 +943,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 1,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-15"
@@ -768,6 +957,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 10,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-20"
@@ -783,6 +975,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 11,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-26"
@@ -797,6 +992,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 12,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-95"
@@ -811,6 +1009,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 13,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-24"
@@ -822,6 +1023,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 2,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-09"
@@ -833,6 +1037,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 3,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-60"
@@ -844,6 +1051,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 4,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-12"
@@ -855,6 +1065,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 5,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-61"
@@ -869,6 +1082,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 6,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-03"
@@ -880,6 +1096,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 7,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-39"
@@ -891,6 +1110,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 8,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-30"
@@ -902,6 +1124,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 132,
+"no": 9,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-56"
@@ -917,6 +1142,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 132,
+"no": 1,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-22"
@@ -932,6 +1160,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 132,
+"no": 2,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-44"
@@ -947,6 +1178,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 132,
+"no": 3,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-19"
@@ -961,6 +1195,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 132,
+"no": 4,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-33"
@@ -972,6 +1209,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 132,
+"no": 5,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-05"
@@ -987,6 +1227,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 132,
+"no": 6,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-33"
@@ -1003,6 +1246,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 132,
+"no": 1,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-57"
@@ -1014,6 +1260,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 132,
+"no": 2,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-10"
@@ -1030,6 +1279,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 132,
+"no": 3,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-80"
@@ -1045,6 +1297,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 132,
+"no": 4,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-48"
@@ -1060,6 +1315,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 132,
+"no": 5,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-66"
@@ -1075,6 +1333,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 132,
+"no": 6,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-17"
@@ -1090,6 +1351,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 132,
+"no": 1,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-77"
@@ -1104,6 +1368,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 132,
+"no": 2,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-23"
@@ -1115,6 +1382,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 132,
+"no": 3,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-37"
@@ -1126,6 +1396,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 132,
+"no": 4,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-06"
@@ -1137,6 +1410,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 132,
+"no": 5,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-23"
@@ -1154,6 +1430,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 132,
+"no": 6,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-02"
@@ -1165,6 +1444,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 1,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-21"
@@ -1176,6 +1458,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 10,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-76"
@@ -1187,6 +1472,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 11,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-19"
@@ -1198,6 +1486,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 12,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-20"
@@ -1209,6 +1500,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 13,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-50"
@@ -1220,6 +1514,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 2,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-18"
@@ -1231,6 +1528,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 3,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-03"
@@ -1245,6 +1545,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 4,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-16"
@@ -1260,6 +1563,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 5,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-46"
@@ -1271,6 +1577,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 6,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-07"
@@ -1282,6 +1591,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 7,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-17"
@@ -1293,6 +1605,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 8,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-65"
@@ -1304,6 +1619,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 133,
+"no": 9,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-10"
@@ -1315,6 +1633,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 133,
+"no": 1,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-01"
@@ -1326,6 +1647,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 133,
+"no": 2,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-02"
@@ -1337,6 +1661,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 133,
+"no": 3,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-98"
@@ -1348,6 +1675,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 133,
+"no": 4,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-08"
@@ -1359,6 +1689,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 133,
+"no": 5,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-16"
@@ -1370,6 +1703,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 133,
+"no": 6,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-37"
@@ -1385,6 +1721,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 133,
+"no": 1,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-14"
@@ -1396,6 +1735,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 133,
+"no": 2,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-05"
@@ -1407,6 +1749,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 133,
+"no": 3,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-79"
@@ -1418,6 +1763,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 133,
+"no": 4,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-79"
@@ -1429,6 +1777,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 133,
+"no": 5,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-72"
@@ -1440,6 +1791,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 133,
+"no": 6,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-38"
@@ -1451,6 +1805,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 133,
+"no": 1,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-20"
@@ -1465,6 +1822,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 133,
+"no": 2,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-06"
@@ -1480,6 +1840,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 133,
+"no": 3,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-11"
@@ -1494,6 +1857,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 133,
+"no": 4,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-41"
@@ -1509,6 +1875,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 133,
+"no": 5,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-22"
@@ -1520,6 +1889,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 133,
+"no": 6,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-100"
@@ -1531,6 +1903,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 1,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-20"
@@ -1542,6 +1917,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 10,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-29"
@@ -1557,6 +1935,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 11,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-11"
@@ -1568,6 +1949,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 12,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-12"
@@ -1579,6 +1963,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 13,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-26"
@@ -1590,6 +1977,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 2,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-02"
@@ -1601,6 +1991,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 3,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-24"
@@ -1615,6 +2008,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 4,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-32"
@@ -1626,6 +2022,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 5,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-15"
@@ -1637,6 +2036,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 6,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-82"
@@ -1648,6 +2050,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 7,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-07"
@@ -1659,6 +2064,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 8,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-09"
@@ -1670,6 +2078,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 134,
+"no": 9,
+"year": 2024,
 "kind": "단답형",
 "cards": [
 "pe-14"
@@ -1681,6 +2092,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 134,
+"no": 1,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-52"
@@ -1692,6 +2106,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 134,
+"no": 2,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-78"
@@ -1706,6 +2123,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 134,
+"no": 3,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-85"
@@ -1717,6 +2137,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 134,
+"no": 4,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-23"
@@ -1728,6 +2151,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 134,
+"no": 5,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-89"
@@ -1742,6 +2168,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 134,
+"no": 6,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-19"
@@ -1753,6 +2182,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 134,
+"no": 1,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-08"
@@ -1769,6 +2201,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 134,
+"no": 2,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-22"
@@ -1780,6 +2215,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 134,
+"no": 3,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-31"
@@ -1795,6 +2233,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 134,
+"no": 4,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-51"
@@ -1806,6 +2247,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 134,
+"no": 5,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-56"
@@ -1817,6 +2261,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 134,
+"no": 6,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-69"
@@ -1834,6 +2281,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 134,
+"no": 1,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-01"
@@ -1850,6 +2300,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 134,
+"no": 2,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-18"
@@ -1861,6 +2314,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 134,
+"no": 3,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-13"
@@ -1877,6 +2333,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 134,
+"no": 4,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-23"
@@ -1888,6 +2347,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 134,
+"no": 5,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-24"
@@ -1904,6 +2366,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 134,
+"no": 6,
+"year": 2024,
 "kind": "서술형",
 "cards": [
 "pe-91"
@@ -1915,6 +2380,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 1,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-31"
@@ -1926,6 +2394,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 10,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-90"
@@ -1937,6 +2408,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 11,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-85"
@@ -1948,6 +2422,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 12,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-81"
@@ -1962,6 +2439,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 13,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-55"
@@ -1973,6 +2453,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 2,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-04"
@@ -1984,6 +2467,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 3,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-05"
@@ -1995,6 +2481,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 4,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-04"
@@ -2009,6 +2498,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 5,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-10"
@@ -2020,6 +2512,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 6,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-25"
@@ -2031,6 +2526,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 7,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-29"
@@ -2046,6 +2544,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 8,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-81"
@@ -2062,6 +2563,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 135,
+"no": 9,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-06"
@@ -2073,6 +2577,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 135,
+"no": 1,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-77"
@@ -2088,6 +2595,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 135,
+"no": 2,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-15"
@@ -2105,6 +2615,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 135,
+"no": 3,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-18"
@@ -2116,6 +2629,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 135,
+"no": 4,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-11"
@@ -2127,6 +2643,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 135,
+"no": 5,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-27"
@@ -2138,6 +2657,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 135,
+"no": 6,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-08"
@@ -2153,6 +2675,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 135,
+"no": 1,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-64"
@@ -2164,6 +2689,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 135,
+"no": 2,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-09"
@@ -2179,6 +2707,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 135,
+"no": 3,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-50"
@@ -2194,6 +2725,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 135,
+"no": 4,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-35"
@@ -2208,6 +2742,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 135,
+"no": 5,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-06"
@@ -2219,6 +2756,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 135,
+"no": 6,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-26"
@@ -2234,6 +2774,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 135,
+"no": 1,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-08"
@@ -2250,6 +2793,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 135,
+"no": 2,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-06"
@@ -2261,6 +2807,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 135,
+"no": 3,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-40"
@@ -2276,6 +2825,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 135,
+"no": 4,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-24"
@@ -2290,6 +2842,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 135,
+"no": 5,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-94"
@@ -2307,6 +2862,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 135,
+"no": 6,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-24"
@@ -2318,6 +2876,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 1,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-30"
@@ -2329,6 +2890,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 10,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-87"
@@ -2340,6 +2904,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 11,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-17"
@@ -2351,6 +2918,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 12,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-09"
@@ -2367,6 +2937,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 13,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-63"
@@ -2382,6 +2955,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 2,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-39"
@@ -2396,6 +2972,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 3,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-03"
@@ -2407,6 +2986,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 4,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-76"
@@ -2418,6 +3000,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 5,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-61"
@@ -2429,6 +3014,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 6,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-94"
@@ -2440,6 +3028,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 7,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-33"
@@ -2451,6 +3042,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 8,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-07"
@@ -2462,6 +3056,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 136,
+"no": 9,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-10"
@@ -2478,6 +3075,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 136,
+"no": 1,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-12"
@@ -2489,6 +3089,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 136,
+"no": 2,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-84"
@@ -2500,6 +3103,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 136,
+"no": 3,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-22"
@@ -2511,6 +3117,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 136,
+"no": 4,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-09"
@@ -2526,6 +3135,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 136,
+"no": 5,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-34"
@@ -2540,6 +3152,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 136,
+"no": 6,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-39"
@@ -2554,6 +3169,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 136,
+"no": 1,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-21"
@@ -2569,6 +3187,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 136,
+"no": 2,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-18"
@@ -2580,6 +3201,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 136,
+"no": 3,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-62"
@@ -2591,6 +3215,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 136,
+"no": 4,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-70"
@@ -2602,6 +3229,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 136,
+"no": 5,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-24"
@@ -2617,6 +3247,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 136,
+"no": 6,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-07"
@@ -2632,6 +3265,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 136,
+"no": 1,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-86"
@@ -2643,6 +3279,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 136,
+"no": 2,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-27"
@@ -2658,6 +3297,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 136,
+"no": 3,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-13"
@@ -2673,6 +3315,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 136,
+"no": 4,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-25"
@@ -2684,6 +3329,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 136,
+"no": 5,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-62"
@@ -2699,6 +3347,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 136,
+"no": 6,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-11"
@@ -2713,6 +3364,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 1,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-32"
@@ -2724,6 +3378,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 10,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-43"
@@ -2735,6 +3392,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 11,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-73"
@@ -2749,6 +3409,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 12,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-43"
@@ -2763,6 +3426,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 13,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-04"
@@ -2774,6 +3440,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 2,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-74"
@@ -2788,6 +3457,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 3,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-10"
@@ -2799,6 +3471,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 4,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-38"
@@ -2813,6 +3488,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 5,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-01"
@@ -2824,6 +3502,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 6,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-04"
@@ -2835,6 +3516,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 7,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-75"
@@ -2846,6 +3530,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 8,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-55"
@@ -2857,6 +3544,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 137,
+"no": 9,
+"year": 2025,
 "kind": "단답형",
 "cards": [
 "pe-42"
@@ -2868,6 +3558,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 137,
+"no": 1,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-22"
@@ -2882,6 +3575,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 137,
+"no": 2,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-02"
@@ -2893,6 +3589,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 137,
+"no": 3,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-18"
@@ -2904,6 +3603,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 137,
+"no": 4,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-05"
@@ -2918,6 +3620,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 137,
+"no": 5,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-21"
@@ -2933,6 +3638,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 137,
+"no": 6,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-99"
@@ -2948,6 +3656,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 137,
+"no": 1,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-49"
@@ -2959,6 +3670,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 137,
+"no": 2,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-10"
@@ -2975,6 +3689,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 137,
+"no": 3,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-92"
@@ -2990,6 +3707,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 137,
+"no": 4,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-20"
@@ -3004,6 +3724,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 137,
+"no": 5,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-54"
@@ -3015,6 +3738,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 137,
+"no": 6,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-02"
@@ -3030,6 +3756,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 137,
+"no": 1,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-16"
@@ -3044,6 +3773,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 137,
+"no": 2,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-48"
@@ -3058,6 +3790,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 137,
+"no": 3,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-17"
@@ -3075,6 +3810,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 137,
+"no": 4,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-25"
@@ -3089,6 +3827,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 137,
+"no": 5,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-93"
@@ -3104,6 +3845,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 137,
+"no": 6,
+"year": 2025,
 "kind": "서술형",
 "cards": [
 "pe-67"
@@ -3118,6 +3862,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 1,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-72"
@@ -3129,6 +3876,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 10,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-92"
@@ -3140,6 +3890,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 11,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-07"
@@ -3154,6 +3907,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 12,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-06"
@@ -3165,6 +3921,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 13,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-35"
@@ -3176,6 +3935,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 2,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-47"
@@ -3187,6 +3949,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 3,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-01"
@@ -3198,6 +3963,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 4,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-58"
@@ -3209,6 +3977,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 5,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-60"
@@ -3220,6 +3991,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 6,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-30"
@@ -3231,6 +4005,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 7,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-03"
@@ -3246,6 +4023,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 8,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-13"
@@ -3257,6 +4037,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 138,
+"no": 9,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-71"
@@ -3273,6 +4056,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 138,
+"no": 1,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-88"
@@ -3284,6 +4070,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 138,
+"no": 2,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-28"
@@ -3295,6 +4084,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 138,
+"no": 3,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-24"
@@ -3311,6 +4103,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 138,
+"no": 4,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-34"
@@ -3322,6 +4117,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 138,
+"no": 5,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-26"
@@ -3333,6 +4131,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 138,
+"no": 6,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-08"
@@ -3344,6 +4145,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 138,
+"no": 1,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-08"
@@ -3355,6 +4159,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 138,
+"no": 2,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-68"
@@ -3366,6 +4173,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 138,
+"no": 3,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-37"
@@ -3377,6 +4187,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 138,
+"no": 4,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-84"
@@ -3392,6 +4205,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 138,
+"no": 5,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-91"
@@ -3406,6 +4222,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 138,
+"no": 6,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-41"
@@ -3417,6 +4236,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 138,
+"no": 1,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-21"
@@ -3432,6 +4254,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 138,
+"no": 2,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-07"
@@ -3446,6 +4271,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 138,
+"no": 3,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-03"
@@ -3457,6 +4285,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 138,
+"no": 4,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-14"
@@ -3472,6 +4303,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 138,
+"no": 5,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-09"
@@ -3483,6 +4317,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 138,
+"no": 6,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-59"
@@ -3494,6 +4331,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 1,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-31"
@@ -3505,6 +4345,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 10,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-36"
@@ -3516,6 +4359,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 11,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-89"
@@ -3527,6 +4373,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 12,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-45"
@@ -3538,6 +4387,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 13,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-17"
@@ -3549,6 +4401,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 2,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-16"
@@ -3563,6 +4418,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 3,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-42"
@@ -3574,6 +4432,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 4,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-59"
@@ -3585,6 +4446,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 5,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-88"
@@ -3596,6 +4460,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 6,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-07"
@@ -3607,6 +4474,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 7,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-06"
@@ -3621,6 +4491,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 8,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-29"
@@ -3632,6 +4505,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 139,
+"no": 9,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-71"
@@ -3648,6 +4524,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 139,
+"no": 1,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-46"
@@ -3662,6 +4541,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 139,
+"no": 2,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-13"
@@ -3677,6 +4559,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 139,
+"no": 3,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-15"
@@ -3688,6 +4573,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 139,
+"no": 4,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-23"
@@ -3703,6 +4591,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 139,
+"no": 5,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-01"
@@ -3719,6 +4610,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 139,
+"no": 6,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-11"
@@ -3730,6 +4624,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 139,
+"no": 1,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-58"
@@ -3746,6 +4643,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 139,
+"no": 2,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-70"
@@ -3757,6 +4657,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 139,
+"no": 3,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-28"
@@ -3768,6 +4671,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 139,
+"no": 4,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-20"
@@ -3782,6 +4688,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 139,
+"no": 5,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-40"
@@ -3793,6 +4702,9 @@
 "parts": [],
 "score": 25,
 "gi": 3,
+"round": 139,
+"no": 6,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-90"
@@ -3804,6 +4716,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 139,
+"no": 1,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-83"
@@ -3819,6 +4734,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 139,
+"no": 2,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-21"
@@ -3834,6 +4752,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 139,
+"no": 3,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-23"
@@ -3845,6 +4766,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 139,
+"no": 4,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-04"
@@ -3856,6 +4780,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 139,
+"no": 5,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-12"
@@ -3870,6 +4797,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 139,
+"no": 6,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-53"
@@ -3881,6 +4811,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 1,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-35"
@@ -3892,6 +4825,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 10,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-66"
@@ -3906,6 +4842,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 11,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-41"
@@ -3922,6 +4861,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 12,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-20"
@@ -3933,6 +4875,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 13,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-06"
@@ -3947,6 +4892,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 2,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-13"
@@ -3961,6 +4909,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 3,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-07"
@@ -3972,6 +4923,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 4,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-44"
@@ -3986,6 +4940,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 5,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-52"
@@ -3997,6 +4954,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 6,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-01"
@@ -4013,6 +4973,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 7,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-09"
@@ -4024,6 +4987,9 @@
 "parts": [],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 8,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-38"
@@ -4038,6 +5004,9 @@
 ],
 "score": 10,
 "gi": 1,
+"round": 140,
+"no": 9,
+"year": 2026,
 "kind": "단답형",
 "cards": [
 "pe-80"
@@ -4054,6 +5023,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 140,
+"no": 1,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-67"
@@ -4065,6 +5037,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 140,
+"no": 2,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-12"
@@ -4080,6 +5055,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 140,
+"no": 3,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-17"
@@ -4091,6 +5069,9 @@
 "parts": [],
 "score": 25,
 "gi": 2,
+"round": 140,
+"no": 4,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-69"
@@ -4105,6 +5086,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 140,
+"no": 5,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-65"
@@ -4120,6 +5104,9 @@
 ],
 "score": 25,
 "gi": 2,
+"round": 140,
+"no": 6,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-57"
@@ -4135,6 +5122,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 140,
+"no": 1,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-68"
@@ -4150,6 +5140,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 140,
+"no": 2,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-87"
@@ -4165,6 +5158,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 140,
+"no": 3,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-04"
@@ -4181,6 +5177,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 140,
+"no": 4,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-19"
@@ -4196,6 +5195,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 140,
+"no": 5,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-40"
@@ -4212,6 +5214,9 @@
 ],
 "score": 25,
 "gi": 3,
+"round": 140,
+"no": 6,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-15"
@@ -4226,6 +5231,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 140,
+"no": 1,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-18"
@@ -4237,6 +5245,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 140,
+"no": 2,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-06"
@@ -4248,6 +5259,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 140,
+"no": 3,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-10"
@@ -4261,6 +5275,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 140,
+"no": 4,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-86"
@@ -4272,6 +5289,9 @@
 "parts": [],
 "score": 25,
 "gi": 4,
+"round": 140,
+"no": 5,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-34"
@@ -4287,6 +5307,9 @@
 ],
 "score": 25,
 "gi": 4,
+"round": 140,
+"no": 6,
+"year": 2026,
 "kind": "서술형",
 "cards": [
 "pe-05"
