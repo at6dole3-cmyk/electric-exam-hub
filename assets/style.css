@@ -177,9 +177,9 @@ button{font-family:inherit}
 }
 .front{background:linear-gradient(160deg,#12263f,#0b1729);color:#fff;border-color:#20395c}
 .front .rank{font-size:11.5px;font-weight:800;color:#7fd8cc;letter-spacing:.06em}
-.front h3{margin:8px 0 0;font-size:17px;line-height:1.42;letter-spacing:-.3px}
-.front .chapter{margin:10px 0 0;font-size:12px;color:#a9bdd8}
-.front .freq{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.front h3{margin:auto 0 0;font-size:17px;line-height:1.42;letter-spacing:-.3px}
+.front .chapter{margin:8px 0 10px;font-size:12px;color:#a9bdd8}
+.front .freq{display:flex;flex-wrap:wrap;gap:6px}
 .front .freq span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:11px;padding:3px 8px;border-radius:999px;color:#d8e5f5}
 .front .flip-hint{margin:12px 0 0;font-size:11.5px;color:#7f95b3}
 .back{transform:rotateY(180deg);background:#fff}
