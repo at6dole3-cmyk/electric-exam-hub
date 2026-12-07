@@ -18,7 +18,7 @@
 <h1 id="top" style="max-width:1000px;margin:0 auto 18px;font-size:18px;color:#0b1729">기술사 기출 도해 렌더 검수 (임시 페이지)</h1>
 <div id="list"></div>
 <script>
-fetch('data/pe_questions.json?v=6').then(function (r) { return r.json(); }).then(function (list) {
+fetch('data/pe_questions.json?v=' + Date.now() + '').then(function (r) { return r.json(); }).then(function (list) {
   var host = document.getElementById('list');
   list.filter(function (q) { return q.svg; }).forEach(function (q) {
     var box = document.createElement('section');
