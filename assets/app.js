@@ -170,7 +170,7 @@
     if (!line) return;
     line.innerHTML = '';
     var items = [
-      '<b>' + S.questions.length + '</b>문항 CBT',
+      '<b>' + S.questions.length.toLocaleString('ko-KR') + '</b>문항 CBT',
       '<b>' + S.cards.length + '</b>선 기술사 답안',
       '<b>' + S.peQuestions.length + '</b>문항 기술사 기출',
       '오답 <b>' + Object.keys(S.wrong).length + '</b>개 저장',
