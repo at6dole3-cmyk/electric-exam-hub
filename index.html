@@ -26,7 +26,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=21">
+<link rel="stylesheet" href="assets/style.css?v=22">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -57,6 +57,7 @@
       <button class="tab is-active" role="tab" aria-selected="true" data-view="quiz">전기기사</button>
       <button class="tab" role="tab" aria-selected="false" data-view="memo">전기기술사</button>
       <button class="tab" role="tab" aria-selected="false" data-view="wrong">오답노트</button>
+      <button class="tab tab-guide" role="tab" aria-selected="false" data-view="guide">자격 안내</button>
     </nav>
   </div>
 </header>
@@ -285,6 +286,118 @@
       </div>
     </div>
   </section>
+
+  <!-- ============ 자격 안내 ============ -->
+  <section id="view-guide" class="view" aria-label="자격 안내" hidden>
+    <div class="hero hero-sm">
+      <div class="wrap">
+        <p class="eyebrow">자격 안내 · 전기기사 / 건축전기설비기술사</p>
+        <h1>무엇을 따면 <span class="hl">무엇이 달라지나</span>,<br>시험 구조와 효용 가치</h1>
+        <p class="lead">두 자격의 시험 방식·법적 권한·진로를 한눈에 비교했습니다. 정리한 내용을 확인하고 지금 준비하는 자격부터 바로 학습을 시작하세요.</p>
+      </div>
+    </div>
+
+    <div class="wrap guide-wrap">
+      <div class="guide-cards">
+        <article class="guide-card">
+          <p class="guide-kicker">국가기술자격 · 한국산업인력공단</p>
+          <h2>전기기사란?</h2>
+          <p class="guide-sub">전기설비의 설계·시공·감리·유지보수를 직접 수행하는 실무 핵심 자격</p>
+          <div class="guide-sec">
+            <h3>시험 구조</h3>
+            <ul>
+              <li><b>필기</b> — 5과목 객관식: 전기자기학 · 전력공학 · 전기기기 · 회로이론 및 제어공학 · 전기설비기술기준</li>
+              <li><b>실기</b> — 필답형: 설비 구성·계산·시공 절차 등을 직접 서술</li>
+            </ul>
+          </div>
+          <div class="guide-sec">
+            <h3>효용 가치</h3>
+            <ul>
+              <li><b>전기안전관리자 선임</b> — 수전설비 용량 제한 없이 선임할 수 있는 법정 필수 인력</li>
+              <li><b>채용 경쟁력</b> — 공기업·대기업 전기직, 빌딩·플랜트 시설관리 채용 우대 및 가산점</li>
+              <li><b>등급 산정</b> — 건설기술인 감리원·시공관리자 경력·등급 산정에 반영</li>
+              <li><b>확장성</b> — 실무 경력을 쌓으면 전기 분야 기술사 응시의 발판</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="guide-card guide-card-tech">
+          <p class="guide-kicker">국가기술자격 · 전기 분야 최고 등급</p>
+          <h2>건축전기설비기술사란?</h2>
+          <p class="guide-sub">시공·설계·감리 분야의 ‘기술 박사’로 불리는 전기 분야 최고 등급 자격</p>
+          <div class="guide-sec">
+            <h3>시험 구조</h3>
+            <ul>
+              <li><b>1차 필기</b> — 1교시 단답형 100분 + 2~4교시 서술형 각 100분, 총 400분</li>
+              <li><b>2차</b> — 구술 면접(1차 필기 합격자 대상)</li>
+            </ul>
+          </div>
+          <div class="guide-sec">
+            <h3>효용 가치</h3>
+            <ul>
+              <li><b>특급기술자 인정</b> — 설계·감리 책임기술인으로서 프로젝트를 총괄</li>
+              <li><b>대형 프로젝트</b> — 대형 건축물·플랜트·데이터센터의 수전·전원설비 설계 및 감리 총괄</li>
+              <li><b>사업 확장</b> — 기술사사무소 개업, 법정 자문, 기술심의위원 활동</li>
+              <li><b>커리어</b> — 업계 최고 수준의 처우와 정년에 구애받지 않는 커리어</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <section class="panel guide-compare" aria-labelledby="guideCompareTitle">
+        <h2 class="panel-title" id="guideCompareTitle">한눈에 보는 비교 — 전기기사 vs 건축전기설비기술사</h2>
+        <div class="dm-table-wrap">
+          <table class="dm-table">
+            <thead>
+              <tr><th>구분</th><th>전기기사</th><th>건축전기설비기술사</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="구분">자격 등급</td>
+                <td data-label="전기기사">국가기술자격 ‘기사’</td>
+                <td data-label="기술사">국가기술자격 ‘기술사’ — 전기 분야 최고 등급</td>
+              </tr>
+              <tr>
+                <td data-label="구분">시험 방식</td>
+                <td data-label="전기기사">필기 5과목 객관식 + 실기 필답형</td>
+                <td data-label="기술사">1차 필기 4교시 총 400분(단답형 + 서술형) + 2차 구술 면접</td>
+              </tr>
+              <tr>
+                <td data-label="구분">난이도·합격률</td>
+                <td data-label="전기기사">중상 — 과목별 학습량이 많고 실기 계산 비중이 큼</td>
+                <td data-label="기술사">최상 — 회차에 따라 한 자릿수까지 내려가는 최고 난도</td>
+              </tr>
+              <tr>
+                <td data-label="구분">법적 권한·선임</td>
+                <td data-label="전기기사">전기안전관리자 선임(수전설비 용량 무제한), 감리원·시공관리자 등급 산정</td>
+                <td data-label="기술사">특급기술자 인정, 설계·감리 책임기술인, 기술사사무소 개업·법정 자문</td>
+              </tr>
+              <tr>
+                <td data-label="구분">주요 진로</td>
+                <td data-label="전기기사">공기업·대기업 전기직, 시설관리, 시공·감리 실무</td>
+                <td data-label="기술사">설계·감리 총괄, 플랜트·데이터센터 전원설비, 기술심의·자문</td>
+              </tr>
+              <tr>
+                <td data-label="구분">학습 출발점</td>
+                <td data-label="전기기사">전기 전공 기초 정리 + 기출 반복</td>
+                <td data-label="기술사">기사 취득 후 실무 경력 + 답안 작성 훈련</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="dm-note">응시 자격·시험 일정·합격 기준은 회차마다 달라질 수 있으므로 한국산업인력공단 큐넷(Q-Net) 공고를 기준으로 확인하세요. 이 페이지는 학습 안내용 요약입니다.</p>
+      </section>
+
+      <section class="guide-cta" aria-labelledby="guideCtaTitle">
+        <h2 id="guideCtaTitle">바로 학습 시작</h2>
+        <p>정리한 내용은 이 암기장의 기출문제로 바로 확인할 수 있습니다.</p>
+        <div class="guide-cta-btns">
+          <button class="btn btn-primary" data-goto="quiz">⚡ 전기기사 기출 풀기</button>
+          <button class="btn btn-ghost" data-goto="memo">📘 전기기술사 기출·100선 보기</button>
+        </div>
+      </section>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -307,6 +420,6 @@
 </footer>
 
 <script src="assets/katex/katex.min.js" defer></script>
-<script src="assets/app.js?v=21" defer></script>
+<script src="assets/app.js?v=22" defer></script>
 </body>
 </html>
