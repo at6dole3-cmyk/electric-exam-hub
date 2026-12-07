@@ -1,21 +1,33 @@
-/* 전기기사·기술사 암기장 — 순수 JS (의존성 없음) */
+/* 전기기사 암기장 · 전기기술사 암기장 — 순수 JS (의존성 없음) */
 (function () {
   'use strict';
 
   var KEY_WRONG = 'eeh:cbt:wrong:v1';
   var KEY_DONE = 'eeh:memo:done:v1';
   var KEY_SET = 'eeh:cbt:settings:v1';
+  var KEY_PE_WRONG = 'eeh:pe:wrong:v1';
   var SUBJECTS = ['전기자기학', '전력공학', '전기기기', '회로이론 및 제어공학', '전기설비기술기준'];
+  var YT_CHANNEL = 'https://www.youtube.com/channel/UCs3SegRvTvwPMO3qzTFH2sg';
+  var YT_EE_1 = 'https://www.youtube.com/playlist?list=PLTiXlPOZ_1ww';
+  var YT_EE_1_VIDEO = 'https://youtube.com/shorts/skX3g6QwHdc';
 
   var S = {
     questions: [],
     cards: [],
+    cardById: {},
+    peQuestions: [],
     wrong: {},
     done: {},
+    peWrong: {},
     settings: { subject: -1, count: 5 },
     quiz: null,
     chapter: 'all',
-    allFlipped: false
+    search: '',
+    allFlipped: false,
+    mode: 'exam',
+    peSet: 'mix',
+    peCount: 5,
+    pe: null
   };
 
   /* ---------- storage ---------- */
@@ -51,19 +63,26 @@
   function loadData() {
     return Promise.all([
       fetch('data/questions.json').then(function (r) { return r.json(); }),
-      fetch('data/flashcards.json?v=100').then(function (r) { return r.json(); })
+      fetch('data/flashcards.json?v=101').then(function (r) { return r.json(); }),
+      fetch('data/pe_questions.json?v=1').then(function (r) { return r.json(); })
     ]).then(function (res) {
       S.questions = res[0];
       S.cards = res[1].slice().sort(function (a, b) { return a.rank - b.rank; });
+      S.cards.forEach(function (c) { S.cardById[c.id] = c; });
+      S.peQuestions = res[2].filter(function (q) { return q.cards && q.cards.length; });
       S.wrong = read(KEY_WRONG, {});
       S.done = read(KEY_DONE, {});
+      S.peWrong = read(KEY_PE_WRONG, {});
       var st = read(KEY_SET, null);
       if (st && typeof st.subject === 'number') S.settings = st;
       buildSubjectChips();
       buildQuizSetup();
       buildMemo();
+      buildPeExam();
       renderWrong();
+      renderPeWrong();
       renderStats();
+      renderSideYt();
     }).catch(function (err) {
       console.error(err);
       var p = $('#quizSetup');
@@ -83,13 +102,27 @@
     line.innerHTML = '';
     var items = [
       '<b>' + S.questions.length + '</b>문항 CBT',
-      '<b>' + S.cards.length + '</b>선 암기카드',
+      '<b>' + S.cards.length + '</b>선 기술사 답안',
+      '<b>' + S.peQuestions.length + '</b>문항 기술사 기출',
       '오답 <b>' + Object.keys(S.wrong).length + '</b>개 저장',
       '암기 완료 <b>' + Object.keys(S.done).length + '/' + S.cards.length + '</b>'
     ];
     items.forEach(function (t) {
       var li = el('li'); li.innerHTML = t; line.appendChild(li);
     });
+  }
+
+  function renderSideYt() {
+    var box = $('#sideYt');
+    if (!box) return;
+    box.innerHTML = '';
+    box.appendChild(el('p', 'yt-title', '▶ 유튜브 해설'));
+    var a = el('a', 'yt-link', '전기 기사·기술사 채널에서 도해 해설 보기');
+    a.href = YT_CHANNEL; a.target = '_blank'; a.rel = 'noopener';
+    box.appendChild(a);
+    var a2 = el('a', 'yt-link', '전기기사 1과목 전기자기학 재생목록');
+    a2.href = YT_EE_1; a2.target = '_blank'; a2.rel = 'noopener';
+    box.appendChild(a2);
   }
 
   /* ---------- tabs ---------- */
@@ -106,22 +139,19 @@
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    if (push && location.hash !== '#' + name) {
-      history.replaceState(null, '', '#' + name);
-    }
+    if (push && location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (name === 'wrong') renderWrong();
+    if (name === 'wrong') { renderWrong(); renderPeWrong(); }
   }
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
     b.addEventListener('click', function () { showView(b.getAttribute('data-view'), true); });
   });
 
-  /* ---------- quiz setup ---------- */
+  /* ---------- CBT setup ---------- */
   function buildSubjectChips() {
     var box = $('#subjectChips');
     if (!box) return;
     box.innerHTML = '';
-    var total = S.questions.length;
     var all = el('button', 'chip', '전과목 랜덤');
     all.setAttribute('data-subject', '-1');
     box.appendChild(all);
@@ -132,24 +162,19 @@
       b.innerHTML = name + '<small>' + n + '문항</small>';
       box.appendChild(b);
     });
-    Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (b, idx) {
+    Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (b) {
       b.addEventListener('click', function () {
         S.settings.subject = parseInt(b.getAttribute('data-subject'), 10);
         write(KEY_SET, S.settings);
         syncChips();
       });
-      if ((idx === 0 && S.settings.subject === -1) ||
-          (idx > 0 && parseInt(b.getAttribute('data-subject'), 10) === S.settings.subject)) {
-        b.classList.add('is-on');
-      }
     });
     syncChips();
   }
 
   function syncChips() {
     Array.prototype.forEach.call(document.querySelectorAll('#subjectChips .chip'), function (b) {
-      var v = parseInt(b.getAttribute('data-subject'), 10);
-      b.classList.toggle('is-on', v === S.settings.subject);
+      b.classList.toggle('is-on', parseInt(b.getAttribute('data-subject'), 10) === S.settings.subject);
     });
     Array.prototype.forEach.call(document.querySelectorAll('#countChips .chip'), function (b) {
       b.classList.toggle('is-on', parseInt(b.getAttribute('data-count'), 10) === S.settings.count);
@@ -158,8 +183,10 @@
     var pc = $('#poolCount');
     if (pc) pc.textContent = '출제 가능 ' + p.length + '문항';
     var start = $('#startBtn');
-    if (start) start.textContent = (S.settings.subject < 0 ? '전과목 랜덤' : SUBJECTS[S.settings.subject]) +
-      ' ' + S.settings.count + '문제 시작';
+    if (start) {
+      start.textContent = (S.settings.subject < 0 ? '전과목 랜덤' : SUBJECTS[S.settings.subject]) +
+        ' ' + S.settings.count + '문제 시작';
+    }
   }
 
   function buildQuizSetup() {
@@ -171,7 +198,6 @@
       });
     });
     syncChips();
-
     $('#startBtn').addEventListener('click', function () { startQuiz(null); });
     $('#wrongStartBtn').addEventListener('click', function () { startQuiz(wrongPool()); });
     $('#nextBtn').addEventListener('click', nextQuestion);
@@ -183,7 +209,7 @@
     $('#retryWrongBtn').addEventListener('click', function () {
       var ids = (S.quiz && S.quiz.wrongIds) || [];
       var list = S.questions.filter(function (q) { return ids.indexOf(q.id) >= 0; });
-      if (!list.length) { alert('틀린 문제가 없습니다. 완벽합니다!'); return; }
+      if (!list.length) { alert('틀린 문제가 없습니다.'); return; }
       startQuiz(shuffle(list));
     });
     $('#homeBtn').addEventListener('click', function () {
@@ -209,17 +235,12 @@
     renderStats();
   }
 
-  /* ---------- quiz play ---------- */
+  /* ---------- CBT play ---------- */
   function startQuiz(list) {
     var items = list && list.length ? shuffle(list) : shuffle(pool());
     if (!items.length) { alert('출제할 문제가 없습니다. 다른 과목을 선택해 주세요.'); return; }
     var count = list && list.length ? items.length : Math.min(S.settings.count, items.length);
-    S.quiz = {
-      items: items.slice(0, count),
-      idx: 0,
-      answers: [],
-      wrongIds: []
-    };
+    S.quiz = { items: items.slice(0, count), idx: 0, answers: [], wrongIds: [] };
     $('#view-quiz').classList.add('is-playing');
     $('#quizSetup').hidden = true;
     $('#quizResult').hidden = true;
@@ -241,15 +262,14 @@
     q.options.forEach(function (text, i) {
       var b = el('button', 'opt');
       b.type = 'button';
-      var n = el('span', 'num', String(i + 1));
-      var t = el('span', 'opt-text', text);
-      b.appendChild(n); b.appendChild(t);
+      b.appendChild(el('span', 'num', String(i + 1)));
+      b.appendChild(el('span', 'opt-text', text));
       b.addEventListener('click', function () { answer(i + 1); });
       box.appendChild(b);
     });
 
-    var fb = $('#qFeedback');
-    fb.hidden = true;
+    $('#qFeedback').hidden = true;
+    $('#fbYt').hidden = true;
     $('#nextBtn').hidden = true;
     $('#nextBtn').textContent = (S.quiz.idx === S.quiz.items.length - 1) ? '결과 보기' : '다음 문제';
   }
@@ -271,10 +291,17 @@
     title.textContent = correct ? '정답입니다' : ('오답 · 정답은 ' + num(q.answer) + ' ' + q.options[q.answer - 1]);
     title.className = 'fb-title ' + (correct ? 'ok' : 'bad');
     $('#fbExplain').textContent = q.explain || '';
+    var yt = $('#fbYt');
+    yt.innerHTML = '';
+    var url = q.subject === 0 ? YT_EE_1_VIDEO : YT_CHANNEL;
+    var label = q.subject === 0 ? '▶ 이 과목 유튜브 해설 영상 보기' : '📺 전기 기사·기술사 유튜브 채널';
+    var a = el('a', 'yt-inline', label);
+    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    yt.appendChild(a);
+    yt.hidden = false;
     $('#qFeedback').hidden = false;
     $('#nextBtn').hidden = false;
     $('#qBar').style.width = ((S.quiz.idx + 1) / S.quiz.items.length * 100) + '%';
-
     recordResult(q.id, correct);
     $('#nextBtn').focus({ preventScroll: true });
   }
@@ -284,8 +311,7 @@
     if (correct) {
       if (rec) {
         rec.n = (rec.n || 1) - 1;
-        if (rec.n <= 0) delete S.wrong[id];
-        else S.wrong[id] = rec;
+        if (rec.n <= 0) delete S.wrong[id]; else S.wrong[id] = rec;
       }
     } else {
       S.wrong[id] = { n: (rec ? rec.n || 1 : 0) + 1, at: Date.now() };
@@ -314,25 +340,23 @@
     var right = 0;
     S.quiz.items.forEach(function (q, i) { if (S.quiz.answers[i] === q.answer) right++; });
     var pct = Math.round(right / total * 100);
-
     $('#quizPlay').hidden = true;
     $('#quizResult').hidden = false;
     $('#scoreNum').textContent = pct;
     $('#scoreRing').style.setProperty('--pct', pct + '%');
-
     var msg = pct >= 90 ? '합격권입니다. 이 감각을 유지하세요.' :
       pct >= 70 ? '좋습니다. 틀린 문제만 한 번 더 풀면 완성입니다.' :
       pct >= 50 ? '절반을 넘겼습니다. 해설을 읽고 오답을 정리해 보세요.' :
       '기본 개념부터 다시 정리해 보세요. 오답노트가 큰 도움이 됩니다.';
     $('#scoreMsg').textContent = right + ' / ' + total + ' 정답 · ' + msg;
-
     var list = $('#resultList');
     list.innerHTML = '';
     S.quiz.items.forEach(function (q, i) {
       var ok = S.quiz.answers[i] === q.answer;
       var item = el('div', 'result-item ' + (ok ? 'ok' : 'bad'));
       item.appendChild(el('p', 'q', (i + 1) + '. ' + q.q));
-      item.appendChild(el('p', 'ans', (ok ? '○ ' : '✕ ') + '내 답 ' + (S.quiz.answers[i] ? num(S.quiz.answers[i]) + ' ' + q.options[S.quiz.answers[i] - 1] : '미응답') +
+      item.appendChild(el('p', 'ans', (ok ? '○ ' : '✕ ') + '내 답 ' +
+        (S.quiz.answers[i] ? num(S.quiz.answers[i]) + ' ' + q.options[S.quiz.answers[i] - 1] : '미응답') +
         ' · 정답 ' + num(q.answer) + ' ' + q.options[q.answer - 1]));
       list.appendChild(item);
     });
@@ -340,7 +364,261 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* ---------- memo ---------- */
+  /* ================= 기술사: 모드 전환 ================= */
+  function setMemoMode(mode) {
+    S.mode = mode;
+    Array.prototype.forEach.call(document.querySelectorAll('.mode-btn'), function (b) {
+      var on = b.getAttribute('data-mode') === mode;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('#peExam').hidden = mode !== 'exam';
+    $('#peCards').hidden = mode !== 'cards';
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.mode-btn'), function (b) {
+    b.addEventListener('click', function () { setMemoMode(b.getAttribute('data-mode')); });
+  });
+
+  /* ================= 기술사: 기출문제 ================= */
+  function cardFreq(q) {
+    var c = S.cardById[q.cards[0]];
+    return c ? c.count : 1;
+  }
+  function cardChapterNo(q) {
+    var c = S.cardById[q.cards[0]];
+    return c ? c.chapterNo : 9;
+  }
+
+  var PE_SETS = [
+    { id: 'mix', label: '빈출 + 저빈출 혼합' },
+    { id: 'freq', label: '빈출 상위(5회 이상)' },
+    { id: 'low', label: '저빈출(1~3회)' },
+    { id: 'short', label: '단답형(1교시)' },
+    { id: 'long', label: '서술형(2~4교시)' },
+    { id: 'ch1', label: '제1장 전기이론' },
+    { id: 'ch2', label: '제2장 전력부하' },
+    { id: 'ch3', label: '제3장 전원설비' },
+    { id: 'ch4', label: '제4장 배전설비' },
+    { id: 'ch5', label: '제5장 반송설비' },
+    { id: 'ch6', label: '제6장 정보설비' },
+    { id: 'ch7', label: '제7장 방재설비' },
+    { id: 'ch8', label: '제8장 기타설비' }
+  ];
+
+  function pePoolFor(setId) {
+    var all = S.peQuestions;
+    switch (setId) {
+      case 'freq': return all.filter(function (q) { return cardFreq(q) >= 5; });
+      case 'low': return all.filter(function (q) { return cardFreq(q) <= 3; });
+      case 'short': return all.filter(function (q) { return q.gi === 1; });
+      case 'long': return all.filter(function (q) { return q.gi > 1; });
+      case 'ch1': case 'ch2': case 'ch3': case 'ch4':
+      case 'ch5': case 'ch6': case 'ch7': case 'ch8':
+        var k = parseInt(setId.slice(2), 10);
+        return all.filter(function (q) { return cardChapterNo(q) === k; });
+      default: return all;
+    }
+  }
+
+  function pickQuestions(setId, count) {
+    if (setId !== 'mix') return shuffle(pePoolFor(setId)).slice(0, count);
+    var high = shuffle(S.peQuestions.filter(function (q) { return cardFreq(q) >= 5; }));
+    var mid = shuffle(S.peQuestions.filter(function (q) { return cardFreq(q) === 4; }));
+    var low = shuffle(S.peQuestions.filter(function (q) { return cardFreq(q) <= 3; }));
+    var nHigh = Math.max(1, Math.round(count * 0.6));
+    var nLow = Math.max(1, count - nHigh - 1);
+    var nMid = count - nHigh - nLow;
+    var out = high.slice(0, nHigh).concat(mid.slice(0, Math.max(0, nMid)), low.slice(0, nLow));
+    if (out.length < count) {
+      out = out.concat(shuffle(S.peQuestions.filter(function (q) { return out.indexOf(q) < 0; })).slice(0, count - out.length));
+    }
+    return shuffle(out).slice(0, count);
+  }
+
+  function buildPeExam() {
+    var box = $('#peSetChips');
+    if (!box) return;
+    box.innerHTML = '';
+    PE_SETS.forEach(function (s) {
+      var b = el('button', 'chip' + (s.id === S.peSet ? ' is-on' : ''), s.label);
+      b.setAttribute('data-set', s.id);
+      b.addEventListener('click', function () {
+        S.peSet = s.id;
+        Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (x) {
+          x.classList.toggle('is-on', x === b);
+        });
+        syncPePool();
+      });
+      box.appendChild(b);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#peCountChips .chip'), function (b) {
+      b.addEventListener('click', function () {
+        S.peCount = parseInt(b.getAttribute('data-count'), 10);
+        Array.prototype.forEach.call(document.querySelectorAll('#peCountChips .chip'), function (x) {
+          x.classList.toggle('is-on', x === b);
+        });
+        syncPePool();
+      });
+    });
+    $('#peStartBtn').addEventListener('click', function () { startPeQuiz(); });
+    $('#peQuitBtn').addEventListener('click', function () {
+      if (S.pe && S.pe.idx > 0 && !window.confirm('지금까지 본 문제 기록만 남기고 그만둘까요?')) return;
+      endPeQuiz(true);
+    });
+    $('#peShowBtn').addEventListener('click', function () { showPeAnswer(); });
+    $('#peDoneBtn').addEventListener('click', function () { markPeDone(); });
+    $('#peAgainBtn').addEventListener('click', function () { savePeWrong(); });
+    $('#peNextBtn').addEventListener('click', function () { nextPeQuestion(); });
+    $('#peRetryBtn').addEventListener('click', function () { startPeQuiz(); });
+    $('#peHomeBtn').addEventListener('click', function () {
+      $('#peResult').hidden = true;
+      $('#peSetup').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    syncPePool();
+  }
+
+  function syncPePool() {
+    var n = pePoolFor(S.peSet).length;
+    var em = $('#pePoolCount');
+    if (em) em.textContent = '출제 가능 ' + n + '문항';
+    var b = $('#peStartBtn');
+    if (b) {
+      var label = PE_SETS.filter(function (s) { return s.id === S.peSet; })[0];
+      b.textContent = (label ? label.label : '기출') + ' ' + S.peCount + '문제 시작';
+    }
+  }
+
+  function startPeQuiz() {
+    var items = pickQuestions(S.peSet, S.peCount);
+    if (!items.length) { alert('출제할 문항이 없습니다. 다른 세트를 선택해 주세요.'); return; }
+    S.pe = { items: items, idx: 0, seen: [], done: [], again: [] };
+    $('#peSetup').hidden = true;
+    $('#peResult').hidden = true;
+    $('#pePlay').hidden = false;
+    renderPeQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderPeQuestion() {
+    var q = S.pe.items[S.pe.idx];
+    if (!q) { endPeQuiz(); return; }
+    var card = S.cardById[q.cards[0]] || { chapter: '', title: '' };
+    $('#peBadgeGi').textContent = q.gi + '교시 · ' + q.kind;
+    $('#peBadgeChapter').textContent = card.chapter;
+    $('#peBadgeScore').textContent = q.score + '점';
+    $('#peProgress').textContent = (S.pe.idx + 1) + ' / ' + S.pe.items.length;
+    $('#peBar').style.width = (S.pe.idx / S.pe.items.length * 100) + '%';
+    $('#peStem').textContent = q.stem;
+    var ul = $('#peParts');
+    ul.innerHTML = '';
+    (q.parts || []).forEach(function (p) {
+      ul.appendChild(el('li', null, p));
+    });
+    ul.hidden = !(q.parts && q.parts.length);
+    $('#peAfter').hidden = true;
+    $('#peShowBtn').closest('.pe-actions').hidden = false;
+    $('#peNextBtn').textContent = (S.pe.idx === S.pe.items.length - 1) ? '세트 마치기' : '다음 문제';
+    S.pe.seen.push(q.id);
+  }
+
+  function showPeAnswer() {
+    var q = S.pe.items[S.pe.idx];
+    var card = S.cardById[q.cards[0]];
+    if (!card) return;
+    openDetail(card);
+    $('#peAfter').hidden = false;
+  }
+
+  function markPeDone() {
+    var q = S.pe.items[S.pe.idx];
+    var cid = q.cards[0];
+    S.done[cid] = true;
+    write(KEY_DONE, S.done);
+    var i = S.pe.again.indexOf(q.id);
+    if (i >= 0) { S.pe.again.splice(i, 1); delete S.peWrong[q.id]; write(KEY_PE_WRONG, S.peWrong); }
+    S.pe.done.push(q.id);
+    updateMemoProgress();
+    nextPeQuestion();
+  }
+
+  function savePeWrong() {
+    var q = S.pe.items[S.pe.idx];
+    S.peWrong[q.id] = { at: Date.now(), cardId: q.cards[0], stem: q.stem };
+    write(KEY_PE_WRONG, S.peWrong);
+    if (S.pe.again.indexOf(q.id) < 0) S.pe.again.push(q.id);
+    renderPeWrong();
+    var btn = $('#peAgainBtn');
+    btn.textContent = '오답노트에 저장됨 ✓';
+    btn.disabled = true;
+    setTimeout(function () { btn.disabled = false; btn.textContent = '다시 볼 문제'; }, 1400);
+  }
+
+  function nextPeQuestion() {
+    S.pe.idx += 1;
+    if (S.pe.idx >= S.pe.items.length) { endPeQuiz(); return; }
+    renderPeQuestion();
+  }
+
+  function endPeQuiz(quit) {
+    if (quit || !S.pe || !S.pe.seen.length) {
+      S.pe = null;
+      $('#pePlay').hidden = true;
+      $('#peSetup').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    $('#pePlay').hidden = true;
+    $('#peResult').hidden = false;
+    $('#peBar').style.width = '100%';
+    var total = S.pe.items.length;
+    $('#peResultMsg').textContent = total + '문제를 확인했습니다 · 이해 완료 ' + S.pe.done.length +
+      '개, 다시 볼 문제 ' + S.pe.again.length + '개. 해설 도해를 다시 보고 싶으면 아래에서 열 수 있습니다.';
+    var list = $('#peResultList');
+    list.innerHTML = '';
+    S.pe.items.forEach(function (q, i) {
+      var card = S.cardById[q.cards[0]] || { title: '' };
+      var item = el('div', 'result-item');
+      item.appendChild(el('p', 'q', (i + 1) + '. ' + card.title));
+      item.appendChild(el('p', 'ans', q.kind + ' · ' + q.score + '점 · ' + (card.chapter || '')));
+      var b = el('button', 'btn btn-ghost btn-sm', '해설 다시 보기');
+      b.type = 'button';
+      b.addEventListener('click', function () { openDetailByCardId(q.cards[0]); });
+      item.appendChild(b);
+      list.appendChild(item);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderPeWrong() {
+    var list = $('#peWrongList');
+    if (!list) return;
+    var recs = Object.keys(S.peWrong).map(function (k) { return S.peWrong[k]; })
+      .sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    var n = $('#peWrongCount');
+    if (n) n.textContent = recs.length;
+    list.innerHTML = '';
+    if (!recs.length) {
+      list.appendChild(el('li', 'empty', '아직 저장된 문제가 없습니다. 기술사 기출문제에서 「다시 볼 문제」를 누르면 여기에 쌓입니다.'));
+      return;
+    }
+    recs.forEach(function (r) {
+      var card = S.cardById[r.cardId];
+      var li = el('li');
+      li.appendChild(el('p', 'meta', card ? card.chapter : '기술사'));
+      li.appendChild(el('p', 'q', r.stem));
+      if (card) {
+        var b = el('button', 'btn btn-ghost btn-sm', '해설 보기');
+        b.type = 'button';
+        b.addEventListener('click', function () { openDetail(card); });
+        li.appendChild(b);
+      }
+      list.appendChild(li);
+    });
+  }
+
+  /* ================= 기술사: 100선 카드 ================= */
   function chapters() {
     var map = {};
     S.cards.forEach(function (c) {
@@ -357,7 +635,7 @@
     all.setAttribute('data-chapter', 'all');
     box.appendChild(all);
     chapters().forEach(function (ch) {
-      var b = el('button', 'chip', ch.replace('장 ', '장 '));
+      var b = el('button', 'chip', ch);
       b.setAttribute('data-chapter', ch);
       box.appendChild(b);
     });
@@ -372,6 +650,14 @@
       });
     });
 
+    var search = $('#cardSearch');
+    if (search) {
+      search.addEventListener('input', function () {
+        S.search = search.value.trim().toLowerCase();
+        renderCards();
+      });
+    }
+
     $('#flipAllBtn').addEventListener('click', function () {
       S.allFlipped = !S.allFlipped;
       Array.prototype.forEach.call(document.querySelectorAll('#cardGrid .card'), function (c) {
@@ -384,6 +670,7 @@
       S.done = {};
       write(KEY_DONE, S.done);
       renderCards();
+      renderStats();
     });
 
     renderCards();
@@ -393,9 +680,17 @@
     var grid = $('#cardGrid');
     if (!grid) return;
     grid.innerHTML = '';
+    var q = S.search;
     var list = S.cards.filter(function (c) {
-      return S.chapter === 'all' || c.chapter === S.chapter;
+      if (S.chapter !== 'all' && c.chapter !== S.chapter) return false;
+      if (!q) return true;
+      return (c.title + ' ' + c.chapter + ' ' + (c.points || []).join(' ')).toLowerCase().indexOf(q) >= 0;
     });
+    if (!list.length) {
+      grid.appendChild(el('p', 'empty', '조건에 맞는 카드가 없습니다.'));
+      updateMemoProgress();
+      return;
+    }
     list.forEach(function (c) {
       var card = el('article', 'card' + (S.done[c.id] ? ' done' : ''));
       card.setAttribute('data-id', c.id);
@@ -404,7 +699,6 @@
       card.setAttribute('aria-label', c.title + ' 카드, 눌러서 뒤집기');
 
       var inner = el('div', 'card-inner');
-
       var front = el('div', 'card-face front');
       front.appendChild(el('span', 'rank', 'RANK ' + c.rank + ' · 빈출 ' + c.count + '회'));
       front.appendChild(el('h3', null, c.title));
@@ -414,23 +708,18 @@
       var back = el('div', 'card-face back');
       back.appendChild(el('h4', null, '핵심 공식 · 서술 포인트'));
       var ul = el('ul');
-      c.points.forEach(function (p) { ul.appendChild(el('li', null, p)); });
+      (c.points || []).forEach(function (p) { ul.appendChild(el('li', null, p)); });
       back.appendChild(ul);
-      var dbtn = el('button', 'detail-btn', '📖 상세 풀이 보기');
+      var dbtn = el('button', 'detail-btn', '📖 상세 답안 · 도해 보기');
       dbtn.type = 'button';
-      dbtn.setAttribute('aria-label', c.title + ' 상세 풀이 보기');
-      dbtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        openDetail(c);
-      });
+      dbtn.addEventListener('click', function (e) { e.stopPropagation(); openDetail(c); });
       back.appendChild(dbtn);
       var mark = el('label', 'mark');
       var cb = document.createElement('input');
       cb.type = 'checkbox';
       cb.checked = !!S.done[c.id];
       cb.addEventListener('change', function () {
-        if (cb.checked) S.done[c.id] = true;
-        else delete S.done[c.id];
+        if (cb.checked) S.done[c.id] = true; else delete S.done[c.id];
         write(KEY_DONE, S.done);
         card.classList.toggle('done', cb.checked);
         updateMemoProgress();
@@ -443,17 +732,14 @@
       inner.appendChild(back);
       card.appendChild(inner);
 
-      function flip() {
-        card.classList.toggle('flipped');
-      }
+      function flip() { card.classList.toggle('flipped'); }
       card.addEventListener('click', function (e) {
-        if (e.target.closest('.mark')) return;
+        if (e.target.closest('.mark') || e.target.closest('.detail-btn')) return;
         flip();
       });
       card.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
       });
-
       grid.appendChild(card);
     });
     updateMemoProgress();
@@ -471,7 +757,7 @@
     renderStats();
   }
 
-  /* ---------- 상세 풀이 모달 ---------- */
+  /* ================= 상세 답안 모달 ================= */
   var modalLastFocus = null;
 
   function detailModal() {
@@ -492,7 +778,7 @@
     title.id = 'dmTitle';
     var x = el('button', 'modal-close', '✕');
     x.type = 'button';
-    x.setAttribute('aria-label', '상세 풀이 닫기');
+    x.setAttribute('aria-label', '상세 답안 닫기');
     x.addEventListener('click', closeDetail);
     head.appendChild(kicker);
     head.appendChild(title);
@@ -508,10 +794,15 @@
     cb.id = 'dmDone';
     mark.appendChild(cb);
     mark.appendChild(el('span', null, '암기 완료'));
+    var yt = el('a', 'yt-btn');
+    yt.id = 'dmYt';
+    yt.target = '_blank';
+    yt.rel = 'noopener';
     var close2 = el('button', 'btn btn-ghost btn-sm', '닫기');
     close2.type = 'button';
     close2.addEventListener('click', closeDetail);
     foot.appendChild(mark);
+    foot.appendChild(yt);
     foot.appendChild(close2);
 
     box.appendChild(head);
@@ -521,6 +812,11 @@
     m.addEventListener('click', function (e) { if (e.target === m) closeDetail(); });
     document.body.appendChild(m);
     return m;
+  }
+
+  function openDetailByCardId(id) {
+    var c = S.cardById[id];
+    if (c) openDetail(c);
   }
 
   function openDetail(c) {
@@ -539,28 +835,52 @@
     pts.appendChild(ul);
     body.appendChild(pts);
 
-    (c.detail || []).forEach(function (para) {
-      var p = el('p', 'dm-para');
-      var m2 = String(para).match(/^([\u2460\u2461\u2462\u2463])\s*([^\u2014]{0,24}?)\s*\u2014\s*([\s\S]*)$/);
-      if (m2) {
-        p.appendChild(el('span', 'dm-ico', m2[1]));
-        p.appendChild(el('strong', null, m2[2].trim()));
-        p.appendChild(document.createTextNode(m2[3]));
-      } else {
-        p.textContent = para;
+    (c.sections || []).forEach(function (sec) {
+      var wrap = el('section', 'dm-sec');
+      wrap.appendChild(el('h3', 'dm-h', sec.h || ''));
+      if (sec.svg) {
+        var fig = el('figure', 'dm-fig');
+        var holder = el('div', 'dm-svg');
+        holder.innerHTML = sec.svg;           // 자체 생성 SVG만 삽입
+        fig.appendChild(holder);
+        if (sec.cap) fig.appendChild(el('figcaption', null, sec.cap));
+        wrap.appendChild(fig);
       }
-      body.appendChild(p);
+      if (sec.head && sec.rows) {
+        if (sec.cap) wrap.appendChild(el('p', 'dm-cap', sec.cap));
+        var t = el('table', 'dm-table');
+        var thead = el('thead');
+        var tr = el('tr');
+        sec.head.forEach(function (h) {
+          var th = el('th', null, h);
+          tr.appendChild(th);
+        });
+        thead.appendChild(tr);
+        t.appendChild(thead);
+        var tbody = el('tbody');
+        sec.rows.forEach(function (row) {
+          var r = el('tr');
+          row.forEach(function (cell) { r.appendChild(el('td', null, cell)); });
+          tbody.appendChild(r);
+        });
+        t.appendChild(tbody);
+        var tw = el('div', 'dm-table-wrap');
+        tw.appendChild(t);
+        wrap.appendChild(tw);
+        if (sec.note) wrap.appendChild(el('p', 'dm-note', sec.note));
+      }
+      if (sec.items && sec.items.length) {
+        var iu = el('ul', 'dm-list');
+        sec.items.forEach(function (it) { iu.appendChild(el('li', null, it)); });
+        wrap.appendChild(iu);
+      }
+      body.appendChild(wrap);
     });
-
-    if (c.exams && c.exams.length) {
-      body.appendChild(el('p', 'dm-exams', '출제 이력: ' + c.exams.join(' · ')));
-    }
 
     var cb = $('#dmDone');
     cb.checked = !!S.done[c.id];
     cb.onchange = function () {
-      if (cb.checked) S.done[c.id] = true;
-      else delete S.done[c.id];
+      if (cb.checked) S.done[c.id] = true; else delete S.done[c.id];
       write(KEY_DONE, S.done);
       var cardEl = document.querySelector('#cardGrid .card[data-id="' + c.id + '"]');
       if (cardEl) {
@@ -571,10 +891,19 @@
       updateMemoProgress();
     };
 
+    var y = $('#dmYt');
+    if (c.youtube && c.youtube.url) {
+      y.textContent = c.youtube.label || '유튜브 해설 보기';
+      y.href = c.youtube.url;
+      y.hidden = false;
+    } else {
+      y.hidden = true;
+    }
+
     m.hidden = false;
     document.body.classList.add('modal-open');
     body.scrollTop = 0;
-    $('#dmBody').parentNode.querySelector('.modal-close').focus();
+    $('.modal-close', m).focus();
   }
 
   function closeDetail() {
@@ -589,7 +918,7 @@
     if (e.key === 'Escape' || e.key === 'Esc') closeDetail();
   });
 
-  /* ---------- wrong note ---------- */
+  /* ================= 오답노트 ================= */
   function renderWrong() {
     var list = $('#wrongList');
     if (!list) return;
@@ -607,7 +936,6 @@
     }
     var qb2 = $('#wrongQuizBtn');
     if (qb2) qb2.disabled = false;
-
     ids.forEach(function (id) {
       var q = S.questions.filter(function (x) { return x.id === id; })[0];
       if (!q) return;
@@ -624,14 +952,21 @@
   if (wqb) wqb.addEventListener('click', function () { startQuiz(wrongPool()); showView('quiz', true); });
   var wcb = $('#wrongClearBtn');
   if (wcb) wcb.addEventListener('click', function () {
-    if (!window.confirm('오답 기록을 모두 지울까요?')) return;
+    if (!window.confirm('CBT 오답 기록을 모두 지울까요?')) return;
     S.wrong = {};
     write(KEY_WRONG, S.wrong);
     renderWrong();
     updateWrongButtons();
   });
+  var pcb = $('#peWrongClearBtn');
+  if (pcb) pcb.addEventListener('click', function () {
+    if (!window.confirm('기술사 「다시 볼 문제」 기록을 모두 지울까요?')) return;
+    S.peWrong = {};
+    write(KEY_PE_WRONG, S.peWrong);
+    renderPeWrong();
+  });
 
-  /* ---------- boot ---------- */
+  /* ================= boot ================= */
   document.addEventListener('DOMContentLoaded', function () {
     loadData();
     var h = (location.hash || '').replace('#', '');

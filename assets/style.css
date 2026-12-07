@@ -272,3 +272,75 @@ body.modal-open{overflow:hidden}
   .panel{padding:16px}
   .card,.card-inner{min-height:430px}
 }
+
+/* ================= 기술사 모드 · 기출문제 ================= */
+.mode-switch{display:flex;gap:8px;margin:16px 0;padding:6px;background:#e9eff9;border-radius:14px}
+.mode-btn{
+  flex:1;border:0;background:transparent;color:#3b5a86;font-weight:800;font-size:14px;
+  padding:11px 10px;border-radius:10px;cursor:pointer;font-family:inherit
+}
+.mode-btn.is-on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(14,32,58,.10)}
+.badge-soft{background:#eef6f4;color:#0b6b5c}
+.badge-amber{background:#fff4e0;color:#8a5300}
+.pe-label{margin:16px 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.pe-parts{margin:0 0 4px;padding-left:18px;color:var(--body);font-size:14px;line-height:1.6}
+.pe-parts li{margin-bottom:5px}
+.pe-plan{margin:14px 0;padding:12px 14px;border-radius:12px;background:#f3f7fe;border:1px dashed #c9d9f3;
+  font-size:13px;color:#3b5477}
+.pe-plan p{margin:0}
+.pe-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pe-actions .btn-block{width:100%}
+.pe-after{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.panel-gap{margin-top:16px}
+.search-row{margin:2px 0 0}
+.search-input{
+  width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:14px;
+  font-family:inherit;background:#fff;color:var(--ink)
+}
+.search-input:focus{outline:2px solid #b9cbe8;outline-offset:1px}
+
+/* 유튜브 링크 */
+.yt-row{margin-top:10px}
+.yt-inline{display:inline-block;font-size:13px;font-weight:700;color:#b40000;text-decoration:none;
+  border:1px solid #f0c4c4;background:#fff6f6;border-radius:9px;padding:7px 11px}
+.yt-inline:hover{background:#ffecec}
+.yt-box{margin-top:14px;padding:12px 13px;border-radius:12px;background:#fff8f8;border:1px solid #f2d4d4}
+.yt-title{margin:0 0 8px;font-size:12px;font-weight:800;color:#b40000;letter-spacing:.02em}
+.yt-link{display:block;font-size:12.5px;color:#8a2b2b;text-decoration:none;margin-bottom:6px}
+.yt-link:hover{text-decoration:underline}
+.yt-btn{display:inline-flex;align-items:center;gap:6px;max-width:min(52%,300px);text-align:left;
+  font-size:12.5px;font-weight:700;color:#b40000;background:#fff6f6;border:1px solid #f0c4c4;
+  border-radius:9px;padding:7px 10px;text-decoration:none;line-height:1.35}
+.yt-btn:hover{background:#ffecec}
+
+/* ================= 상세 답안 모달(도해·도표) ================= */
+.modal-box{width:min(980px,100%);max-height:94vh}
+@media(min-width:900px){.modal-box{max-height:90vh}}
+.dm-sec{margin:0 0 22px;padding-bottom:6px;border-bottom:1px solid #eef2f9}
+.dm-sec:last-child{border-bottom:0}
+.dm-h{margin:0 0 10px;font-size:14.5px;color:var(--navy);letter-spacing:-.2px;
+  display:flex;align-items:center;gap:8px}
+.dm-h::before{content:"";display:inline-block;width:5px;height:16px;border-radius:3px;
+  background:linear-gradient(180deg,var(--brand),var(--teal))}
+.dm-fig{margin:0 0 12px;background:#fbfcff;border:1px solid #e3ebf7;border-radius:14px;padding:10px}
+.dm-svg{width:100%}
+.dm-svg svg{display:block;width:100%;height:auto}
+.dm-fig figcaption{margin:8px 2px 0;font-size:12px;color:var(--muted);line-height:1.5}
+.dm-cap{margin:0 0 8px;font-size:12.5px;font-weight:700;color:#274b80}
+.dm-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 8px;
+  border:1px solid #dfe8f5;border-radius:12px}
+.dm-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px;background:#fff}
+.dm-table th{background:#eef4ff;color:#1c3f77;font-weight:800;text-align:left;padding:9px 10px;
+  border-bottom:1px solid #dbe6f5;white-space:nowrap}
+.dm-table td{padding:9px 10px;border-bottom:1px solid #eef2f8;color:var(--body);vertical-align:top;line-height:1.5}
+.dm-table tr:last-child td{border-bottom:0}
+.dm-table tbody tr:nth-child(even){background:#fafcff}
+.dm-note{margin:0 0 8px;font-size:11.8px;color:var(--muted);line-height:1.55}
+.dm-list{margin:6px 0 0;padding-left:17px;font-size:13.4px;line-height:1.7;color:var(--body)}
+.dm-list li{margin-bottom:5px}
+.modal-foot{flex-wrap:wrap;gap:8px}
+@media (max-width:640px){
+  .dm-h{font-size:13.5px}
+  .dm-table{font-size:11.8px;min-width:440px}
+  .yt-btn{max-width:100%;order:3;width:100%;justify-content:center}
+}
