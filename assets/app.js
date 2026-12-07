@@ -187,6 +187,7 @@
       startQuiz(shuffle(list));
     });
     $('#homeBtn').addEventListener('click', function () {
+      $('#view-quiz').classList.remove('is-playing');
       $('#quizResult').hidden = true;
       $('#quizSetup').hidden = false;
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -219,6 +220,7 @@
       answers: [],
       wrongIds: []
     };
+    $('#view-quiz').classList.add('is-playing');
     $('#quizSetup').hidden = true;
     $('#quizResult').hidden = true;
     $('#quizPlay').hidden = false;
@@ -303,6 +305,7 @@
     var answered = S.quiz ? S.quiz.answers.filter(Boolean).length : 0;
     if (quit || !answered) {
       S.quiz = null;
+      $('#view-quiz').classList.remove('is-playing');
       $('#quizPlay').hidden = true;
       $('#quizSetup').hidden = false;
       window.scrollTo({ top: 0, behavior: 'smooth' });
