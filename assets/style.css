@@ -528,3 +528,6 @@ body.ah-lock{overflow:hidden}
   .ah-btn,.ah-toast{transition:none}
 }
 .ah-btn:focus-visible,.ah-x:focus-visible,.ah-card-x:focus-visible,.ah-ghost:focus-visible{outline:2px solid #2f6bff;outline-offset:2px}
+.dm-mnemo{display:flex;gap:8px;align-items:flex-start;background:#fffbee;border:1px solid #f0e3c2;border-left:3px solid #c8a24a;border-radius:10px;padding:9px 12px;margin:0 0 16px;font-size:12.6px;line-height:1.5;color:#3a4a5e}
+.dm-mnemo-k{flex:0 0 auto;font-weight:800;color:#8a6a1f;font-size:11.6px;letter-spacing:.02em}
+.dm-mnemo-t{flex:1}

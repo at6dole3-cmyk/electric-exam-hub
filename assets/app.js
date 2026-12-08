@@ -132,7 +132,7 @@
   function loadData() {
     return Promise.all([
       fetch('data/questions.json?v=4').then(function (r) { return r.json(); }),
-      fetch('data/flashcards.json?v=104').then(function (r) { return r.json(); }),
+      fetch('data/flashcards.json?v=105').then(function (r) { return r.json(); }),
       fetch('data/pe_questions.json?v=4').then(function (r) { return r.json(); })
     ]).then(function (res) {
       S.questions = res[0];
@@ -1043,6 +1043,13 @@
     (c.points || []).forEach(function (p) { ul.appendChild(el('li', null, p)); });
     pts.appendChild(ul);
     body.appendChild(pts);
+
+    if (c.mnemo) {
+      var mn = el('div', 'dm-mnemo');
+      mn.appendChild(el('span', 'dm-mnemo-k', '암기 팁'));
+      mn.appendChild(el('span', 'dm-mnemo-t', c.mnemo));
+      body.appendChild(mn);
+    }
 
     (c.sections || []).forEach(function (sec) {
       var wrap = el('section', 'dm-sec');
