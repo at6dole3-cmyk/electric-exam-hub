@@ -196,6 +196,33 @@
 
   /* ---------- tabs ---------- */
   var views = ['quiz', 'memo', 'wrong', 'guide'];
+  /* ?tab=pe 처럼 주소로 첫 화면을 정할 수 있게 한다. (pe = 전기기술사)
+     pe/기술사 → memo, cbt/기사 → quiz */
+  var TAB_ALIAS = {
+    pe: 'memo', tech: 'memo', '기술사': 'memo', engineer: 'memo', peexam: 'memo',
+    cbt: 'quiz', ee: 'quiz', '기사': 'quiz', '전기기사': 'quiz',
+    quiz: 'quiz', memo: 'memo', wrong: 'wrong', guide: 'guide'
+  };
+  function viewFromQuery() {
+    var raw = '';
+    try { raw = new URLSearchParams(location.search).get('tab') || ''; } catch (e) { raw = ''; }
+    var key = raw.trim().toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(TAB_ALIAS, key)) return TAB_ALIAS[key];
+    return views.indexOf(key) > -1 ? key : '';
+  }
+  /* 탭을 직접 누르면 주소에서 tab 파라미터를 빼서, 새로고침해도 누른 탭이 유지되게 한다. */
+  function urlForView(name) {
+    var search = location.search;
+    try {
+      var p = new URLSearchParams(search);
+      if (p.has('tab')) {
+        p.delete('tab');
+        var s = p.toString();
+        search = s ? '?' + s : '';
+      }
+    } catch (e) { search = ''; }
+    return search + '#' + name;
+  }
   function showView(name, push) {
     if (views.indexOf(name) < 0) name = 'quiz';
     views.forEach(function (v) {
@@ -208,7 +235,7 @@
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    if (push && location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+    if (push && location.hash !== '#' + name) history.replaceState(null, '', urlForView(name));
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (name === 'wrong') { renderWrong(); renderPeWrong(); }
   }
@@ -1190,8 +1217,10 @@
   /* ================= boot ================= */
   document.addEventListener('DOMContentLoaded', function () {
     loadData();
+    var qv = viewFromQuery();
     var h = (location.hash || '').replace('#', '');
-    if (h) showView(h, false);
+    if (qv) showView(qv, false);
+    else if (h) showView(h, false);
     window.addEventListener('hashchange', function () {
       showView((location.hash || '').replace('#', ''), false);
     });
