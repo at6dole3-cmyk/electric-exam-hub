@@ -1522,7 +1522,7 @@
     if (pw == null) return;
     pw = pw.replace(/\s+/g, '');
     if (!/^\d{2,8}$/.test(pw)) { window.alert('숫자로 된 비밀번호를 입력해 주세요.'); return; }
-    qaSend({ action: 'delete', id: it.id, pw: pw }).then(function (res) {
+    qaSend({ action: 'del', id: it.id, pw: pw }).then(function (res) {
       if (res && res.ok) {
         qaStatus('삭제되었습니다.');
         QA.items = QA.items.filter(function (x) { return x.id !== it.id; });
