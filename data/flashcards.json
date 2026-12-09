@@ -300,9 +300,9 @@
    }
   ],
   "youtube": {
-   "label": "📺 전기 기사·기술사 유튜브 채널",
-   "url": "https://www.youtube.com/channel/UCs3SegRvTvwPMO3qzTFH2sg",
-   "kind": "channel"
+   "label": "▶ 유튜브 해설 쇼츠 보기 (고조파 영향·THD·K-Factor·수동/능동 필터)",
+   "url": "https://youtube.com/shorts/LiCRLzxaglc",
+   "kind": "video"
   },
   "mnemo": "산·영·K·필 — THD 산정·영향(변압기·콘덴서·중성선)·K-Factor·필터"
  },
