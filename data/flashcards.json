@@ -196,9 +196,9 @@
    }
   ],
   "youtube": {
-   "label": "📺 전기 기사·기술사 · 제3장 전원설비 재생목록",
-   "url": "https://www.youtube.com/playlist?list=PLG9XZK01J-p8",
-   "kind": "playlist"
+   "label": "▶ 유튜브 해설 쇼츠 보기 (역률개선용 전력용 콘덴서 & 직렬리액터)",
+   "url": "https://youtube.com/shorts/Yp1twZ-4QXU",
+   "kind": "video"
   },
   "mnemo": "용·리·전·방 — 용량 Qc=P(tanθ₁−tanθ₂)·리액터 6%·단자전압·방전코일"
  },
