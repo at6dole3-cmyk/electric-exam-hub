@@ -44,7 +44,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=28">
+<link rel="stylesheet" href="assets/style.css?v=29">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -85,10 +85,13 @@
       </span>
     </a>
     <nav class="tabs" role="tablist" aria-label="학습 메뉴">
-      <button class="tab is-active" role="tab" aria-selected="true" data-view="quiz">전기기사</button>
-      <button class="tab" role="tab" aria-selected="false" data-view="memo">전기기술사</button>
-      <button class="tab" role="tab" aria-selected="false" data-view="wrong">오답노트</button>
-      <button class="tab tab-guide" role="tab" aria-selected="false" data-view="guide">자격 안내</button>
+      <button class="tab is-active" role="tab" aria-selected="true" data-view="quiz"><span class="tl">전기기사</span><span class="ts">기사</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-view="memo"><span class="tl">전기기술사</span><span class="ts">기술사</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-view="wrong"><span class="tl">오답노트</span><span class="ts">오답</span></button>
+      <!-- Q&A 탭: 백엔드(QA_API) 연결 후 주석 해제
+      <button class="tab" role="tab" aria-selected="false" data-view="qa"><span class="tl">Q&amp;A·건의</span><span class="ts">Q&amp;A</span></button>
+      -->
+      <button class="tab tab-guide" role="tab" aria-selected="false" data-view="guide"><span class="tl">자격 안내</span><span class="ts">자격</span></button>
     </nav>
   </div>
 </header>
@@ -158,6 +161,10 @@
           <button id="quitBtn" class="linkbtn">그만하기</button>
         </div>
         <div class="bar"><div id="qBar" class="bar-fill"></div></div>
+        <div class="q-jump">
+          <div class="q-jump-head"><span>문제 번호</span><em>번호를 누르면 그 문제로 바로 이동합니다</em></div>
+          <div class="q-jump-list" id="qJump" role="group" aria-label="문제 번호 바로가기"></div>
+        </div>
         <h2 id="qText" class="q-text"></h2>
         <div id="qFig" class="q-fig" hidden></div>
         <div id="qOptions" class="options" role="group" aria-label="보기"></div>
@@ -167,7 +174,10 @@
           <div id="fbYt" class="yt-row" hidden></div>
           <a id="fbOpinion" class="opinion-link" href="#" target="_blank" rel="noopener" hidden>💬 의견 · 오류 제보</a>
         </div>
-        <button id="nextBtn" class="btn btn-primary btn-block" hidden>다음 문제</button>
+        <div class="quiz-nav">
+          <button id="prevBtn" class="btn btn-ghost nav-btn" type="button">◀ 이전 문제</button>
+          <button id="nextBtn" class="btn btn-primary nav-btn" type="button">다음 문제 ▶</button>
+        </div>
       </div>
 
       <div id="quizResult" class="panel" hidden>
@@ -262,8 +272,11 @@
             <div class="pe-actions">
               <button id="peDoneBtn" class="btn btn-ghost">이해 완료</button>
               <button id="peAgainBtn" class="btn btn-ghost">다시 볼 문제</button>
-              <button id="peNextBtn" class="btn btn-primary">다음 문제</button>
             </div>
+          </div>
+          <div class="quiz-nav">
+            <button id="pePrevBtn" class="btn btn-ghost nav-btn" type="button">◀ 이전 문제</button>
+            <button id="peNextBtn" class="btn btn-primary nav-btn" type="button">다음 문제 ▶</button>
           </div>
         </div>
 
@@ -458,6 +471,65 @@
       </section>
     </div>
   </section>
+  <!-- ============ Q&A · 건의 게시판 ============ -->
+  <section id="view-qa" class="view" aria-label="Q&A 및 건의 게시판" hidden>
+    <div class="hero hero-sm">
+      <div class="wrap">
+        <p class="eyebrow">Q&amp;A · 건의 게시판</p>
+        <h1>궁금한 것도 <span class="hl">오탈자</span>도,<br>로그인 없이 바로 남기세요</h1>
+        <p class="lead">질문·건의·오탈자 제보를 회원가입이나 로그인 없이 남길 수 있습니다. 남긴 글과 운영자 답변이 아래 목록에 바로 보입니다.</p>
+      </div>
+    </div>
+
+    <div class="wrap qa-grid">
+      <div class="panel">
+        <h2 class="panel-title">글 남기기</h2>
+        <form id="qaForm" novalidate autocomplete="off">
+          <div class="field">
+            <div class="field-head"><span>분류</span><em id="qaCatNow">질문</em></div>
+            <div class="chips" id="qaCats" role="group" aria-label="글 분류">
+              <button type="button" class="chip is-on" data-cat="질문">질문</button>
+              <button type="button" class="chip" data-cat="건의">건의</button>
+              <button type="button" class="chip" data-cat="오탈자 제보">오탈자 제보</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head"><span>닉네임</span><em>선택 · 비우면 익명</em></div>
+            <input id="qaNick" class="qa-input" type="text" maxlength="20" placeholder="익명" aria-label="닉네임(선택)">
+          </div>
+          <div class="field">
+            <div class="field-head"><span>제목</span><em><span id="qaTitleLen">0</span>/80</em></div>
+            <input id="qaTitle" class="qa-input" type="text" maxlength="80" placeholder="예: 2과목 21번 해설이 이해가 안 됩니다" aria-label="제목">
+          </div>
+          <div class="field">
+            <div class="field-head"><span>내용</span><em><span id="qaBodyLen">0</span>/1200</em></div>
+            <textarea id="qaBody" class="qa-input qa-textarea" maxlength="1200" rows="5" placeholder="과목·문제 번호와 함께 어떤 점이 궁금한지 적어 주세요." aria-label="내용"></textarea>
+          </div>
+          <div class="field">
+            <div class="field-head"><span>삭제용 비밀번호</span><em>선택 · 숫자 4자리</em></div>
+            <input id="qaPw" class="qa-input" type="password" inputmode="numeric" maxlength="8" placeholder="나중에 글을 지울 때 필요합니다" aria-label="삭제용 비밀번호(선택)">
+          </div>
+          <input id="qaHp" class="qa-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button id="qaSubmit" class="btn btn-primary btn-block" type="submit">글 남기기</button>
+          <p class="hint" id="qaStatus" role="status" aria-live="polite">광고·비방·개인정보가 담긴 글은 예고 없이 삭제될 수 있습니다.</p>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="qa-list-head">
+          <h2 class="panel-title">최근 글 <span id="qaCount" class="muted"></span></h2>
+          <button id="qaRefresh" class="btn btn-ghost btn-sm" type="button">↻ 새로고침</button>
+        </div>
+        <div class="chips qa-filter" id="qaFilter" role="group" aria-label="목록 필터">
+          <button class="chip is-on" data-filter="all" type="button">전체</button>
+          <button class="chip" data-filter="질문" type="button">질문</button>
+          <button class="chip" data-filter="건의" type="button">건의</button>
+          <button class="chip" data-filter="오탈자 제보" type="button">오탈자 제보</button>
+        </div>
+        <div id="qaList" class="qa-list" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -472,6 +544,9 @@
     </div>
     <div class="footer-links">
       <a href="https://at6dole3-cmyk.github.io/ipo-calc/" target="_blank" rel="noopener">📈 공모주 청약 계산기</a>
+      <!-- Q&A 링크: 백엔드(QA_API) 연결 후 주석 해제
+      <a href="#qa" data-goto="qa">💬 Q&amp;A·건의</a>
+      -->
       <a href="https://www.youtube.com/channel/UCs3SegRvTvwPMO3qzTFH2sg" target="_blank" rel="noopener">유튜브 채널</a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSecEL8gvC9zXo7qTfuXjJbyq5QOgCZWxku86XUJr6jG2xiXqA/viewform?usp=pp_url" target="_blank" rel="noopener">의견·오류 제보</a>
       <a href="privacy.html">개인정보처리방침</a>
@@ -505,7 +580,7 @@
 <div class="ah-toast" id="ahToast" role="status" aria-live="polite"></div>
 
 <script src="assets/katex/katex.min.js" defer></script>
-<script src="assets/app.js?v=28" defer></script>
+<script src="assets/app.js?v=29" defer></script>
 <script src="assets/shortcut.js?v=2" defer></script>
 <script src="assets/share.js?v=1" defer></script>
 </body>

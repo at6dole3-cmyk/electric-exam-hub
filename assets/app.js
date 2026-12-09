@@ -195,13 +195,14 @@
   }
 
   /* ---------- tabs ---------- */
-  var views = ['quiz', 'memo', 'wrong', 'guide'];
+  var views = ['quiz', 'memo', 'wrong', 'qa', 'guide'];
   /* ?tab=pe 처럼 주소로 첫 화면을 정할 수 있게 한다. (pe = 전기기술사)
-     pe/기술사 → memo, cbt/기사 → quiz */
+     pe/기술사 → memo, cbt/기사 → quiz, qa/qna/건의 → qa */
   var TAB_ALIAS = {
     pe: 'memo', tech: 'memo', '기술사': 'memo', engineer: 'memo', peexam: 'memo',
     cbt: 'quiz', ee: 'quiz', '기사': 'quiz', '전기기사': 'quiz',
-    quiz: 'quiz', memo: 'memo', wrong: 'wrong', guide: 'guide'
+    quiz: 'quiz', memo: 'memo', wrong: 'wrong', guide: 'guide',
+    qa: 'qa', qna: 'qa', '건의': 'qa', '질문': 'qa', board: 'qa'
   };
   function viewFromQuery() {
     var raw = '';
@@ -238,6 +239,7 @@
     if (push && location.hash !== '#' + name) history.replaceState(null, '', urlForView(name));
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (name === 'wrong') { renderWrong(); renderPeWrong(); }
+    if (name === 'qa') { qaLoad(); }
   }
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
     b.addEventListener('click', function () { showView(b.getAttribute('data-view'), true); });
@@ -300,6 +302,7 @@
     $('#startBtn').addEventListener('click', function () { startQuiz(null); });
     $('#wrongStartBtn').addEventListener('click', function () { startQuiz(wrongPool()); });
     $('#nextBtn').addEventListener('click', nextQuestion);
+    $('#prevBtn').addEventListener('click', prevQuestion);
     $('#quitBtn').addEventListener('click', function () {
       if (S.quiz && S.quiz.idx > 0 && !window.confirm('지금까지 푼 기록만 남기고 그만둘까요?')) return;
       endQuiz(true);
@@ -370,18 +373,24 @@
       box.appendChild(b);
     });
 
-    $('#qFeedback').hidden = true;
-    $('#fbYt').hidden = true;
-    $('#nextBtn').hidden = true;
-    $('#nextBtn').textContent = (S.quiz.idx === S.quiz.items.length - 1) ? '결과 보기' : '다음 문제';
+    /* 이미 푼 문제로 돌아왔으면 그때 고른 보기·정오답·해설을 그대로 다시 보여 준다 */
+    var picked = S.quiz.answers[S.quiz.idx];
+    if (picked) {
+      paintAnswer(picked, false);
+    } else {
+      $('#qFeedback').hidden = true;
+      $('#fbYt').hidden = true;
+      $('#fbOpinion').hidden = true;
+      $('#qBar').style.width = (S.quiz.idx / S.quiz.items.length * 100) + '%';
+    }
+    renderJump();
+    updateQuizNav();
   }
 
-  function answer(pick) {
+  /* 정답 표시·해설 패널·유튜브/제보 링크를 그린다 (새로 풀 때·되돌아볼 때 공통) */
+  function paintAnswer(pick, moveFocus) {
     var q = S.quiz.items[S.quiz.idx];
-    if (S.quiz.answers[S.quiz.idx]) return;
     var correct = pick === q.answer;
-    S.quiz.answers[S.quiz.idx] = pick;
-    if (!correct) S.quiz.wrongIds.push(q.id);
 
     Array.prototype.forEach.call($('#qOptions').children, function (btn, i) {
       btn.disabled = true;
@@ -414,10 +423,62 @@
     yt.appendChild(a);
     yt.hidden = false;
     $('#qFeedback').hidden = false;
-    $('#nextBtn').hidden = false;
     $('#qBar').style.width = ((S.quiz.idx + 1) / S.quiz.items.length * 100) + '%';
+    if (moveFocus) $('#nextBtn').focus({ preventScroll: true });
+  }
+
+  /* 문제 번호 바로가기 숫자 칩 — 지금 위치, 맞힘, 틀림, 미응답을 구분해 보여 준다 */
+  function renderJump() {
+    var box = $('#qJump');
+    if (!box || !S.quiz) return;
+    box.innerHTML = '';
+    S.quiz.items.forEach(function (q, i) {
+      var picked = S.quiz.answers[i];
+      var cls = 'qnum';
+      if (i === S.quiz.idx) cls += ' is-cur';
+      if (picked) cls += picked === q.answer ? ' ok' : ' bad';
+      var b = el('button', cls, String(i + 1));
+      b.type = 'button';
+      b.setAttribute('aria-label', (i + 1) + '번 문제 · ' +
+        (picked ? (picked === q.answer ? '맞힘' : '틀림') : '미응답'));
+      if (i === S.quiz.idx) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', function () { if (i !== S.quiz.idx) goToQuestion(i); });
+      box.appendChild(b);
+    });
+  }
+
+  function updateQuizNav() {
+    if (!S.quiz) return;
+    var n = S.quiz.items.length;
+    var i = S.quiz.idx;
+    var prev = $('#prevBtn'), next = $('#nextBtn');
+    if (prev) prev.disabled = i <= 0;
+    if (next) next.textContent = i >= n - 1 ? '결과 보기 ▶' : '다음 문제 ▶';
+  }
+
+  function goToQuestion(idx) {
+    if (!S.quiz || idx < 0 || idx >= S.quiz.items.length) return;
+    S.quiz.idx = idx;
+    renderQuestion();
+    scrollToPanel($('#quizPlay'));
+  }
+
+  function scrollToPanel(panel) {
+    if (!panel) return;
+    var top = panel.getBoundingClientRect().top + (window.pageYOffset || 0) - 70;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
+  function answer(pick) {
+    var q = S.quiz.items[S.quiz.idx];
+    if (!q || S.quiz.answers[S.quiz.idx]) return;
+    var correct = pick === q.answer;
+    S.quiz.answers[S.quiz.idx] = pick;
+    if (!correct) S.quiz.wrongIds.push(q.id);
     recordResult(q.id, correct);
-    $('#nextBtn').focus({ preventScroll: true });
+    paintAnswer(pick, true);
+    renderJump();
+    updateQuizNav();
   }
 
   function recordResult(id, correct) {
@@ -435,9 +496,15 @@
   }
 
   function nextQuestion() {
+    if (!S.quiz) return;
+    if (S.quiz.idx >= S.quiz.items.length - 1) { endQuiz(); return; }
     S.quiz.idx += 1;
-    if (S.quiz.idx >= S.quiz.items.length) { endQuiz(); return; }
     renderQuestion();
+    scrollToPanel($('#quizPlay'));
+  }
+
+  function prevQuestion() {
+    if (S.quiz && S.quiz.idx > 0) goToQuestion(S.quiz.idx - 1);
   }
 
   function endQuiz(quit) {
@@ -616,6 +683,7 @@
     $('#peDoneBtn').addEventListener('click', function () { markPeDone(); });
     $('#peAgainBtn').addEventListener('click', function () { savePeWrong(); });
     $('#peNextBtn').addEventListener('click', function () { nextPeQuestion(); });
+    $('#pePrevBtn').addEventListener('click', function () { prevPeQuestion(); });
     $('#peRetryBtn').addEventListener('click', function () { startPeQuiz(); });
     $('#peHomeBtn').addEventListener('click', function () {
       $('#peResult').hidden = true;
@@ -680,10 +748,30 @@
         fig.hidden = true;
       }
     }
-    $('#peAfter').hidden = true;
+    var answeredBefore = S.pe.done.indexOf(q.id) >= 0 || S.pe.again.indexOf(q.id) >= 0;
+    $('#peAfter').hidden = !answeredBefore;
     $('#peShowBtn').closest('.pe-actions').hidden = false;
-    $('#peNextBtn').textContent = (S.pe.idx === S.pe.items.length - 1) ? '세트 마치기' : '다음 문제';
-    S.pe.seen.push(q.id);
+    var ag = $('#peAgainBtn');
+    if (ag) ag.textContent = S.pe.again.indexOf(q.id) >= 0 ? '오답노트에 저장됨 ✓' : '다시 볼 문제';
+    updatePeNav();
+    if (S.pe.seen.indexOf(q.id) < 0) S.pe.seen.push(q.id);
+  }
+
+  /* 기술사 기출도 앞·뒤 문제로 오가며 볼 수 있게 한다 */
+  function updatePeNav() {
+    if (!S.pe) return;
+    var n = S.pe.items.length;
+    var i = S.pe.idx;
+    var prev = $('#pePrevBtn'), next = $('#peNextBtn');
+    if (prev) prev.disabled = i <= 0;
+    if (next) next.textContent = i >= n - 1 ? '세트 마치기 ▶' : '다음 문제 ▶';
+  }
+
+  function prevPeQuestion() {
+    if (!S.pe || S.pe.idx <= 0) return;
+    S.pe.idx -= 1;
+    renderPeQuestion();
+    scrollToPanel($('#pePlay'));
   }
 
   /* 문제 그림 확대 보기 — 자체 생성 SVG만 삽입 */
@@ -729,7 +817,7 @@
     write(KEY_DONE, S.done);
     var i = S.pe.again.indexOf(q.id);
     if (i >= 0) { S.pe.again.splice(i, 1); delete S.peWrong[q.id]; write(KEY_PE_WRONG, S.peWrong); }
-    S.pe.done.push(q.id);
+    if (S.pe.done.indexOf(q.id) < 0) S.pe.done.push(q.id);
     updateMemoProgress();
     nextPeQuestion();
   }
@@ -747,9 +835,11 @@
   }
 
   function nextPeQuestion() {
+    if (!S.pe) return;
+    if (S.pe.idx >= S.pe.items.length - 1) { endPeQuiz(); return; }
     S.pe.idx += 1;
-    if (S.pe.idx >= S.pe.items.length) { endPeQuiz(); return; }
     renderPeQuestion();
+    scrollToPanel($('#pePlay'));
   }
 
   function endPeQuiz(quit) {
@@ -1214,8 +1304,294 @@
     renderPeWrong();
   });
 
+  /* ================= Q&A · 건의 게시판 =================
+     GitHub Pages는 정적 호스팅이라 글 저장은 동주 님 Google Sheets에 붙인
+     Apps Script 웹앱(QA_API)이 맡는다. 로그인 없이 add/list/delete 세 가지만 쓴다. */
+  var QA_API = 'QA_API_PLACEHOLDER';
+  var QA = { cat: '질문', filter: 'all', items: [], loading: false };
+
+  function qaReady() { return QA_API && QA_API.indexOf('https://') === 0; }
+
+  function qaStatus(msg, isErr) {
+    var p = $('#qaStatus');
+    if (!p) return;
+    p.textContent = msg;
+    p.classList.toggle('is-err', !!isErr);
+  }
+
+  function qaAgo(ms) {
+    if (!ms) return '';
+    var d = Date.now() - Number(ms);
+    if (d < 0) d = 0;
+    var m = Math.floor(d / 60000);
+    if (m < 1) return '방금 전';
+    if (m < 60) return m + '분 전';
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + '시간 전';
+    var dd = Math.floor(h / 24);
+    if (dd < 7) return dd + '일 전';
+    var dt = new Date(Number(ms));
+    return (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일';
+  }
+
+  /* JSONP — fetch가 막힐 때를 대비한 목록 읽기 */
+  function qaJsonp(cb) {
+    var name = 'qaJsonp_' + Date.now() + Math.floor(Math.random() * 1000);
+    var s = document.createElement('script');
+    var settled = false;
+    function cleanup() {
+      try { delete window[name]; } catch (e) { window[name] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
+    function done(err, data) {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      cb(err, data);
+    }
+    window[name] = function (data) { done(null, data); };
+    s.onerror = function () { done(new Error('network')); };
+    s.src = QA_API + '?action=list&callback=' + name + '&_=' + Date.now();
+    document.head.appendChild(s);
+    setTimeout(function () { done(new Error('timeout')); }, 12000);
+  }
+
+  /* 보내기 — fetch(JSON) 우선, 막히면 숨은 폼 전송으로 대신한다 */
+  function qaSend(payload) {
+    return fetch(QA_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    }).then(function (r) { return r.text(); }).then(function (t) {
+      try { return JSON.parse(t); } catch (e) { return { ok: true }; }
+    }).catch(function () { return qaFormPost(payload); });
+  }
+
+  function qaFormPost(payload) {
+    return new Promise(function (resolve) {
+      var name = 'qaFrame' + Date.now();
+      var frame = document.createElement('iframe');
+      frame.name = name;
+      frame.style.display = 'none';
+      document.body.appendChild(frame);
+      var f = document.createElement('form');
+      f.method = 'POST';
+      f.action = QA_API;
+      f.target = name;
+      f.style.display = 'none';
+      Object.keys(payload).forEach(function (k) {
+        var i = document.createElement('input');
+        i.type = 'hidden';
+        i.name = k;
+        i.value = payload[k] == null ? '' : String(payload[k]);
+        f.appendChild(i);
+      });
+      document.body.appendChild(f);
+      var settled = false;
+      function done(res) {
+        if (settled) return;
+        settled = true;
+        resolve(res);
+        setTimeout(function () {
+          if (frame.parentNode) frame.parentNode.removeChild(frame);
+          if (f.parentNode) f.parentNode.removeChild(f);
+        }, 1500);
+      }
+      frame.onload = function () { done({ ok: true }); };
+      try { f.submit(); } catch (e) { done({ ok: false, error: '전송하지 못했습니다.' }); }
+      setTimeout(function () { done({ ok: true }); }, 9000);
+    });
+  }
+
+  function qaLoad() {
+    var list = $('#qaList');
+    if (!list) return;
+    if (!qaReady()) {
+      list.innerHTML = '<p class="empty">게시판 서버가 아직 연결되지 않았습니다. 잠시 뒤 다시 열어 주세요.</p>';
+      return;
+    }
+    if (QA.loading) return;
+    QA.loading = true;
+    if (!QA.items.length) list.innerHTML = '<p class="empty">글을 불러오는 중…</p>';
+    fetch(QA_API + '?action=list&_=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (data) { qaRender(data && data.items ? data.items : []); })
+      .catch(function () {
+        qaJsonp(function (err, data) {
+          if (err) qaFail();
+          else qaRender(data && data.items ? data.items : []);
+        });
+      })
+      .then(function () { QA.loading = false; });
+  }
+
+  function qaFail() {
+    var list = $('#qaList');
+    if (!list) return;
+    list.innerHTML = '';
+    var p = el('p', 'empty', '글 목록을 불러오지 못했습니다. 잠시 뒤 「↻ 새로고침」을 눌러 주세요.');
+    list.appendChild(p);
+    var b = el('button', 'btn btn-ghost btn-sm', '↻ 다시 시도');
+    b.type = 'button';
+    b.addEventListener('click', qaLoad);
+    list.appendChild(b);
+  }
+
+  function qaRender(items) {
+    QA.items = (items || []).slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    var box = $('#qaList');
+    if (!box) return;
+    var list = QA.items.filter(function (it) {
+      return QA.filter === 'all' || it.category === QA.filter;
+    });
+    var cnt = $('#qaCount');
+    if (cnt) cnt.textContent = QA.filter === 'all'
+      ? ' ' + QA.items.length + '개'
+      : ' ' + list.length + '개 / 전체 ' + QA.items.length + '개';
+    box.innerHTML = '';
+    if (!list.length) {
+      box.appendChild(el('p', 'empty', QA.items.length
+        ? '이 분류에 올라온 글이 아직 없습니다.'
+        : '아직 올라온 글이 없습니다. 첫 질문을 남겨 주세요.'));
+      return;
+    }
+    list.forEach(function (it) { box.appendChild(qaItem(it)); });
+  }
+
+  function qaItem(it) {
+    var art = el('article', 'qa-item');
+    var top = el('div', 'qa-item-top');
+    var cat = it.category || '질문';
+    top.appendChild(el('span', 'qa-badge ' +
+      (cat === '건의' ? 'is-s' : cat === '오탈자 제보' ? 'is-t' : 'is-q'), cat));
+    top.appendChild(el('span', 'qa-meta', (it.nickname || '익명') + ' · ' + qaAgo(it.at)));
+    var del = el('button', 'qa-del', '삭제');
+    del.type = 'button';
+    del.setAttribute('aria-label', '이 글 삭제');
+    del.addEventListener('click', function () { qaDelete(it); });
+    top.appendChild(del);
+    art.appendChild(top);
+    art.appendChild(el('h3', 'qa-title', it.title || '(제목 없음)'));
+
+    var bodyText = String(it.body || '');
+    var body = el('p', 'qa-body', bodyText);
+    art.appendChild(body);
+    if (bodyText.length > 260 || bodyText.split('\n').length > 6) {
+      body.classList.add('is-clamped');
+      var more = el('button', 'qa-more', '더 보기');
+      more.type = 'button';
+      more.addEventListener('click', function () {
+        var on = body.classList.toggle('is-clamped');
+        more.textContent = on ? '더 보기' : '접기';
+      });
+      art.appendChild(more);
+    }
+    if (it.answer) {
+      var ans = el('div', 'qa-answer');
+      ans.appendChild(el('b', null, '↳ 운영자 답변'));
+      ans.appendChild(el('p', null, it.answer));
+      art.appendChild(ans);
+    }
+    return art;
+  }
+
+  function qaDelete(it) {
+    if (!qaReady()) return;
+    var pw = window.prompt('글을 지우려면 작성할 때 넣은 비밀번호(숫자)를 입력하세요.\n비밀번호 없이 쓴 글은 운영자가 지웁니다.');
+    if (pw == null) return;
+    pw = pw.replace(/\s+/g, '');
+    if (!/^\d{2,8}$/.test(pw)) { window.alert('숫자로 된 비밀번호를 입력해 주세요.'); return; }
+    qaSend({ action: 'delete', id: it.id, pw: pw }).then(function (res) {
+      if (res && res.ok) {
+        qaStatus('삭제되었습니다.');
+        qaLoad();
+      } else {
+        window.alert((res && res.error) || '삭제하지 못했습니다.');
+      }
+    });
+  }
+
+  function qaSubmit(ev) {
+    ev.preventDefault();
+    if (!qaReady()) { qaStatus('게시판 서버가 아직 연결되지 않았습니다.', true); return; }
+    var title = ($('#qaTitle').value || '').trim();
+    var body = ($('#qaBody').value || '').trim();
+    var nick = ($('#qaNick').value || '').trim();
+    var pw = ($('#qaPw').value || '').replace(/\s+/g, '');
+    var hp = ($('#qaHp').value || '').trim();
+    if (title.length < 2) { qaStatus('제목을 2자 이상 적어 주세요.', true); $('#qaTitle').focus(); return; }
+    if (body.length < 2) { qaStatus('내용을 2자 이상 적어 주세요.', true); $('#qaBody').focus(); return; }
+    if (pw && !/^\d{4,8}$/.test(pw)) { qaStatus('삭제용 비밀번호는 숫자 4~8자리로 정해 주세요.', true); $('#qaPw').focus(); return; }
+    var btn = $('#qaSubmit');
+    btn.disabled = true;
+    btn.textContent = '등록 중…';
+    qaSend({ action: 'add', category: QA.cat, nickname: nick, title: title, body: body, pw: pw, hp: hp })
+      .then(function (res) {
+        if (res && res.ok === false) {
+          qaStatus(res.error || '등록하지 못했습니다.', true);
+          return;
+        }
+        $('#qaTitle').value = '';
+        $('#qaBody').value = '';
+        $('#qaPw').value = '';
+        qaCounts();
+        qaStatus('등록되었습니다. 아래 목록에서 확인하세요.');
+        qaLoad();
+      })
+      .catch(function () { qaStatus('등록 중 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.', true); })
+      .then(function () { btn.disabled = false; btn.textContent = '글 남기기'; });
+  }
+
+  function qaCounts() {
+    var t = $('#qaTitle'), b = $('#qaBody');
+    var tl = $('#qaTitleLen'), bl = $('#qaBodyLen');
+    if (t && tl) tl.textContent = t.value.length;
+    if (b && bl) bl.textContent = b.value.length;
+  }
+
+  function qaInit() {
+    var form = $('#qaForm');
+    if (!form) return;
+    form.addEventListener('submit', qaSubmit);
+
+    var cats = $('#qaCats');
+    if (cats) {
+      Array.prototype.forEach.call(cats.querySelectorAll('.chip'), function (b) {
+        b.addEventListener('click', function () {
+          QA.cat = b.getAttribute('data-cat');
+          Array.prototype.forEach.call(cats.querySelectorAll('.chip'), function (x) {
+            x.classList.toggle('is-on', x === b);
+          });
+          var now = $('#qaCatNow');
+          if (now) now.textContent = QA.cat;
+        });
+      });
+    }
+
+    var filter = $('#qaFilter');
+    if (filter) {
+      Array.prototype.forEach.call(filter.querySelectorAll('.chip'), function (b) {
+        b.addEventListener('click', function () {
+          QA.filter = b.getAttribute('data-filter');
+          Array.prototype.forEach.call(filter.querySelectorAll('.chip'), function (x) {
+            x.classList.toggle('is-on', x === b);
+          });
+          qaRender(QA.items);
+        });
+      });
+    }
+
+    var title = $('#qaTitle'), body = $('#qaBody');
+    if (title) title.addEventListener('input', qaCounts);
+    if (body) body.addEventListener('input', qaCounts);
+    var rf = $('#qaRefresh');
+    if (rf) rf.addEventListener('click', qaLoad);
+  }
+
   /* ================= boot ================= */
   document.addEventListener('DOMContentLoaded', function () {
+    qaInit();
     loadData();
     var qv = viewFromQuery();
     var h = (location.hash || '').replace('#', '');
@@ -1223,6 +1599,16 @@
     else if (h) showView(h, false);
     window.addEventListener('hashchange', function () {
       showView((location.hash || '').replace('#', ''), false);
+    });
+
+    /* 좌우 방향키로도 문제를 오갈 수 있게 (입력 중에는 무시) */
+    document.addEventListener('keydown', function (e) {
+      if (!S.quiz || $('#quizPlay').hidden) return;
+      var t = e.target;
+      if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevQuestion(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); nextQuestion(); }
     });
   });
 })();

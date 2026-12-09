@@ -561,3 +561,70 @@ body.ah-lock{overflow:hidden}
 .faq-item p{margin:0 0 13px;font-size:13px;line-height:1.65;color:var(--body);word-break:keep-all}
 @media(max-width:560px){.share-row{gap:7px}.share-note{flex:1 1 100%;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.share-btn,.sh-toast{transition:none}}
+
+/* ===== 문제 번호 바로가기 + 이전·다음 문제 이동 ===== */
+.q-jump{margin:14px 0 4px;border:1px solid var(--line);background:#f8fafd;border-radius:12px;padding:10px 12px 11px}
+.q-jump-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;
+  font-size:12px;font-weight:800;color:#3b5a86;letter-spacing:-.1px}
+.q-jump-head em{font-style:normal;font-weight:600;font-size:11.5px;color:var(--muted);letter-spacing:0}
+.q-jump-list{display:flex;flex-wrap:wrap;gap:6px}
+.qnum{min-width:34px;height:34px;padding:0 8px;border:1px solid #d7e2f2;background:#fff;color:#33507a;
+  border-radius:9px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.12s;
+  -webkit-tap-highlight-color:transparent}
+.qnum:hover{border-color:#a9c0e6;background:#f2f7ff}
+.qnum:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.qnum.ok{border-color:#9fdcc8;background:var(--ok-bg);color:#0b7a55}
+.qnum.bad{border-color:#f1b6b6;background:var(--bad-bg);color:#b93636}
+.qnum.is-cur{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 2px rgba(47,107,255,.22)}
+.qnum.is-cur.ok{background:#0b7a55;border-color:#0b7a55;box-shadow:0 0 0 2px rgba(13,155,108,.22)}
+.qnum.is-cur.bad{background:#b93636;border-color:#b93636;box-shadow:0 0 0 2px rgba(224,72,72,.2)}
+.quiz-nav{display:flex;gap:8px;margin-top:16px}
+.nav-btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;
+  padding-left:10px;padding-right:10px;white-space:nowrap}
+.nav-btn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:400px){
+  .qnum{min-width:31px;height:31px;font-size:12.5px;padding:0 6px}
+  .nav-btn{font-size:13.5px;padding:12px 8px}
+  .q-jump-head em{display:none}
+}
+
+/* ===== Q&A · 건의 게시판 ===== */
+.qa-grid{padding:18px 0 44px;display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media(min-width:960px){.qa-grid{grid-template-columns:400px minmax(0,1fr)}}
+.qa-input{
+  width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:14px;
+  font-family:inherit;background:#fff;color:var(--ink)
+}
+.qa-input:focus{outline:2px solid #b9cbe8;outline-offset:1px}
+.qa-textarea{resize:vertical;min-height:110px;line-height:1.6}
+.qa-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#qaStatus.is-err{color:var(--bad);font-weight:700}
+.qa-list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.qa-list-head .panel-title{margin:0}
+.qa-filter{margin-bottom:12px}
+.qa-list{display:grid;gap:10px}
+.qa-item{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff}
+.qa-item-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.qa-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:-.1px}
+.qa-badge.is-q{background:#eaf1ff;color:#24478e}
+.qa-badge.is-s{background:#eef6f4;color:#0b6b5c}
+.qa-badge.is-t{background:#fff4e0;color:#8a5300}
+.qa-meta{font-size:11.5px;color:var(--muted);flex:1;min-width:0}
+.qa-del{border:0;background:none;color:#9aa9bd;font-size:11.5px;font-family:inherit;
+  padding:2px 4px;cursor:pointer;text-decoration:underline;border-radius:6px}
+.qa-del:hover{color:var(--bad)}
+.qa-title{margin:0 0 5px;font-size:14.5px;line-height:1.45;letter-spacing:-.2px;word-break:keep-all}
+.qa-body{margin:0;font-size:13.4px;line-height:1.65;color:var(--body);white-space:pre-wrap;word-break:break-word}
+.qa-body.is-clamped{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.qa-more{margin-top:4px;border:0;background:none;color:var(--brand-d);font:inherit;font-size:12px;
+  font-weight:700;cursor:pointer;padding:2px 0}
+.qa-answer{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f3f8ff;border-left:3px solid var(--brand)}
+.qa-answer b{display:block;font-size:11.5px;font-weight:800;color:#1c3f77;letter-spacing:.02em;margin-bottom:4px}
+.qa-answer p{margin:0;font-size:13.2px;line-height:1.6;color:var(--body);white-space:pre-wrap}
+
+/* 상단 탭 좁은 화면 축약 라벨 */
+.tab .ts{display:none}
+@media(max-width:520px){
+  .tab .tl{display:none}
+  .tab .ts{display:inline}
+}
