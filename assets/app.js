@@ -1439,6 +1439,13 @@
       .then(function () { QA.loading = false; });
   }
 
+  /* 글을 쓴·지운 직후에는 시트 반영이 조금 늦을 수 있어 한 번 더 불러온다 */
+  function qaReloadSoon() {
+    qaLoad();
+    setTimeout(qaLoad, 1600);
+    setTimeout(qaLoad, 4000);
+  }
+
   function qaFail() {
     var list = $('#qaList');
     if (!list) return;
@@ -1518,7 +1525,9 @@
     qaSend({ action: 'delete', id: it.id, pw: pw }).then(function (res) {
       if (res && res.ok) {
         qaStatus('삭제되었습니다.');
-        qaLoad();
+        QA.items = QA.items.filter(function (x) { return x.id !== it.id; });
+        qaRender(QA.items);
+        qaReloadSoon();
       } else {
         window.alert(qaErr(res));
       }
@@ -1550,7 +1559,14 @@
         $('#qaPw').value = '';
         qaCounts();
         qaStatus('등록되었습니다. 아래 목록에서 확인하세요.');
-        qaLoad();
+        if (res && res.id) {
+          QA.items.unshift({
+            id: res.id, at: Date.now(), category: QA.cat, nickname: nick,
+            title: title, body: body, answer: ''
+          });
+          qaRender(QA.items);
+        }
+        qaReloadSoon();
       })
       .catch(function () { qaStatus('등록 중 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.', true); })
       .then(function () { btn.disabled = false; btn.textContent = '글 남기기'; });
