@@ -1307,10 +1307,23 @@
   /* ================= Q&A · 건의 게시판 =================
      GitHub Pages는 정적 호스팅이라 글 저장은 동주 님 Google Sheets에 붙인
      Apps Script 웹앱(QA_API)이 맡는다. 로그인 없이 add/list/delete 세 가지만 쓴다. */
-  var QA_API = 'QA_API_PLACEHOLDER';
+  var QA_API = 'https://script.google.com/macros/s/AKfycbyP5mbej07BIAwYfoMTEp0pyalXTeQ-lzZV3n341u_HhTD9-dPzLDeF8GAvhvziCtOw6Q/exec';
   var QA = { cat: '질문', filter: 'all', items: [], loading: false };
 
   function qaReady() { return QA_API && QA_API.indexOf('https://') === 0; }
+
+  /* 서버가 돌려주는 오류 코드를 화면 문구로 */
+  var QA_ERR = {
+    pw: '비밀번호가 맞지 않습니다.',
+    nf: '글을 찾지 못했습니다.',
+    spam: '스팸으로 판단되어 등록하지 않았습니다.',
+    short: '제목과 내용을 2자 이상 적어 주세요.'
+  };
+  function qaErr(res) {
+    if (!res) return '처리하지 못했습니다.';
+    if (res.code && QA_ERR[res.code]) return QA_ERR[res.code];
+    return res.error || '처리하지 못했습니다.';
+  }
 
   function qaStatus(msg, isErr) {
     var p = $('#qaStatus');
@@ -1507,7 +1520,7 @@
         qaStatus('삭제되었습니다.');
         qaLoad();
       } else {
-        window.alert((res && res.error) || '삭제하지 못했습니다.');
+        window.alert(qaErr(res));
       }
     });
   }
@@ -1529,7 +1542,7 @@
     qaSend({ action: 'add', category: QA.cat, nickname: nick, title: title, body: body, pw: pw, hp: hp })
       .then(function (res) {
         if (res && res.ok === false) {
-          qaStatus(res.error || '등록하지 못했습니다.', true);
+          qaStatus(qaErr(res), true);
           return;
         }
         $('#qaTitle').value = '';

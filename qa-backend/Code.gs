@@ -126,7 +126,7 @@ function add_(b) {
   }
   var id = 'q' + now.toString(36) + Math.floor(Math.random() * 46656).toString(36);
   var pw = String(b.pw == null ? '' : b.pw).replace(/\D/g, '').slice(0, 8);
-  sh.appendRow([id, now, cat, nick, title, text, pw ? hash_(pw + ':' + id) : '', '', '', '']);
+  sh.appendRow([id, now, cat, nick, title, text, pw ? hash_(pw + id) : '', '', '', '']);
   return { ok: true, id: id };
 }
 
@@ -141,7 +141,7 @@ function del_(b) {
   for (var i = 0; i < rows.length; i++) {
     if (String(rows[i][0]) !== id) continue;
     if (!rows[i][6]) return { ok: false, error: '비밀번호 없이 쓴 글은 운영자만 지울 수 있습니다.' };
-    if (String(rows[i][6]) !== hash_(pw + ':' + id)) return { ok: false, error: '비밀번호가 맞지 않습니다.' };
+    if (String(rows[i][6]) !== hash_(pw + id)) return { ok: false, code: 'pw' };
     sh.getRange(i + 2, 10).setValue('y');
     return { ok: true };
   }
