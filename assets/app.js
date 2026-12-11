@@ -404,10 +404,18 @@
   }
 
   /* ---------- 오늘의 기술사 1문제 + D-Day (2번) ---------- */
+  /* 오늘의 기술사 1문제: 제3장 전원설비(전력설비) 단원 우선 — 4일 중 3일은 전원설비 문제, 1일은 전체에서 */
+  var PE_DAILY_PRIORITY_CHAPTER = '제3장 전원설비';
   function peDailyQuestion(dateStr) {
     if (!S.peQuestions.length) return null;
     var seed = parseInt(String(dateStr).replace(/-/g, ''), 10) || 0;
     var rand = mulberry32(seed);
+    var priority = S.peQuestions.filter(function (q) {
+      return (q.cards || []).some(function (id) { return (S.cardById[id] || {}).chapter === PE_DAILY_PRIORITY_CHAPTER; });
+    });
+    if (priority.length && seed % 4 !== 0) {
+      return priority[Math.floor(rand() * priority.length)];
+    }
     var idx = Math.floor(rand() * S.peQuestions.length);
     return S.peQuestions[idx];
   }
