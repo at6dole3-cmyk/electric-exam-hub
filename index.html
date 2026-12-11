@@ -44,7 +44,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=30">
+<link rel="stylesheet" href="assets/style.css?v=31">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -151,6 +151,16 @@
           <ul id="examScheduleList"></ul>
           <p class="hint">출처: 고용노동부 공고 제2026-518호 「2027년도 국가기술자격 검정시행계획」(2026.11.23) · 큐넷 2027년도 시행계획 공고. 2026년 3회차는 종료됐어요(최종 발표 12.11·12.18). 접수 전 <a href="https://www.q-net.or.kr" target="_blank" rel="noopener">큐넷</a>에서 다시 확인하세요.</p>
         </details>
+        <div class="daily-backup">
+          <h3>학습 기록 백업</h3>
+          <p class="daily-progress-note">기록은 이 기기 브라우저에만 저장돼요. 파일로 백업해 두면 기기를 바꿔도 복원할 수 있어요. 가입은 필요 없어요.</p>
+          <div class="daily-actions">
+            <button id="backupBtn" class="btn btn-ghost" type="button">💾 기록 백업 (파일 저장)</button>
+            <button id="restoreBtn" class="btn btn-ghost" type="button">📂 기록 복원 (파일 선택)</button>
+            <input id="restoreFile" type="file" accept=".json,application/json" hidden>
+          </div>
+          <p class="daily-backup-msg" id="backupMsg" role="status" aria-live="polite"></p>
+        </div>
       </section>
     </div>
 
@@ -172,6 +182,8 @@
         <button id="startBtn" class="btn btn-primary btn-block">문제 풀기 시작</button>
         <button id="wrongStartBtn" class="btn btn-ghost btn-block" hidden>오답만 다시 풀기</button>
         <p class="hint">정답을 고르면 즉시 채점되고 해설이 열립니다. 기록은 이 기기 브라우저에만 저장됩니다.</p>
+        <p class="hint">과목별 기출 페이지: <a href="subjects/electromagnetism.html">전기자기학</a> · <a href="subjects/power-engineering.html">전력공학</a> · <a href="subjects/electrical-machines.html">전기기기</a> · <a href="subjects/circuit-theory.html">회로이론 및 제어공학</a> · <a href="subjects/electrical-codes.html">전기설비기술기준</a></p>
+
       </div>
 
       <div id="quizPlay" class="panel" hidden>
@@ -602,7 +614,7 @@
 <div class="ah-toast" id="ahToast" role="status" aria-live="polite"></div>
 
 <script src="assets/katex/katex.min.js" defer></script>
-<script src="assets/app.js?v=34" defer></script>
+<script src="assets/app.js?v=35" defer></script>
 <script src="assets/shortcut.js?v=2" defer></script>
 </body>
 </html>

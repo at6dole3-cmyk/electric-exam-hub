@@ -670,3 +670,10 @@ body.ah-lock{overflow:hidden}
   .daily-dday{flex:1 1 100%}
   .dday-num{font-size:26px}
 }
+
+/* ================= 학습 기록 백업 (2단계) ================= */
+.daily-backup{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.daily-backup h3{margin:0 0 4px;font-size:14px}
+.daily-backup-msg{margin:10px 0 0;font-size:13px;font-weight:700}
+.daily-backup-msg:empty{display:none}
+.subj-list{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.9}

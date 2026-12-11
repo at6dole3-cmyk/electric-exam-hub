@@ -26,6 +26,9 @@
     { year: 2027, round: 3, apply: '2027-07-20~07-23', writtenStart: '2027-08-13', writtenEnd: '2027-09-01', writtenResult: '2027-09-08', practical: '2027-10-30~11-19 (필답형 11.06)', final: null }
   ];
   var SUBJECTS = ['전기자기학', '전력공학', '전기기기', '회로이론 및 제어공학', '전기설비기술기준'];
+  var SUBJECT_SLUGS = ['electromagnetism', 'power-engineering', 'electrical-machines', 'circuit-theory', 'electrical-codes'];
+  /* 과목 페이지에서 오는 ?subject=슬러그·과목명·번호, ?count=5|10|20, ?start=1 을 읽는다.
+     start=1이 없으면 과목만 선택하고, 있으면 해당 과목으로 바로 문제를 시작한다. */
   var YT_CHANNEL = 'https://www.youtube.com/channel/UCs3SegRvTvwPMO3qzTFH2sg';
   var YT_EE_1 = 'https://www.youtube.com/playlist?list=PLTiXlPOZ_1ww';
   var YT_EE_1_VIDEO = 'https://youtube.com/shorts/skX3g6QwHdc';
@@ -169,6 +172,7 @@
       if (st && typeof st.subject === 'number') S.settings = st;
       buildSubjectChips();
       buildQuizSetup();
+      applySubjectParam();
       buildMemo();
       buildPeExam();
       renderWrong();
@@ -399,6 +403,100 @@
     startQuiz(list);
   }
 
+
+  /* ---------- 과목 파라미터 (?subject= / ?count= / ?start=) ---------- */
+  function subjectFromParam(raw) {
+    if (raw == null) return -1;
+    var key = String(raw).trim().toLowerCase();
+    if (!key) return -1;
+    var i = SUBJECT_SLUGS.indexOf(key);
+    if (i > -1) return i;
+    var n = parseInt(key, 10);
+    if (!isNaN(n) && n >= 0 && n < SUBJECTS.length) return n;
+    var j = SUBJECTS.indexOf(String(raw).trim());
+    if (j > -1) return j;
+    return -1;
+  }
+  function applySubjectParam() {
+    var p;
+    try { p = new URLSearchParams(location.search); } catch (e) { return; }
+    var si = subjectFromParam(p.get('subject'));
+    if (si < 0) return;
+    S.settings.subject = si;
+    var c = parseInt(p.get('count'), 10);
+    if (c === 5 || c === 10 || c === 20) S.settings.count = c;
+    write(KEY_SET, S.settings);
+    syncChips();
+    showView('quiz', false);
+    if (p.get('start') === '1') startQuiz(null);
+  }
+
+  /* ---------- 기록 백업/복원 (2단계) ----------
+     localStorage의 eeh:* 키만 JSON 파일로 내보내고 파일에서 다시 읽어들인다.
+     가입 없이 파일로만 동작하며, 이메일 동기화는 하지 않는다. */
+  var BACKUP_KEYS = [KEY_WRONG, KEY_DONE, KEY_SET, KEY_PE_WRONG, KEY_STREAK, KEY_PROG];
+  var BACKUP_APP = 'electric-exam-hub';
+  function backupMsg(text, ok) {
+    var m = $('#backupMsg');
+    if (m) { m.textContent = text; m.style.color = ok === false ? 'var(--bad)' : 'var(--ok)'; }
+  }
+  function backupRecords() {
+    var records = {}, n = 0;
+    BACKUP_KEYS.forEach(function (k) {
+      var raw = null;
+      try { raw = localStorage.getItem(k); } catch (e) { raw = null; }
+      if (raw == null) return;
+      try { records[k] = JSON.parse(raw); n++; } catch (e) { /* 손상된 값은 건너뛴다 */ }
+    });
+    var payload = { app: BACKUP_APP, version: 1, exportedAt: new Date().toISOString(), records: records };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    var d = new Date();
+    var mm = String(d.getMonth() + 1); if (mm.length < 2) mm = '0' + mm;
+    var dd = String(d.getDate()); if (dd.length < 2) dd = '0' + dd;
+    link.download = 'eeh-backup-' + d.getFullYear() + mm + dd + '.json';
+    document.body.appendChild(link); link.click();
+    setTimeout(function () { URL.revokeObjectURL(link.href); link.remove(); }, 500);
+    backupMsg(n ? '기록 ' + n + '개를 백업 파일로 저장했어요. 파일을 잘 보관해 주세요.' : '저장된 기록이 없어요. 문제를 먼저 풀어 보세요.');
+  }
+  function restoreRecords(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var data;
+      try { data = JSON.parse(reader.result); } catch (e) {
+        backupMsg('복원할 수 없는 파일이에요. 이 사이트에서 백업한 JSON 파일을 선택해 주세요.', false); return;
+      }
+      if (!data || typeof data !== 'object' || !data.records || typeof data.records !== 'object') {
+        backupMsg('복원할 수 없는 파일이에요. 백업 파일 형식이 맞는지 확인해 주세요.', false); return;
+      }
+      if (data.app && data.app !== BACKUP_APP) {
+        backupMsg('이 파일은 이 사이트의 백업 파일이 아니에요.', false); return;
+      }
+      var restored = 0, skipped = 0;
+      BACKUP_KEYS.forEach(function (k) {
+        if (!Object.prototype.hasOwnProperty.call(data.records, k)) return;
+        var v = data.records[k];
+        if (!v || typeof v !== 'object') { skipped++; return; }
+        try { localStorage.setItem(k, JSON.stringify(v)); restored++; } catch (e) { skipped++; }
+      });
+      if (!restored) { backupMsg('복원할 기록이 파일에 없어요. 백업 파일을 다시 확인해 주세요.', false); return; }
+      S.wrong = read(KEY_WRONG, {});
+      S.done = read(KEY_DONE, {});
+      S.peWrong = read(KEY_PE_WRONG, {});
+      S.streak = read(KEY_STREAK, null) || { last: null, count: 0, dates: [], dailyDone: {} };
+      S.progress = read(KEY_PROG, null) || freshProgress();
+      var st = read(KEY_SET, null);
+      if (st && typeof st.subject === 'number') S.settings = st;
+      buildSubjectChips();
+      renderWrong(); renderPeWrong(); renderStats(); renderDaily();
+      backupMsg('기록 ' + restored + '개를 복원했어요.' + (skipped ? ' (건너뛴 항목 ' + skipped + '개)' : '') + ' 진도·오답·연속 학습이 바로 반영됐어요.');
+    };
+    reader.onerror = function () { backupMsg('파일을 읽지 못했어요. 다시 선택해 주세요.', false); };
+    reader.readAsText(file);
+  }
+
   /* ---------- tabs ---------- */
   var views = ['quiz', 'memo', 'wrong', 'qa', 'guide'];
   /* ?tab=pe 처럼 주소로 첫 화면을 정할 수 있게 한다. (pe = 전기기술사)
@@ -509,6 +607,17 @@
     if (db) db.addEventListener('click', startDailyQuiz);
     var dwb = $('#dailyWrongBtn');
     if (dwb) dwb.addEventListener('click', startWrongMock);
+    var bb = $('#backupBtn');
+    if (bb) bb.addEventListener('click', backupRecords);
+    var rb = $('#restoreBtn');
+    var rf = $('#restoreFile');
+    if (rb && rf) {
+      rb.addEventListener('click', function () { rf.click(); });
+      rf.addEventListener('change', function () {
+        if (rf.files && rf.files[0]) restoreRecords(rf.files[0]);
+        rf.value = '';
+      });
+    }
     $('#wrongStartBtn').addEventListener('click', function () { startQuiz(wrongPool()); });
     $('#nextBtn').addEventListener('click', nextQuestion);
     $('#prevBtn').addEventListener('click', prevQuestion);
