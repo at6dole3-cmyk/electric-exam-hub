@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>전기안전관리자 선임료·연봉 계산기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5; --card:#fff; --ink:#141a22; --mut:#5c6875; --line:#d9dfe7;
+  --navy:#101c2c; --navy2:#1a2c44; --amber:#f5a800; --amber2:#ffcf4d;
+  --ok:#0e7c4a; --okbg:#e4f4ec; --warn:#9a6200; --warnbg:#fdf0d3; --bad:#b3261e; --badbg:#fdecea;
+  --chip:#e8edf3; --input:#f7f9fb;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c1118;--card:#161e29;--ink:#edf1f6;--mut:#9aa7b5;--line:#2a3646;--chip:#222e3e;--input:#101722;
+  --okbg:#123325;--warnbg:#3a2d0d;--badbg:#3d1714}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.55;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{min-height:40px;font:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2) 70%);color:#fff;margin:0 -16px;padding:30px 22px 24px;border-radius:0 0 22px 22px;position:relative;overflow:hidden}
+.hero:after{content:"⚡";position:absolute;right:6px;top:-28px;font-size:170px;opacity:.10;transform:rotate(12deg)}
+.hero h1{margin:0;font-size:clamp(25px,5.4vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.2;position:relative;z-index:1}
+.hero h1 em{font-style:normal;color:var(--amber2)}
+.hero p{margin:10px 0 0;color:#c3d0de;font-size:15px;max-width:640px;position:relative;z-index:1}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+.presets button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:700}
+.presets button:active{background:var(--amber);color:#141a22}
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 14px}
+.tabs button{border:2px solid var(--line);background:var(--card);color:var(--mut);border-radius:14px;padding:12px 6px;cursor:pointer;font-weight:800;font-size:15px;line-height:1.3}
+.tabs button small{display:block;font-weight:500;font-size:12px;margin-top:2px}
+.tabs button[aria-selected="true"]{border-color:var(--amber);color:var(--ink);background:var(--card);box-shadow:inset 0 -4px 0 var(--amber)}
+/* layout */
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.grid{grid-template-columns:1.05fr .95fr;align-items:start}.result{position:sticky;top:14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{margin:0 0 4px;font-size:18px;font-weight:900}
+.card .sub{color:var(--mut);font-size:13.5px;margin:0 0 16px}
+label.f{display:block;margin:16px 0 0;font-weight:700;font-size:14.5px}
+label.f:first-of-type{margin-top:0}
+.hint{color:var(--mut);font-size:12.5px;font-weight:400}
+.seg{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.seg button{flex:1 1 auto;border:1.5px solid var(--line);background:var(--input);color:var(--mut);border-radius:11px;padding:9px 10px;cursor:pointer;font-weight:700;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){.seg button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#141a22}}
+.row{display:flex;gap:10px;align-items:center;margin-top:8px}
+.row input[type=range]{flex:1;accent-color:var(--amber);min-height:40px}
+.num{display:flex;align-items:center;gap:6px;background:var(--input);border:1.5px solid var(--line);border-radius:11px;padding:0 12px;flex:none}
+.num input{width:82px;border:0;background:none;color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:17px;text-align:right;outline:none}
+.num span{color:var(--mut);font-size:13px;font-weight:700}
+select{width:100%;margin-top:8px;border:1.5px solid var(--line);background:var(--input);color:var(--ink);border-radius:11px;padding:0 12px;font-weight:700}
+/* result */
+.result{background:var(--navy);color:#fff;border-color:var(--navy)}
+.result h2{color:#fff}.result .sub{color:#a9bacc}
+.big{font-size:clamp(30px,7vw,42px);font-weight:900;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.big em{font-style:normal;color:var(--amber2)}
+.biglabel{color:#a9bacc;font-size:13.5px;font-weight:700;margin-bottom:2px}
+.range{color:#dbe5f0;font-size:15px;margin-top:4px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:12px}
+.kpi b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.kpi span{color:#a9bacc;font-size:12.5px;font-weight:700}
+.verdict{margin-top:16px;border-radius:13px;padding:13px 15px;font-size:14.5px;font-weight:700;line-height:1.5}
+.verdict.ok{background:var(--okbg);color:var(--ok)} .verdict.warn{background:var(--warnbg);color:var(--warn)} .verdict.bad{background:var(--badbg);color:var(--bad)}
+@media(prefers-color-scheme:dark){.verdict.ok{color:#5fd69b}.verdict.warn{color:#ffcf4d}.verdict.bad{color:#ff9a93}}
+.bars{margin-top:18px}
+.bars h3{margin:0 0 10px;font-size:14px;color:#dbe5f0}
+.bar{display:grid;grid-template-columns:96px 1fr auto;gap:9px;align-items:center;margin:7px 0;font-size:13px}
+.bar .track{height:14px;background:rgba(255,255,255,.13);border-radius:99px;overflow:hidden}
+.bar .fill{height:100%;background:var(--amber);border-radius:99px;transition:width .35s}
+.bar .fill.alt{background:#5b7ea6}
+.bar b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.copy{width:100%;margin-top:18px;background:var(--amber);color:#141a22;border:0;border-radius:12px;padding:13px;font-weight:900;cursor:pointer;font-size:15px}
+.copy:active{filter:brightness(.93)}
+/* tables & info */
+section.info{margin-top:26px}
+section.info h2{font-size:20px;font-weight:900;margin:0 0 6px;letter-spacing:-.01em}
+section.info>p{color:var(--mut);margin:0 0 14px;font-size:14.5px}
+.tblwrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 13px;text-align:left;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{background:var(--chip);border-top:0;font-size:13px}
+td.r,th.r{text-align:right}
+tr.hl td{background:var(--warnbg);font-weight:800}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 17px;margin-top:9px}
+summary{cursor:pointer;font-weight:800;padding:13px 0;min-height:40px}
+details p{margin:0 0 15px;color:var(--mut);font-size:14.5px}
+.src{font-size:13px;color:var(--mut);margin-top:26px;line-height:1.9}
+.src a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.note{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;font-size:13.5px;color:var(--mut);margin-top:16px}
+[hidden]{display:none!important}
+@media(max-width:560px){.bar{grid-template-columns:78px 1fr auto}.tabs button{font-size:13.5px}.tabs button small{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>전기안전관리자<br><em>선임료 · 연봉</em> 계산기</h1>
+  <p>건물주면 대행료가 얼마인지, 자격자면 연봉이 얼마인지, 개인대행이면 몇 개를 맡아야 하는지 — 2026년 한국전기안전공사 수수료표와 실제 채용 시세로 계산합니다.</p>
+  <div class="presets" aria-label="빠른 예시">
+    <button data-preset="gas">⛽ 주유소 75kW</button>
+    <button data-preset="shop">🏢 상가빌딩 300kW</button>
+    <button data-preset="factory">🏭 공장 800kW</button>
+    <button data-preset="apt">🏠 아파트 2,100kW</button>
+    <button data-preset="solar">☀️ 태양광 100kW</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="계산 모드">
+  <button role="tab" data-mode="owner" aria-selected="true">🏢 사업주<small>우리 건물 선임료</small></button>
+  <button role="tab" data-mode="worker" aria-selected="false">👷 자격자<small>상주 연봉 추정</small></button>
+  <button role="tab" data-mode="agency" aria-selected="false">🚗 개인대행<small>몇 개 맡으면 얼마</small></button>
+</nav>
+
+<div class="grid">
+  <!-- 입력 -->
+  <div class="card">
+    <!-- 사업주 -->
+    <div data-panel="owner">
+      <h2>우리 건물, 선임료 얼마?</h2>
+      <p class="sub">설비 종류와 용량만 넣으면 선임 의무·대행 가능 여부와 월 대행료를 알려드립니다.</p>
+      <label class="f">설비 종류</label>
+      <div class="seg" id="oType">
+        <button data-v="recv" aria-pressed="true">전기수용설비<br><span class="hint">빌딩·공장·아파트</span></button>
+        <button data-v="solar" aria-pressed="false">태양광 발전</button>
+        <button data-v="gen" aria-pressed="false">비상용 발전기</button>
+      </div>
+      <label class="f">전압 구분</label>
+      <div class="seg" id="oVolt">
+        <button data-v="low" aria-pressed="false">저압 (380V 등)</button>
+        <button data-v="high" aria-pressed="true">고압·특고압 (22.9kV 수전)</button>
+      </div>
+      <label class="f" for="oKwN">설비 용량 <span class="hint">— 수전용량 또는 발전용량</span></label>
+      <div class="row">
+        <input type="range" id="oKw" min="10" max="3000" step="10" value="300" aria-label="용량 슬라이더">
+        <div class="num"><input id="oKwN" type="number" min="1" max="20000" value="300"><span>kW</span></div>
+      </div>
+      <label class="f">계약 방식</label>
+      <div class="seg" id="oPay">
+        <button data-v="0" aria-pressed="true">월납</button>
+        <button data-v="3" aria-pressed="false">3개월 선납 −2%</button>
+        <button data-v="6" aria-pressed="false">6개월 선납 −3%</button>
+        <button data-v="12" aria-pressed="false">12개월 선납 −5%</button>
+      </div>
+      <p class="hint" style="margin-top:14px">선납 할인은 한국전기안전공사 기준입니다. 민간 대행업체는 업체마다 할인율이 다르고, 보통 공사 수수료보다 낮은 견적을 제시합니다.</p>
+    </div>
+
+    <!-- 자격자 -->
+    <div data-panel="worker" hidden>
+      <h2>내 자격·경력으로 연봉 얼마?</h2>
+      <p class="sub">상주(자체선임) 근무 기준입니다. 채용 공고 시세를 경력 구간별로 보간한 추정치예요.</p>
+      <label class="f">보유 자격</label>
+      <div class="seg" id="wLic">
+        <button data-v="func" aria-pressed="false">전기기능사</button>
+        <button data-v="ind" aria-pressed="false">전기산업기사</button>
+        <button data-v="eng" aria-pressed="true">전기기사</button>
+        <button data-v="master" aria-pressed="false">전기기능장</button>
+        <button data-v="pe" aria-pressed="false">전기기술사</button>
+      </div>
+      <label class="f" for="wExpN">자격 취득 후 실무경력</label>
+      <div class="row">
+        <input type="range" id="wExp" min="0" max="25" step="1" value="2" aria-label="경력 슬라이더">
+        <div class="num"><input id="wExpN" type="number" min="0" max="40" value="2"><span>년</span></div>
+      </div>
+      <label class="f" for="wPlace">근무처</label>
+      <select id="wPlace">
+        <option value="apt">아파트 전기과장 (관리사무소)</option>
+        <option value="small" selected>중소 빌딩·공장·병원</option>
+        <option value="large">대형 빌딩·시설관리 전문업체</option>
+        <option value="public">대기업·공기업 (발전사·공항·LH 등)</option>
+        <option value="semi">반도체·이차전지·데이터센터</option>
+      </select>
+      <label class="f">지역 · 근무형태</label>
+      <div class="seg" id="wRegion">
+        <button data-v="1.05" aria-pressed="true">수도권</button>
+        <button data-v="1" aria-pressed="false">광역시</button>
+        <button data-v="0.95" aria-pressed="false">그 외 지방</button>
+      </div>
+      <div class="seg" id="wShift" style="margin-top:7px">
+        <button data-v="1" aria-pressed="true">주간 근무</button>
+        <button data-v="1.1" aria-pressed="false">교대·당직 포함 (+수당)</button>
+      </div>
+    </div>
+
+    <!-- 개인대행 -->
+    <div data-panel="agency" hidden>
+      <h2>개인대행, 몇 개 맡으면 얼마?</h2>
+      <p class="sub">사업장 수와 평균 용량을 넣으면 월 매출과 순수익, 법정 한도 초과 여부를 계산합니다.</p>
+      <label class="f" for="aCntN">담당 사업장 수</label>
+      <div class="row">
+        <input type="range" id="aCnt" min="1" max="30" step="1" value="8" aria-label="사업장 수 슬라이더">
+        <div class="num"><input id="aCntN" type="number" min="1" max="100" value="8"><span>개소</span></div>
+      </div>
+      <label class="f" for="aKwN">사업장 평균 용량</label>
+      <div class="row">
+        <input type="range" id="aKw" min="50" max="1000" step="10" value="250" aria-label="평균 용량 슬라이더">
+        <div class="num"><input id="aKwN" type="number" min="10" max="3000" value="250"><span>kW</span></div>
+      </div>
+      <label class="f">전압 구분 (대부분)</label>
+      <div class="seg" id="aVolt">
+        <button data-v="low" aria-pressed="false">저압</button>
+        <button data-v="high" aria-pressed="true">고압·특고압</button>
+      </div>
+      <label class="f" for="aRateN">수주 단가 수준 <span class="hint">— 전기안전공사 수수료 대비</span></label>
+      <div class="row">
+        <input type="range" id="aRate" min="40" max="110" step="5" value="75" aria-label="단가 수준 슬라이더">
+        <div class="num"><input id="aRateN" type="number" min="10" max="150" value="75"><span>%</span></div>
+      </div>
+      <label class="f" for="aCostN">비용률 <span class="hint">— 차량·유류·보험·협회비·세금 등</span></label>
+      <div class="row">
+        <input type="range" id="aCost" min="0" max="60" step="5" value="25" aria-label="비용률 슬라이더">
+        <div class="num"><input id="aCostN" type="number" min="0" max="90" value="25"><span>%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 결과 -->
+  <div class="card result" aria-live="polite">
+    <div class="biglabel" id="rLabel">월 대행료 (전기안전공사 기준)</div>
+    <div class="big" id="rBig">—</div>
+    <div class="range" id="rRange"></div>
+    <div class="kpis" id="rKpis"></div>
+    <div class="verdict ok" id="rVerdict"></div>
+    <div class="bars"><h3 id="rBarsTitle"></h3><div id="rBars"></div>
+    <p id="barNote" style="color:#8fa2b8;font-size:12px;margin:10px 0 0">* 상주 고용은 연봉 약 5,000만원 기준 월 환산(4대보험 사업주 부담 제외)입니다.</p></div>
+    <button class="copy" id="copyBtn">📋 결과 복사하기</button>
+  </div>
+</div>
+
+<section class="info">
+  <h2>용량별 대행 수수료표 (2026년 전기안전공사)</h2>
+  <p>부가가치세 별도 월 수수료입니다. 지금 입력한 용량 구간이 강조됩니다. 민간 업체 견적은 보통 이보다 낮게 나옵니다.</p>
+  <div class="tblwrap"><table id="feeTable">
+    <thead><tr><th>구분</th><th>용량 구간</th><th class="r">월 수수료</th><th class="r">연 환산</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+
+<section class="info">
+  <h2>자격·경력별 선임 가능 용량</h2>
+  <p>전기안전관리법 시행규칙 별표 8 기준(전기수용설비, 전압 10만V 미만)입니다. 경력은 자격 취득 후 실무경력입니다.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>선임 가능 범위</th><th>필요 자격·경력</th></tr></thead>
+    <tbody>
+      <tr><td><b>모든 용량 (무제한)</b></td><td>전기기술사 / 전기기사·전기기능장 + 2년 / 전기산업기사 + 4년</td></tr>
+      <tr><td>2,000kW 미만</td><td>전기기사·전기기능장 + 1년 / 전기산업기사 + 2년</td></tr>
+      <tr><td>1,500kW 미만</td><td>전기기사·전기기능장 / 전기산업기사 + 1년</td></tr>
+      <tr><td>1,000kW 미만</td><td>전기산업기사 이상 / 전기기능사 + 3년 (담당자 기준 별도 확인)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">💡 <b>핵심 분기점:</b> 전기수용설비는 <b>75kW 이상</b>부터 선임 의무가 생기고, <b>1,000kW 미만</b>까지만 외부 대행이 가능합니다. 1,000kW 이상은 상주 선임(직접 고용 또는 시설관리업체 위탁)이 원칙이에요. 태양광은 20kW 초과부터 선임 의무, 원격감시 조건에서 대행 범위가 넓어집니다.</div>
+</section>
+
+<section class="info">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>대행료가 업체마다 왜 이렇게 다른가요?</summary>
+  <p>법정 고정가격이 아니라, 엔지니어링 대가 기준을 참고해 업체가 자율 제시하는 구조이기 때문입니다. 전기안전공사 수수료와 한국전기기술인협회 안내 대가 사이에도 차이가 있고, 민간 업체는 경쟁 때문에 공사 수수료의 60~90% 수준으로 견적을 내는 경우가 많습니다. 점검 횟수(월 1회~4회), 긴급출동 포함 여부, 정기검사 동행 여부에 따라 달라지니 2~3곳 견적을 비교하세요.</p></details>
+  <details><summary>자격증만 있으면 바로 선임될 수 있나요?</summary>
+  <p>작은 설비는 가능하지만, 모든 용량을 맡는 무제한 선임은 전기기사+실무 2년(산업기사+4년)이 필요합니다. 이 조건을 채우는 순간 아파트·대형 빌딩·공장 채용 시장에서 몸값이 크게 오릅니다. 경력은 한국전기기술인협회에 신고·확인받아야 인정됩니다.</p></details>
+  <details><summary>개인대행은 누구나 할 수 있나요?</summary>
+  <p>전기기사·산업기사 등 자격과 경력 요건을 갖추고 한국전기기술인협회에 개인대행자로 등록해야 합니다. 담당 한도도 정해져 있어요 — 전기수용설비는 1개소 500kW 미만, 담당 합계 1,550kW 미만(시행규칙 제26조)이라, 큰 사업장을 무한정 맡을 수는 없습니다. 등록 요건과 한도는 협회에 반드시 확인하세요.</p></details>
+  <details><summary>선임 안 하면 어떻게 되나요?</summary>
+  <p>전기안전관리법상 선임 의무를 어기면 벌금 등 제재 대상이 되고, 사고가 나면 소유자·점유자의 책임이 커집니다. 자격 없는 사람에게 이름만 빌리는 이른바 자격증 대여도 불법입니다.</p></details>
+  <details><summary>아파트 전기과장 연봉은 왜 공고마다 다른가요?</summary>
+  <p>세대수와 수전용량, 상여금 구조 때문입니다. 실제 공고 예로 수전 2,100kW 아파트 월 367만원(상여 별도), 거제 아파트 월 355만원에 상여 48%, 연봉 4,200~4,500만원 공고가 있습니다. 이 계산기는 이런 공고 시세를 경력별로 보간한 추정치입니다.</p></details>
+</section>
+
+<p class="src">
+  근거 자료 (2026년 12월 확인)<br>
+  · <a href="https://safety.kesco.or.kr/resource/document/elctySafeManageVrsc_2026.pdf" target="_blank" rel="noopener">한국전기안전공사 2026년 전기안전관리대행 수수료표</a><br>
+  · <a href="https://law.go.kr/flDownload.do?bylClsCd=110201&flSeq=135162613&gubun=" target="_blank" rel="noopener">전기안전관리법 시행규칙 별표 8 — 선임기준 및 세부기술자격</a><br>
+  · <a href="https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55241938" target="_blank" rel="noopener">상주 전기안전관리자 채용 공고 예 (연봉 5,100만원)</a><br>
+  · <a href="https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K131412604060012&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet" target="_blank" rel="noopener">아파트 전기과장 채용 공고 예 (월 367만원)</a><br>
+  이 계산기의 금액은 공식 수수료표와 채용 시세를 바탕으로 한 <b>추정치</b>입니다. 실제 계약·채용 조건은 현장 실사와 업체 견적, 관할 기관 확인을 거치세요.
+</p>
+</div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function won(n){return Math.round(n).toLocaleString("ko-KR")+"원"}
+function man(n){ // 만원 단위 표기
+  if(n>=100000000) return (n/100000000).toFixed(2).replace(/\.?0+$/,"")+"억원";
+  return Math.round(n/10000).toLocaleString("ko-KR")+"만원";
+}
+/* 2026 KESCO 수수료 (VAT 별도, 월) */
+var FEE={
+ low:[[50,94900],[100,108500],[200,123700],[300,141500],[400,216100],[Infinity,259200]],
+ high:[[100,134100],[200,166100],[300,184300],[400,269800],[500,319200],[600,421900],[700,542900],[800,656300],[900,814200],[1000,945200],[1250,1236400],[1500,1487600],[2000,2032400],[2500,2705900],[3500,3096900],[4500,3716300],[Infinity,3716300]]
+};
+function fee(volt,kw){var t=FEE[volt];for(var i=0;i<t.length;i++){if(kw<=t[i][0])return t[i][1]}return t[t.length-1][1]}
+function feeLabel(volt,kw){var t=FEE[volt],prev=0;for(var i=0;i<t.length;i++){if(kw<=t[i][0]){return (prev?prev.toLocaleString()+"kW 초과 ~ ":"")+ (t[i][0]===Infinity?"그 이상":t[i][0].toLocaleString()+"kW 이하")}prev=t[i][0]}return ""}
+
+/* 상태 */
+var S={mode:"owner",oType:"recv",oVolt:"high",oPay:0,wLic:"eng",wPlace:"small",wRegion:1.05,wShift:1,aVolt:"high"};
+function seg(id,key,parse){var el=$(id);el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  el.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed","false")});
+  b.setAttribute("aria-pressed","true");S[key]=parse?parse(b.dataset.v):b.dataset.v;render();});}
+function segSet(id,val){$(id).querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.v)===String(val)?"true":"false")})}
+seg("oType","oType");seg("oVolt","oVolt");seg("oPay","oPay",Number);
+seg("wLic","wLic");seg("wRegion","wRegion",Number);seg("wShift","wShift",Number);seg("aVolt","aVolt");
+$("wPlace").addEventListener("change",function(){S.wPlace=this.value;render()});
+function pair(rangeId,numId){var r=$(rangeId),n=$(numId);
+  r.addEventListener("input",function(){n.value=r.value;render()});
+  n.addEventListener("input",function(){var v=Number(n.value)||0;r.value=Math.min(Number(r.max),Math.max(Number(r.min),v));render()});}
+pair("oKw","oKwN");pair("wExp","wExpN");pair("aCnt","aCntN");pair("aKw","aKwN");pair("aRate","aRateN");pair("aCost","aCostN");
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){setMode(b.dataset.mode)})});
+function setMode(m){S.mode=m;
+  document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",String(x.dataset.mode===m))});
+  document.querySelectorAll("[data-panel]").forEach(function(p){p.hidden=p.dataset.panel!==m});
+  render();}
+var PRESETS={gas:{t:"recv",v:"low",kw:75},shop:{t:"recv",v:"high",kw:300},factory:{t:"recv",v:"high",kw:800},
+  apt:{t:"recv",v:"high",kw:2100},solar:{t:"solar",v:"low",kw:100}};
+document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){
+  var p=PRESETS[b.dataset.preset];S.oType=p.t;S.oVolt=p.v;segSet("oType",p.t);segSet("oVolt",p.v);
+  $("oKw").value=Math.min(3000,p.kw);$("oKwN").value=p.kw;setMode("owner");
+  window.scrollTo({top:document.querySelector(".tabs").offsetTop-10,behavior:"smooth"});});});
+
+function kpi(b,s){return '<div class="kpi"><b>'+b+'</b><span>'+s+'</span></div>'}
+function bars(title,items){$("rBarsTitle").textContent=title;
+  var max=Math.max.apply(null,items.map(function(i){return i[1]}))||1;
+  $("rBars").innerHTML=items.map(function(i){
+    return '<div class="bar"><span>'+i[0]+'</span><div class="track"><div class="fill'+(i[3]?" alt":"")+'" style="width:'+Math.max(3,i[1]/max*100)+'%"></div></div><b>'+i[2]+'</b></div>'}).join("");}
+function verdict(cls,html){var v=$("rVerdict");v.className="verdict "+cls;v.innerHTML=html}
+var lastCopy="";
+
+/* ---------- 사업주 ---------- */
+function renderOwner(){
+  var kw=Math.max(1,Number($("oKwN").value)||0), volt=S.oVolt, type=S.oType;
+  var base=fee(volt,kw);
+  var disc=S.oPay===3?.02:S.oPay===6?.03:S.oPay===12?.05:0;
+  var monthly=base*(1-disc), withVat=monthly*1.1;
+  var mLow=base*0.6, mHigh=base*0.9; // 민간 시장 추정 구간
+  $("rLabel").textContent="월 대행료 · 전기안전공사 기준 ("+feeLabel(volt,kw)+", VAT 별도)";
+  $("rBig").innerHTML=won(monthly)+(disc?' <span style="font-size:15px;color:#a9bacc">선납 −'+(disc*100)+'% 적용</span>':"");
+  $("rRange").innerHTML="민간 대행업체 시장 추정 <b>"+won(mLow)+" ~ "+won(mHigh)+"</b> / 월";
+  $("rKpis").innerHTML=
+    kpi(won(withVat),"VAT 포함 월 납부액")+
+    kpi(man(monthly*12),"연간 대행료 (VAT 별도)")+
+    kpi(man(mLow*12)+"~"+man(mHigh*12),"민간 계약 시 연 추정")+
+    kpi(kw.toLocaleString()+" kW",(volt==="low"?"저압":"고압·특고압")+" 설비");
+  /* 의무·대행 판정 */
+  if(type==="recv"&&kw<75) verdict("ok","✅ <b>선임 의무 없음.</b> 전기수용설비 75kW 미만은 전기안전관리자 선임 의무가 없습니다. 다만 정기점검 대상일 수 있으니 확인하세요.");
+  else if(type==="solar"&&kw<=20) verdict("ok","✅ <b>선임 의무 없음.</b> 태양광 20kW 이하는 선임이 면제되고 전기안전공사 점검으로 관리됩니다.");
+  else if(type==="recv"&&kw>=1000) verdict("bad","🏠 <b>대행 불가 — 상주 선임 필요.</b> 전기수용설비 1,000kW 이상은 외부 대행이 안 되고, 자격자를 상주로 선임(직접 고용 또는 시설관리업체 위탁)해야 합니다. 위 금액은 참고용이며, 상주 연봉은 '자격자' 탭에서 확인하세요.");
+  else if(type==="solar"&&kw>=3000) verdict("bad","🏠 <b>대행 불가 — 상주 선임 필요.</b> 태양광 3,000kW 이상(원격감시 기준)은 상주 선임이 원칙입니다.");
+  else if(type==="gen"&&kw>=500) verdict("warn","⚠️ <b>대행 한도 확인 필요.</b> 비상용 예비발전설비는 등록 대행사업자 기준 500kW 미만까지 대행이 가능합니다. 수용설비와 합산되는지 관할에 확인하세요.");
+  else verdict("ok","✅ <b>선임 의무 있음 · 대행 가능.</b> "+(type==="solar"?"태양광은 20kW 초과부터 선임 의무가 있고, 이 용량은 대행 위탁이 가능합니다.":"75kW 이상 1,000kW 미만이라 대행업체·개인대행자·전기안전공사에 위탁할 수 있습니다.")+" 2~3곳 견적을 비교하면 공사 수수료보다 낮게 계약하는 경우가 많습니다.");
+  bars("계약 방식별 월 비용 비교",[
+    ["민간 추정 하한",mLow,won(mLow),1],
+    ["민간 추정 상한",mHigh,won(mHigh),1],
+    ["전기안전공사",monthly,won(monthly),0],
+    ["상주 1명 고용*",4200000,"약 420만원",1]
+  ]);
+  lastCopy="[전기안전관리자 선임료] "+kw.toLocaleString()+"kW "+(volt==="low"?"저압":"고압")+
+    " · 전기안전공사 월 "+won(monthly)+"(VAT 별도), 민간 추정 월 "+won(mLow)+"~"+won(mHigh)+", 연 "+man(monthly*12);
+  highlightFee(volt,kw);
+}
+/* ---------- 자격자 ---------- */
+var PLACE={ /* [초임 하한, 초임 상한, 10년차 하한, 10년차 상한] 만원 */
+  apt:[3400,4000,4300,5200], small:[3200,3800,5000,6500], large:[3800,4500,6500,8500],
+  public:[4500,5500,8500,11000], semi:[5000,6500,10000,14000]};
+var PLACE_N={apt:"아파트 전기과장",small:"중소 빌딩·공장",large:"대형 시설관리",public:"대기업·공기업",semi:"반도체·데이터센터"};
+var LIC={func:{n:"전기기능사",m:.86},ind:{n:"전기산업기사",m:.95},eng:{n:"전기기사",m:1},master:{n:"전기기능장",m:1.05},pe:{n:"전기기술사",m:1.45}};
+function appointLimit(lic,exp){
+  if(lic==="pe")return "모든 용량 (무제한)";
+  if((lic==="eng"||lic==="master")&&exp>=2)return "모든 용량 (무제한)";
+  if(lic==="ind"&&exp>=4)return "모든 용량 (무제한)";
+  if((lic==="eng"||lic==="master")&&exp>=1)return "2,000kW 미만";
+  if(lic==="ind"&&exp>=2)return "2,000kW 미만";
+  if(lic==="eng"||lic==="master")return "1,500kW 미만";
+  if(lic==="ind"&&exp>=1)return "1,500kW 미만";
+  if(lic==="ind")return "1,000kW 미만";
+  if(lic==="func"&&exp>=3)return "1,000kW 미만 (담당자)";
+  return "선임 불가 (보조원·시설기사)";
+}
+function nextStep(lic,exp){
+  if(lic==="pe")return "기술사는 감리·설계까지 영역을 넓히면 연봉 상한이 더 올라갑니다.";
+  if((lic==="eng"||lic==="master")&&exp>=2)return "이미 무제한 선임 자격입니다. 대형 현장·데이터센터로 옮기는 게 연봉 상승의 지름길이에요.";
+  if(lic==="ind"&&exp>=4)return "이미 무제한 선임 자격입니다. 전기기사까지 따면 이직 선택지가 넓어집니다.";
+  if(lic==="eng"||lic==="master")return "무제한 선임까지 실무경력 <b>"+(2-exp)+"년</b> 남았습니다. 이 조건을 채우면 채용 시장에서 몸값이 확 오릅니다.";
+  if(lic==="ind")return "무제한 선임까지 실무경력 <b>"+(4-exp)+"년</b> 남았습니다. 경력은 전기기술인협회에 신고해 두세요.";
+  return "전기기능사는 경력 3년 후 담당자 선임이 가능해지고, 산업기사·기사를 따면 관리자 선임으로 올라갑니다.";
+}
+function renderWorker(){
+  var exp=Math.max(0,Number($("wExpN").value)||0), lic=S.wLic, p=PLACE[S.wPlace];
+  var t=Math.min(exp,15)/10; if(t>1)t=1+(Math.min(exp,15)-10)*0.02; // 10년 이후 완만
+  var lo=(p[0]+(p[2]-p[0])*Math.min(t,1.1))*LIC[lic].m*S.wRegion*S.wShift;
+  var hi=(p[1]+(p[3]-p[1])*Math.min(t,1.1))*LIC[lic].m*S.wRegion*S.wShift;
+  var mid=(lo+hi)/2; // 만원
+  var deduct=Math.min(.2,.09+mid/100000); // 공제율 근사
+  var net=mid*10000/12*(1-deduct);
+  $("rLabel").textContent="예상 연봉 · "+LIC[lic].n+" 경력 "+exp+"년 · "+PLACE_N[S.wPlace];
+  $("rBig").innerHTML="<em>"+man(mid*10000)+"</em> <span style='font-size:16px;color:#a9bacc'>전후</span>";
+  $("rRange").innerHTML="시세 범위 <b>"+man(lo*10000)+" ~ "+man(hi*10000)+"</b> (세전, 상여·수당 포함 추정)";
+  $("rKpis").innerHTML=
+    kpi(man(mid*10000/12),"월급 환산 (세전)")+
+    kpi("약 "+man(net),"월 실수령 추정")+
+    kpi(appointLimit(lic,exp),"선임 가능 용량")+
+    kpi(exp+"년차",LIC[lic].n+" 실무경력");
+  var lim=appointLimit(lic,exp);
+  if(lim.indexOf("무제한")>-1)verdict("ok","✅ <b>무제한 선임 가능.</b> "+nextStep(lic,exp));
+  else if(lim.indexOf("불가")>-1)verdict("warn","⚠️ <b>아직 정식 선임은 어렵습니다.</b> "+nextStep(lic,exp));
+  else verdict("ok","✅ <b>"+lim+" 설비까지 선임 가능.</b> "+nextStep(lic,exp));
+  bars("근무처별 같은 조건 연봉 비교 (중앙값)",Object.keys(PLACE).map(function(k){
+    var q=PLACE[k],v=((q[0]+q[1])/2+((q[2]+q[3])/2-(q[0]+q[1])/2)*Math.min(t,1.1))*LIC[lic].m*S.wRegion*S.wShift;
+    return [PLACE_N[k],v,man(v*10000),k!==S.wPlace];
+  }));
+  lastCopy="[전기안전관리자 연봉 추정] "+LIC[lic].n+" 경력 "+exp+"년 · "+PLACE_N[S.wPlace]+
+    " · 연봉 약 "+man(mid*10000)+" ("+man(lo*10000)+"~"+man(hi*10000)+"), 월 실수령 약 "+man(net)+", 선임 가능: "+lim;
+}
+/* ---------- 개인대행 ---------- */
+function renderAgency(){
+  var cnt=Math.max(1,Number($("aCntN").value)||0), kw=Math.max(1,Number($("aKwN").value)||0);
+  var rate=(Number($("aRateN").value)||0)/100, cost=(Number($("aCostN").value)||0)/100;
+  var per=fee(S.aVolt,kw)*rate, monthly=per*cnt, profit=monthly*(1-cost);
+  var totalKw=cnt*kw;
+  $("rLabel").textContent="월 매출 · "+cnt+"개소 × 평균 "+kw.toLocaleString()+"kW";
+  $("rBig").innerHTML="<em>"+man(monthly)+"</em> <span style='font-size:16px;color:#a9bacc'>/ 월</span>";
+  $("rRange").innerHTML="개소당 평균 <b>"+won(per)+"</b> (공사 수수료의 "+Math.round(rate*100)+"%)";
+  $("rKpis").innerHTML=
+    kpi(man(monthly*12),"연 매출")+
+    kpi(man(profit),"월 순수익 추정")+
+    kpi(man(profit*12),"연 순수익 추정")+
+    kpi(totalKw.toLocaleString()+" kW","담당 합계 용량");
+  if(kw>=500)verdict("bad","⚠️ <b>개인대행 한도 초과.</b> 개인대행자는 전기수용설비 1개소 500kW 미만까지만 맡을 수 있습니다(시행규칙 제26조). 이 규모는 등록 대행사업자 영역이에요.");
+  else if(totalKw>=1550)verdict("bad","⚠️ <b>합계 한도 초과.</b> 개인대행자 담당 합계는 1,550kW 미만이어야 합니다. 지금 입력은 "+totalKw.toLocaleString()+"kW라, 개소 수를 줄이거나 작은 사업장 위주로 구성해야 합니다.");
+  else verdict("ok","✅ <b>법정 한도 안입니다.</b> 1개소 500kW 미만·합계 1,550kW 미만 조건을 만족합니다. 남은 여유는 "+(1550-totalKw).toLocaleString()+"kW, 평균 용량 기준 약 "+Math.max(0,Math.floor((1549-totalKw)/kw))+"개소를 더 맡을 수 있어요. (등록 요건은 전기기술인협회 확인)");
+  bars("사업장 수별 월 순수익",[3,5,8,10,15].map(function(n){
+    var v=per*n*(1-cost);return [n+"개소",v,man(v),n!==cnt];
+  }));
+  lastCopy="[개인대행 수익 추정] "+cnt+"개소 × 평균 "+kw.toLocaleString()+"kW · 월 매출 "+man(monthly)+
+    ", 월 순수익 약 "+man(profit)+", 연 순수익 약 "+man(profit*12)+" (합계 "+totalKw.toLocaleString()+"kW)";
+}
+/* 수수료표 */
+(function(){
+  var rows="";
+  [["low","저압"],["high","고압·특고압"]].forEach(function(g){
+    var prev=0;
+    FEE[g[0]].forEach(function(r){
+      if(r[0]===Infinity&&g[0]==="high")return;
+      var label=r[0]===Infinity?prev.toLocaleString()+"kW 초과":(prev?prev.toLocaleString()+"kW 초과 ~ ":"")+r[0].toLocaleString()+"kW 이하";
+      rows+='<tr data-volt="'+g[0]+'" data-max="'+r[0]+'"><td>'+g[1]+'</td><td>'+label+'</td><td class="r">'+won(r[1])+'</td><td class="r">'+man(r[1]*12)+'</td></tr>';
+      prev=r[0];
+    });
+  });
+  document.querySelector("#feeTable tbody").innerHTML=rows;
+})();
+function highlightFee(volt,kw){
+  var done=false;
+  document.querySelectorAll("#feeTable tbody tr").forEach(function(tr){
+    var hit=!done&&tr.dataset.volt===volt&&kw<=Number(tr.dataset.max);
+    tr.classList.toggle("hl",hit); if(hit)done=true;
+  });
+}
+function render(){
+  $("barNote").hidden=S.mode!=="owner";
+  if(S.mode==="owner")renderOwner();
+  else if(S.mode==="worker")renderWorker();
+  else renderAgency();
+}
+$("copyBtn").addEventListener("click",function(){
+  var btn=this;
+  function done(){btn.textContent="✅ 복사됐어요";setTimeout(function(){btn.textContent="📋 결과 복사하기"},1600)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastCopy).then(done,function(){fallback()})}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=lastCopy;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done()}catch(e){btn.textContent=lastCopy}ta.remove();}
+});
+render();
+</script>
+</body>
+</html>
