@@ -679,3 +679,6 @@ body.ah-lock{overflow:hidden}
 .daily-backup-msg{margin:10px 0 0;font-size:13px;font-weight:700}
 .daily-backup-msg:empty{display:none}
 .subj-list{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.9}
+
+/* 기술사 회차/챕터 바로가기 칩 링크 */
+a.chip{text-decoration:none;display:inline-block}
