@@ -404,9 +404,9 @@
    }
   ],
   "youtube": {
-   "label": "📺 전기 기사·기술사 유튜브 채널",
-   "url": "https://www.youtube.com/channel/UCs3SegRvTvwPMO3qzTFH2sg",
-   "kind": "channel"
+   "label": "▶ 유튜브 해설 쇼츠 보기 (등전위본딩 & 접지·보호도체 단면적 산정 KEC)",
+   "url": "https://youtube.com/shorts/TL-IKWYnhlk",
+   "kind": "video"
   },
   "mnemo": "목·단·주·시 — 본딩 목적·단면적(S≤16→S, S>35→S/2)·주등전위·시설조건"
  },
