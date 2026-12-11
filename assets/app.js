@@ -6,6 +6,25 @@
   var KEY_DONE = 'eeh:memo:done:v1';
   var KEY_SET = 'eeh:cbt:settings:v1';
   var KEY_PE_WRONG = 'eeh:pe:wrong:v1';
+  var KEY_STREAK = 'eeh:streak:v1';
+  var KEY_PROG = 'eeh:cbt:progress:v1';
+
+  /* 시험 일정 — 웹에서 확인한 공고 기준(아래 출처 참고). 날짜를 지어내지 않는다.
+     2026년: 고용노동부 「2026년도 국가기술자격 검정시행계획」(2025.12.4 재공고) 기준,
+       기사 1·2·3회 모두 시행. 1회 필기 1.30~3.3 / 2회 5.9~5.29 / 3회 8.7~9.1,
+       실기 1회 4.18~5.6 / 2회 7.18~8.5 / 3회 10.24~11.13, 최종 발표 6.5·6.12 / 9.4·9.11 / 12.11·12.18.
+     2027년: 고용노동부 공고 제2026-518호 「2027년도 국가기술자격 검정시행계획」(2026.11.23)
+       · 큐넷 2027년도 시행계획 공고(제2026-195호, 2026.11.27) 기준.
+       1회 필기 2.12~3.2(필답형 4.18) / 2회 필기 5.7~5.26(필답형 7.10) / 3회 필기 8.13~9.1(필답형 11.6).
+       3회 최종 발표일은 공고에 '12월 중'으로만 나와 있어 final을 비워 둔다. */
+  var EXAM_SCHEDULE = [
+    { year: 2026, round: 1, apply: '2026-01-12~01-15', writtenStart: '2026-01-30', writtenEnd: '2026-03-03', writtenResult: '2026-03-11', practical: '2026-04-18~05-06', final: '2026-06-12' },
+    { year: 2026, round: 2, apply: '2026-04-20~04-23', writtenStart: '2026-05-09', writtenEnd: '2026-05-29', writtenResult: '2026-06-10', practical: '2026-07-18~08-05', final: '2026-09-11' },
+    { year: 2026, round: 3, apply: '2026-07-20~07-23', writtenStart: '2026-08-07', writtenEnd: '2026-09-01', writtenResult: '2026-09-09', practical: '2026-10-24~11-13', final: '2026-12-18' },
+    { year: 2027, round: 1, apply: '2027-01-18~01-21', writtenStart: '2027-02-12', writtenEnd: '2027-03-02', writtenResult: '2027-03-10', practical: '2027-04-17~05-04 (필답형 4.18)', final: '2027-06-11' },
+    { year: 2027, round: 2, apply: '2027-04-12~04-15', writtenStart: '2027-05-07', writtenEnd: '2027-05-26', writtenResult: '2027-06-02', practical: '필답형 2027-07-10', final: '2027-09-10' },
+    { year: 2027, round: 3, apply: '2027-07-20~07-23', writtenStart: '2027-08-13', writtenEnd: '2027-09-01', writtenResult: '2027-09-08', practical: '2027-10-30~11-19 (필답형 11.06)', final: null }
+  ];
   var SUBJECTS = ['전기자기학', '전력공학', '전기기기', '회로이론 및 제어공학', '전기설비기술기준'];
   var YT_CHANNEL = 'https://www.youtube.com/channel/UCs3SegRvTvwPMO3qzTFH2sg';
   var YT_EE_1 = 'https://www.youtube.com/playlist?list=PLTiXlPOZ_1ww';
@@ -33,7 +52,9 @@
     mode: 'exam',
     peSet: 'mix',
     peCount: 5,
-    pe: null
+    pe: null,
+    streak: null,
+    progress: null
   };
 
   /* ---------- storage ---------- */
@@ -142,6 +163,8 @@
       S.wrong = read(KEY_WRONG, {});
       S.done = read(KEY_DONE, {});
       S.peWrong = read(KEY_PE_WRONG, {});
+      S.streak = read(KEY_STREAK, null) || { last: null, count: 0, dates: [], dailyDone: {} };
+      S.progress = read(KEY_PROG, null) || freshProgress();
       var st = read(KEY_SET, null);
       if (st && typeof st.subject === 'number') S.settings = st;
       buildSubjectChips();
@@ -151,6 +174,7 @@
       renderWrong();
       renderPeWrong();
       renderStats();
+      renderDaily();
       renderSideYt();
     }).catch(function (err) {
       console.error(err);
@@ -166,6 +190,7 @@
   }
 
   function renderStats() {
+    renderDaily();
     var line = $('#statsLine');
     if (!line) return;
     line.innerHTML = '';
@@ -192,6 +217,186 @@
     var a2 = el('a', 'yt-link', '전기기사 1과목 전기자기학 재생목록');
     a2.href = YT_EE_1; a2.target = '_blank'; a2.rel = 'noopener';
     box.appendChild(a2);
+  }
+
+
+  /* ================= 오늘의 학습 (1단계) =================
+     - 오늘의 10문제: 날짜(YYYYMMDD)를 씨드로 한 결정적 출제. 과목별 2문제씩.
+       새로고침해도 같은 날짜엔 같은 10문제(순서는 섞일 수 있음).
+     - 연속 학습일: 문제를 풀거나 기술사 '이해 완료/다시 볼 문제'를 누른 날을 기록.
+     - 과목별 진도: 이 기기에서 푼 기록(새로 쌓는 progress)과 남은 오답 수(기존 wrong) 기준.
+       기존에는 과목별 '푼 문제 수' 자체가 저장돼 있지 않았으므로, 과거 기록은 0부터
+       다시 쌓인다. (오답 수는 기존 데이터 그대로 보여 준다.)
+     - D-Day: EXAM_SCHEDULE에서 다음 필기시험 시작일을 고른다. 남은 일정이 없으면
+       '일정 미확인' 문구를 보여 주고 날짜를 지어내지 않는다. */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function parseYMD(s) {
+    var a = String(s).split('-');
+    return new Date(parseInt(a[0], 10), parseInt(a[1], 10) - 1, parseInt(a[2], 10));
+  }
+  function daysUntil(s) {
+    var now = parseYMD(todayStr());
+    return Math.round((parseYMD(s) - now) / 86400000);
+  }
+  function fmtMD(s) {
+    if (!s) return '';
+    var a = String(s).split('-');
+    return parseInt(a[1], 10) + '.' + parseInt(a[2], 10);
+  }
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var x = Math.imul(a ^ (a >>> 15), 1 | a);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function seededShuffle(arr, rand) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function dailyQuestions(dateStr) {
+    var seed = parseInt(String(dateStr).replace(/-/g, ''), 10) || 0;
+    var rand = mulberry32(seed);
+    var out = [];
+    SUBJECTS.forEach(function (name, i) {
+      var pool = S.questions.filter(function (q) { return q.subject === i; });
+      out = out.concat(seededShuffle(pool, rand).slice(0, 2));
+    });
+    return seededShuffle(out, rand);
+  }
+  function freshProgress() {
+    var by = [];
+    for (var i = 0; i < SUBJECTS.length; i++) by.push({ a: 0, c: 0 });
+    return { bySubject: by, total: { a: 0, c: 0 } };
+  }
+  function touchStreak() {
+    if (!S.streak) S.streak = { last: null, count: 0, dates: [], dailyDone: {} };
+    var today = todayStr();
+    if (S.streak.last === today) return;
+    var y = new Date();
+    y.setDate(y.getDate() - 1);
+    S.streak.count = (S.streak.last === todayStr(y)) ? (S.streak.count || 0) + 1 : 1;
+    S.streak.last = today;
+    S.streak.dates = (S.streak.dates || []).concat([today]).slice(-90);
+    write(KEY_STREAK, S.streak);
+  }
+  function recordProgress(id, correct) {
+    if (!S.progress) S.progress = freshProgress();
+    var q = S.questions.filter(function (x) { return x.id === id; })[0];
+    if (!q || typeof q.subject !== 'number') return;
+    var row = S.progress.bySubject[q.subject] || (S.progress.bySubject[q.subject] = { a: 0, c: 0 });
+    row.a += 1;
+    if (correct) row.c += 1;
+    S.progress.total.a += 1;
+    if (correct) S.progress.total.c += 1;
+    write(KEY_PROG, S.progress);
+  }
+  function nextWrittenExam() {
+    var today = todayStr();
+    for (var i = 0; i < EXAM_SCHEDULE.length; i++) {
+      var e = EXAM_SCHEDULE[i];
+      if (today <= e.writtenEnd) return e;
+    }
+    return null;
+  }
+  function renderDaily() {
+    var panel = $('#dailyPanel');
+    if (!panel) return;
+    var today = todayStr();
+    var dd = $('#dailyDate');
+    if (dd) dd.textContent = '(' + parseInt(today.slice(5, 7), 10) + '월 ' + parseInt(today.slice(8, 10), 10) + '일)';
+    /* D-Day */
+    var ex = nextWrittenExam();
+    var label = $('#ddayLabel'), num = $('#ddayNum'), sub = $('#ddaySub');
+    if (ex) {
+      var during = today >= ex.writtenStart;
+      if (label) label.textContent = ex.year + '년 제' + ex.round + '회 필기시험까지';
+      if (num) num.textContent = during ? '진행 중' : 'D-' + daysUntil(ex.writtenStart);
+      if (sub) sub.textContent = during
+        ? '필기시험 기간 ' + fmtMD(ex.writtenStart) + '~' + fmtMD(ex.writtenEnd) + ' · CBT'
+        : '필기 ' + fmtMD(ex.writtenStart) + '~' + fmtMD(ex.writtenEnd) + ' · 원서접수 ' + ex.apply.slice(5);
+    } else {
+      if (label) label.textContent = '다음 회차 일정 미확인';
+      if (num) num.textContent = '—';
+      if (sub) sub.textContent = '큐넷 공고에서 다음 시험 일정을 확인해 주세요.';
+    }
+    /* 스트릭 */
+    var st = S.streak || { count: 0 };
+    var sn = $('#streakNum');
+    if (sn) sn.textContent = st.count || 0;
+    var done = $('#dailyDone');
+    if (done) done.hidden = !(S.streak && S.streak.dailyDone && S.streak.dailyDone[today]);
+    /* 오답노트 모의고사 버튼 */
+    var wb = $('#dailyWrongBtn');
+    if (wb) {
+      var n = Object.keys(S.wrong || {}).length;
+      wb.textContent = n > 0 ? '📝 오답노트 모의고사 (' + n + '문항)' : '📝 오답노트 모의고사 (아직 오답 없음)';
+      wb.disabled = n === 0;
+    }
+    /* 과목별 진도 */
+    var box = $('#subjectProgress');
+    if (box) {
+      box.innerHTML = '';
+      var wrongBySubject = [0, 0, 0, 0, 0];
+      Object.keys(S.wrong || {}).forEach(function (id) {
+        var q = S.questions.filter(function (x) { return x.id === id; })[0];
+        if (q && typeof q.subject === 'number') wrongBySubject[q.subject] += 1;
+      });
+      SUBJECTS.forEach(function (name, i) {
+        var row = (S.progress && S.progress.bySubject && S.progress.bySubject[i]) || { a: 0, c: 0 };
+        var pct = row.a ? Math.round(row.c / row.a * 100) : 0;
+        var wrap = el('div', 'prog-row');
+        wrap.appendChild(el('span', 'prog-name', name));
+        var bar = el('div', 'prog-bar');
+        var fill = el('div', 'prog-fill');
+        fill.style.width = pct + '%';
+        bar.appendChild(fill);
+        wrap.appendChild(bar);
+        wrap.appendChild(el('span', 'prog-num',
+          row.a ? row.a + '문제 · 정답률 ' + pct + '% · 오답 ' + wrongBySubject[i] + '개'
+            : '아직 기록 없음 · 오답 ' + wrongBySubject[i] + '개'));
+        box.appendChild(wrap);
+      });
+    }
+    var mp = $('#memoProgressLine');
+    if (mp) {
+      var doneN = S.cards.filter(function (c) { return S.done[c.id]; }).length;
+      mp.textContent = '기술사 100선 암기 완료 ' + doneN + '/' + S.cards.length + ' · 오답 ' +
+        Object.keys(S.wrong || {}).length + '개 저장 중';
+    }
+    /* 일정 목록 */
+    var list = $('#examScheduleList');
+    if (list && !list.children.length) {
+      EXAM_SCHEDULE.forEach(function (e) {
+        var ended = today > e.writtenEnd;
+        var li = el('li');
+        li.textContent = e.year + '년 제' + e.round + '회 — 필기 ' + fmtMD(e.writtenStart) + '~' + fmtMD(e.writtenEnd) +
+          ' · 발표 ' + fmtMD(e.writtenResult) + ' · 실기 ' + e.practical +
+          ' · 최종 ' + (e.final ? fmtMD(e.final) : '12월 중 공고') + (ended ? ' (종료)' : '');
+        list.appendChild(li);
+      });
+    }
+  }
+  function startDailyQuiz() {
+    if (!S.questions.length) { window.alert('문제 데이터를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.'); return; }
+    startQuiz(dailyQuestions(todayStr()));
+    if (S.quiz) { S.quiz.daily = true; S.quiz.dailyDate = todayStr(); }
+  }
+  function startWrongMock() {
+    if (!S.questions.length) { window.alert('문제 데이터를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.'); return; }
+    var list = wrongPool();
+    if (!list.length) { window.alert('아직 오답이 없습니다. CBT를 풀다 틀린 문제가 쌓이면 여기서 모의고사로 풀 수 있어요.'); return; }
+    startQuiz(list);
   }
 
   /* ---------- tabs ---------- */
@@ -300,6 +505,10 @@
     });
     syncChips();
     $('#startBtn').addEventListener('click', function () { startQuiz(null); });
+    var db = $('#dailyBtn');
+    if (db) db.addEventListener('click', startDailyQuiz);
+    var dwb = $('#dailyWrongBtn');
+    if (dwb) dwb.addEventListener('click', startWrongMock);
     $('#wrongStartBtn').addEventListener('click', function () { startQuiz(wrongPool()); });
     $('#nextBtn').addEventListener('click', nextQuestion);
     $('#prevBtn').addEventListener('click', prevQuestion);
@@ -482,6 +691,8 @@
   }
 
   function recordResult(id, correct) {
+    recordProgress(id, correct);
+    touchStreak();
     var rec = S.wrong[id];
     if (correct) {
       if (rec) {
@@ -529,6 +740,12 @@
       pct >= 70 ? '좋습니다. 틀린 문제만 한 번 더 풀면 완성입니다.' :
       pct >= 50 ? '절반을 넘겼습니다. 해설을 읽고 오답을 정리해 보세요.' :
       '기본 개념부터 다시 정리해 보세요. 오답노트가 큰 도움이 됩니다.';
+    if (S.quiz.daily && S.quiz.dailyDate) {
+      if (!S.streak) S.streak = { last: null, count: 0, dates: [], dailyDone: {} };
+      if (!S.streak.dailyDone) S.streak.dailyDone = {};
+      S.streak.dailyDone[S.quiz.dailyDate] = true;
+      write(KEY_STREAK, S.streak);
+    }
     $('#scoreMsg').textContent = right + ' / ' + total + ' 정답 · ' + msg;
     var list = $('#resultList');
     list.innerHTML = '';
@@ -811,6 +1028,7 @@
   }
 
   function markPeDone() {
+    touchStreak();
     var q = S.pe.items[S.pe.idx];
     var cid = q.cards[0];
     S.done[cid] = true;
@@ -823,6 +1041,7 @@
   }
 
   function savePeWrong() {
+    touchStreak();
     var q = S.pe.items[S.pe.idx];
     S.peWrong[q.id] = { at: Date.now(), cardId: q.cards[0], stem: q.stem, exam: peExamOf(q) };
     write(KEY_PE_WRONG, S.peWrong);

@@ -44,7 +44,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=29">
+<link rel="stylesheet" href="assets/style.css?v=30">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -119,6 +119,39 @@
       <div class="ad-slot" aria-label="광고 영역">
         <span>ADVERTISEMENT</span>
       </div>
+    </div>
+
+    <div class="wrap" id="dailyWrap">
+      <section class="panel daily-panel" id="dailyPanel" aria-label="오늘의 학습">
+        <div class="daily-top">
+          <div class="daily-head">
+            <h2 class="panel-title daily-title">📅 오늘의 10문제 <span class="daily-date" id="dailyDate"></span></h2>
+            <p class="daily-sub">과목별 2문제씩, 날짜마다 새로 뽑아요. 같은 날짜에는 새로고침해도 같은 10문제가 나와요.</p>
+          </div>
+          <div class="daily-dday" id="ddayBox">
+            <p class="dday-label" id="ddayLabel">다음 필기시험까지</p>
+            <p class="dday-num" id="ddayNum">D-–</p>
+            <p class="dday-sub" id="ddaySub"></p>
+          </div>
+        </div>
+        <p class="daily-streak" id="streakBox">🔥 연속 학습 <b id="streakNum">0</b>일 <span class="muted" id="streakHint">· 문제를 풀면 오늘 학습일이 기록돼요</span></p>
+        <div class="daily-actions">
+          <button id="dailyBtn" class="btn btn-primary" type="button">오늘의 10문제 풀기</button>
+          <button id="dailyWrongBtn" class="btn daily-wrong-btn" type="button">📝 오답노트 모의고사</button>
+        </div>
+        <p class="daily-done" id="dailyDone" hidden>오늘의 10문제 완료했어요 ✓ 내일 새로운 10문제가 나와요.</p>
+        <div class="daily-progress">
+          <h3>과목별 진도</h3>
+          <p class="daily-progress-note">이 기기에서 푼 기록 기준이에요. 처음이면 0부터 시작해요.</p>
+          <div id="subjectProgress"></div>
+          <p class="daily-progress-foot" id="memoProgressLine"></p>
+        </div>
+        <details class="daily-schedule">
+          <summary>2027년 시험 일정 보기 (큐넷 공고 기준)</summary>
+          <ul id="examScheduleList"></ul>
+          <p class="hint">출처: 고용노동부 공고 제2026-518호 「2027년도 국가기술자격 검정시행계획」(2026.11.23) · 큐넷 2027년도 시행계획 공고. 2026년 3회차는 종료됐어요(최종 발표 12.11·12.18). 접수 전 <a href="https://www.q-net.or.kr" target="_blank" rel="noopener">큐넷</a>에서 다시 확인하세요.</p>
+        </details>
+      </section>
     </div>
 
     <div class="wrap grid-main">
@@ -569,7 +602,7 @@
 <div class="ah-toast" id="ahToast" role="status" aria-live="polite"></div>
 
 <script src="assets/katex/katex.min.js" defer></script>
-<script src="assets/app.js?v=33" defer></script>
+<script src="assets/app.js?v=34" defer></script>
 <script src="assets/shortcut.js?v=2" defer></script>
 </body>
 </html>

@@ -628,3 +628,45 @@ body.ah-lock{overflow:hidden}
   .tab .tl{display:none}
   .tab .ts{display:inline}
 }
+
+/* ================= 오늘의 학습 (1단계) ================= */
+#dailyWrap{padding-top:18px}
+.daily-panel{margin:0 0 16px}
+.daily-top{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.daily-head{flex:1 1 280px;min-width:0}
+.daily-title{margin-bottom:6px}
+.daily-date{font-size:13px;color:var(--muted);font-weight:600}
+.daily-sub{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.daily-dday{flex:0 1 260px;min-width:200px;background:linear-gradient(160deg,#12263f,#0b1729);color:#fff;border-radius:14px;padding:14px 18px;text-align:center}
+.dday-label{margin:0;font-size:12px;font-weight:700;color:#7fd8cc;letter-spacing:.02em}
+.dday-num{margin:4px 0;font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
+.dday-sub{margin:0;font-size:12px;color:#c6d4e6;line-height:1.5}
+.daily-streak{margin:14px 0 0;font-size:14px}
+.daily-streak b{color:#c2570b}
+.daily-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.daily-actions .btn{flex:1 1 200px;min-width:0}
+.daily-wrong-btn{background:#fff4e0;color:#8a5300;border:1px solid #f0d9a8}
+.daily-wrong-btn:hover:not(:disabled){background:#ffedd0}
+.daily-wrong-btn:disabled{opacity:.55;cursor:not-allowed}
+.daily-done{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--ok)}
+.daily-progress{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.daily-progress h3{margin:0 0 4px;font-size:14px}
+.daily-progress-note{margin:0 0 12px;font-size:12px;color:var(--muted)}
+.prog-row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:8px}
+.prog-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog-bar{height:9px;background:#e9eef7;border-radius:999px;overflow:hidden;min-width:0}
+.prog-fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--teal));transition:width .3s}
+.prog-num{font-size:12px;color:var(--muted);white-space:nowrap}
+.daily-progress-foot{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.daily-schedule{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.daily-schedule summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink)}
+.daily-schedule ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--body);line-height:1.7}
+.daily-schedule li{margin-bottom:4px}
+#view-quiz.is-playing #dailyWrap{display:none}
+@media(max-width:520px){
+  .prog-row{grid-template-columns:86px minmax(0,1fr) auto;gap:8px}
+  .prog-name{font-size:12px}
+  .prog-num{font-size:11px}
+  .daily-dday{flex:1 1 100%}
+  .dday-num{font-size:26px}
+}
