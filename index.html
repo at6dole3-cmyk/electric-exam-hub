@@ -44,7 +44,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=33">
+<link rel="stylesheet" href="assets/style.css?v=34">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -253,6 +253,36 @@
       </div>
     </div>
     <div class="wrap">
+      <section class="panel pe-daily-panel" id="peDailyPanel" aria-label="오늘의 기술사">
+        <div class="pe-daily-top">
+          <div class="pe-daily-head">
+            <h2 class="panel-title daily-title">📅 오늘의 기술사 1문제 <span class="daily-date" id="peDailyDate"></span></h2>
+            <p class="daily-sub">341문항 중 날짜마다 1문항을 새로 뽑아요. 같은 날짜에는 새로고침해도 같은 문제가 나와요.</p>
+            <p class="pe-daily-meta" id="peDailyMeta"></p>
+            <h3 class="pe-daily-stem" id="peDailyStem"></h3>
+            <ul class="pe-parts" id="peDailyParts" hidden></ul>
+            <div class="daily-actions">
+              <button id="peDailyAnswerBtn" class="btn btn-primary" type="button">모범 답안 보기</button>
+              <button id="peDailyOpenBtn" class="btn btn-ghost" type="button">기술사 기출에서 풀기</button>
+            </div>
+            <div class="pe-plan">
+              <p>답안 목차 — 개요 → 원리·도해 → 비교표 → 유의사항 순으로 쓰면 됩니다.</p>
+            </div>
+            <p class="hint">모범 답안은 큐넷 공식 답안이 아닌 정리 답안입니다. 채점 포인트와 도해·도표를 함께 확인하세요.</p>
+          </div>
+          <div class="daily-dday" id="peDdayBox">
+            <p class="dday-label" id="peDdayLabel">다음 기술사 필기시험까지</p>
+            <p class="dday-num" id="peDdayNum">D-–</p>
+            <p class="dday-sub" id="peDdaySub"></p>
+          </div>
+        </div>
+        <details class="daily-schedule">
+          <summary>2027년 건축전기설비기술사 일정 보기 (큐넷 공고 기준)</summary>
+          <ul id="peScheduleList"></ul>
+          <p class="hint">출처: 고용노동부 공고 제2026-518호 「2027년도 국가기술자격 검정시행계획」(2026.11.23) · 큐넷. 접수 전 <a href="https://www.q-net.or.kr" target="_blank" rel="noopener">큐넷</a>에서 다시 확인하세요.</p>
+        </details>
+      </section>
+
       <div class="mode-switch" role="tablist" aria-label="기술사 학습 방식">
         <button class="mode-btn is-on" data-mode="exam" role="tab" aria-selected="true">기출문제 풀기</button>
         <button class="mode-btn" data-mode="cards" role="tab" aria-selected="false">100선 암기장</button>
@@ -621,7 +651,7 @@
 <div class="ah-toast" id="ahToast" role="status" aria-live="polite"></div>
 
 <script src="assets/katex/katex.min.js" defer></script>
-<script src="assets/app.js?v=35" defer></script>
+<script src="assets/app.js?v=36" defer></script>
 <script src="assets/shortcut.js?v=2" defer></script>
 </body>
 </html>

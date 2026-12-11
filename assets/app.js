@@ -25,6 +25,16 @@
     { year: 2027, round: 2, apply: '2027-04-12~04-15', writtenStart: '2027-05-07', writtenEnd: '2027-05-26', writtenResult: '2027-06-02', practical: '필답형 2027-07-10', final: '2027-09-10' },
     { year: 2027, round: 3, apply: '2027-07-20~07-23', writtenStart: '2027-08-13', writtenEnd: '2027-09-01', writtenResult: '2027-09-08', practical: '2027-10-30~11-19 (필답형 11.06)', final: null }
   ];
+
+  /* 건축전기설비기술사 2027년 일정 — 고용노동부 공고 제2026-518호
+     「2027년도 국가기술자격 검정시행계획」(2026.11.23) · 큐넷 기준.
+     확인된 것만 적는다: 142·143회의 필기 발표·면접·최종일은 공고에 없어
+     null로 두고, 화면에는 '미정'으로 표시한다. 날짜를 지어내지 않는다. */
+  var PE_SCHEDULE = [
+    { year: 2027, round: 141, apply: '1.5~1.8', written: '2027-01-30', writtenResult: '2027-03-17', practical: '2027-05-01~05-14', final: '2027-05-28' },
+    { year: 2027, round: 142, apply: '4.5~4.8', written: '2027-05-22', writtenResult: null, practical: null, final: null },
+    { year: 2027, round: 143, apply: '7.12~7.15', written: '2027-08-21', writtenResult: null, practical: null, final: null }
+  ];
   var SUBJECTS = ['전기자기학', '전력공학', '전기기기', '회로이론 및 제어공학', '전기설비기술기준'];
   var SUBJECT_SLUGS = ['electromagnetism', 'power-engineering', 'electrical-machines', 'circuit-theory', 'electrical-codes'];
   /* 과목 페이지에서 오는 ?subject=슬러그·과목명·번호, ?count=5|10|20, ?start=1 을 읽는다.
@@ -179,6 +189,7 @@
       renderPeWrong();
       renderStats();
       renderDaily();
+      renderPeDaily();
       renderSideYt();
     }).catch(function (err) {
       console.error(err);
@@ -391,6 +402,88 @@
       });
     }
   }
+
+  /* ---------- 오늘의 기술사 1문제 + D-Day (2번) ---------- */
+  function peDailyQuestion(dateStr) {
+    if (!S.peQuestions.length) return null;
+    var seed = parseInt(String(dateStr).replace(/-/g, ''), 10) || 0;
+    var rand = mulberry32(seed);
+    var idx = Math.floor(rand() * S.peQuestions.length);
+    return S.peQuestions[idx];
+  }
+  function nextPeExam(today) {
+    today = today || todayStr();
+    for (var i = 0; i < PE_SCHEDULE.length; i++) {
+      if (today <= PE_SCHEDULE[i].written) return PE_SCHEDULE[i];
+    }
+    return null;
+  }
+  function renderPeDaily() {
+    var panel = $('#peDailyPanel');
+    if (!panel) return;
+    var today = todayStr();
+    var dd = $('#peDailyDate');
+    if (dd) dd.textContent = '(' + parseInt(today.slice(5, 7), 10) + '월 ' + parseInt(today.slice(8, 10), 10) + '일)';
+    /* D-Day — 건축전기설비기술사 기준, 전기기사 일정과 섞지 않는다 */
+    var ex = nextPeExam(today);
+    var label = $('#peDdayLabel'), num = $('#peDdayNum'), sub = $('#peDdaySub');
+    if (ex) {
+      var d = daysUntil(ex.written);
+      if (label) label.textContent = ex.year + '년 제' + ex.round + '회 기술사 필기까지';
+      if (num) num.textContent = d === 0 ? '오늘 필기시험' : 'D-' + d;
+      if (sub) sub.textContent = '필기 ' + ex.written.slice(0, 4) + '.' + parseInt(ex.written.slice(5, 7), 10) + '.' + parseInt(ex.written.slice(8, 10), 10) + ' · 원서접수 ' + ex.apply;
+    } else {
+      if (label) label.textContent = '다음 회차 일정 미확인';
+      if (num) num.textContent = '—';
+      if (sub) sub.textContent = '큐넷 공고에서 다음 기술사 시험 일정을 확인해 주세요.';
+    }
+    /* 오늘의 1문제 */
+    var q = peDailyQuestion(today);
+    var meta = $('#peDailyMeta'), stem = $('#peDailyStem'), parts = $('#peDailyParts');
+    if (q) {
+      var card = S.cardById[q.cards[0]] || { chapter: '' };
+      if (meta) meta.textContent = peExamOf(q) + ' · ' + q.kind + ' · ' + q.score + '점' + (card.chapter ? ' · ' + card.chapter : '');
+      if (stem) stem.textContent = q.stem;
+      if (parts) {
+        parts.innerHTML = '';
+        (q.parts || []).forEach(function (x) { parts.appendChild(el('li', null, x)); });
+        parts.hidden = !(q.parts && q.parts.length);
+      }
+    } else {
+      if (stem) stem.textContent = '문제 데이터를 불러오는 중입니다. 잠시 후 새로고침해 주세요.';
+    }
+    /* 일정 목록 (한 번만 채운다) */
+    var list = $('#peScheduleList');
+    if (list && !list.children.length) {
+      PE_SCHEDULE.forEach(function (e) {
+        var ended = today > e.written;
+        var li = el('li');
+        li.textContent = e.year + '년 제' + e.round + '회 — 필기 ' + fmtMD(e.written) + ' · 원서접수 ' + e.apply +
+          ' · 필기 발표 ' + (e.writtenResult ? fmtMD(e.writtenResult) : '미정') +
+          ' · 면접 ' + (e.practical || '미정') +
+          ' · 최종 ' + (e.final ? fmtMD(e.final) : '미정') + (ended ? ' (종료)' : '');
+        list.appendChild(li);
+      });
+    }
+  }
+  function showPeDailyAnswer() {
+    var q = peDailyQuestion(todayStr());
+    if (!q) { window.alert('문제 데이터를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.'); return; }
+    var card = S.cardById[q.cards[0]];
+    if (!card) return;
+    openDetail(card, q);
+  }
+  function startPeDailyQuiz() {
+    var q = peDailyQuestion(todayStr());
+    if (!q) { window.alert('문제 데이터를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.'); return; }
+    S.pe = { items: [q], idx: 0, seen: [], done: [], again: [] };
+    $('#peSetup').hidden = true;
+    $('#peResult').hidden = true;
+    $('#pePlay').hidden = false;
+    renderPeQuestion();
+    scrollToPanel($('#pePlay'));
+  }
+
   function startDailyQuiz() {
     if (!S.questions.length) { window.alert('문제 데이터를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.'); return; }
     startQuiz(dailyQuestions(todayStr()));
@@ -1001,6 +1094,10 @@
       });
     });
     $('#peStartBtn').addEventListener('click', function () { startPeQuiz(); });
+    var pdab = $('#peDailyAnswerBtn');
+    if (pdab) pdab.addEventListener('click', showPeDailyAnswer);
+    var pdob = $('#peDailyOpenBtn');
+    if (pdob) pdob.addEventListener('click', startPeDailyQuiz);
     $('#peQuitBtn').addEventListener('click', function () {
       if (S.pe && S.pe.idx > 0 && !window.confirm('지금까지 본 문제 기록만 남기고 그만둘까요?')) return;
       endPeQuiz(true);
