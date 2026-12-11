@@ -54,6 +54,8 @@ button{font-family:inherit}
 }
 .tab:hover{color:#fff;background:rgba(255,255,255,.07)}
 .tab.is-active{background:#fff;color:var(--navy)}
+a.tab{text-decoration:none;display:inline-flex;align-items:center}
+.tab-calc{color:#ffcf4d}
 
 /* hero */
 .hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 70%,#16304f 100%);color:#fff;padding:34px 0 30px}
