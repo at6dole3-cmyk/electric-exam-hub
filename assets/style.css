@@ -696,3 +696,44 @@ a.chip{text-decoration:none;display:inline-block}
   .pe-daily-panel .daily-dday{flex:1 1 100%;width:100%}
   .pe-daily-stem{font-size:15px}
 }
+
+/* ================= 크몽 전자책 구매 링크 ================= */
+.ebook-cta{
+  display:flex;align-items:center;gap:14px;
+  margin:16px 0 16px;padding:14px 18px;
+  background:linear-gradient(115deg,#0b1729 0%,#12263f 55%,#1b3556 100%);
+  border:1px solid rgba(143,211,255,.3);border-radius:var(--radius);
+  box-shadow:0 12px 26px rgba(11,23,41,.18);
+  color:#fff;text-decoration:none;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+}
+.ebook-cta:hover{transform:translateY(-1px);box-shadow:0 16px 32px rgba(11,23,41,.26);border-color:rgba(143,211,255,.55)}
+.ebook-cta:focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}
+.ebook-cta-ico{
+  flex:0 0 auto;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;
+  background:rgba(143,211,255,.14);border:1px solid rgba(143,211,255,.3);
+  font-size:20px;line-height:1
+}
+.ebook-cta-body{display:flex;flex-direction:column;gap:3px;flex:1 1 auto;min-width:0}
+.ebook-cta-body strong{font-size:15px;letter-spacing:-.2px;line-height:1.35}
+.ebook-cta-body span{font-size:12.5px;color:#c6d4e6;line-height:1.5}
+.ebook-cta-go{
+  flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--navy);background:#8fd3ff;
+  border-radius:999px;padding:8px 14px;white-space:nowrap
+}
+.ebook-cta:hover .ebook-cta-go{background:#b5e2ff}
+@media(max-width:560px){
+  .ebook-cta{flex-wrap:wrap;gap:10px;padding:13px 14px;margin:14px 0 14px}
+  .ebook-cta-ico{width:36px;height:36px;font-size:17px;border-radius:10px}
+  .ebook-cta-body strong{font-size:13.8px}
+  .ebook-cta-body span{font-size:12px}
+  .ebook-cta-go{width:100%;text-align:center;padding:9px 14px;font-size:13px}
+}
+/* 상세 답안 모달 하단 링크 */
+.ebook-mini{
+  display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;
+  color:#7a4d00;text-decoration:none;border:1px solid #edd8a6;background:#fff9ec;
+  border-radius:999px;padding:6px 11px;line-height:1.35
+}
+.ebook-mini:hover{background:#fff2d4;border-color:#e2c37a}
+.modal-foot .ebook-mini{margin-top:0}

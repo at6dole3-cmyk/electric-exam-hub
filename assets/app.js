@@ -49,6 +49,10 @@
   var OPINION_ENTRY_DETAIL = 'entry.1502833949';
   var OPINION_LABEL = '💬 의견 · 오류 제보';
 
+  /* 크몽 전자책 — 『건축전기설비기술사 다빈출 100선 서브노트 (215쪽)』 10,000원 */
+  var EBOOK_URL = 'https://kmong.com/gig/900666';
+  var EBOOK_LABEL = '📘 100선 서브노트 전자책';
+
   var S = {
     questions: [],
     cards: [],
@@ -1541,10 +1545,17 @@
     yt.id = 'dmYt';
     yt.target = '_blank';
     yt.rel = 'noopener';
+    var book = el('a', 'ebook-mini');
+    book.href = EBOOK_URL;
+    book.target = '_blank';
+    book.rel = 'noopener noreferrer';
+    book.textContent = EBOOK_LABEL;
+    book.title = '건축전기설비기술사 다빈출 100선 서브노트 (215쪽) — 크몽에서 보기';
     var close2 = el('button', 'btn btn-ghost btn-sm', '닫기');
     close2.type = 'button';
     close2.addEventListener('click', closeDetail);
     foot.appendChild(mark);
+    foot.appendChild(book);
     foot.appendChild(op);
     foot.appendChild(yt);
     foot.appendChild(close2);
